@@ -4,6 +4,7 @@ use Fleetbase\Quickbooks\Jobs\SyncWebhookBatch;
 use Fleetbase\Quickbooks\Services\FleetbaseDirectory;
 use Fleetbase\Quickbooks\Services\SyncLedger;
 use Fleetbase\Quickbooks\Tests\Support\CapturedJobs;
+use Fleetbase\Quickbooks\Tests\Support\CustomerPreferencesTable;
 use Fleetbase\Quickbooks\Tests\Support\ReconcileBacklog;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
@@ -45,6 +46,7 @@ function dctSqlite(): callable
 
 function dctSchema(Illuminate\Database\Schema\Builder $schema): void
 {
+    CustomerPreferencesTable::ensure($schema);
     $schema->create('quickbooks_connections', function (Blueprint $table) {
         $table->char('uuid', 36)->primary();
         $table->char('company_uuid', 36);

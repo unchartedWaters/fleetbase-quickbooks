@@ -19,6 +19,7 @@ use Fleetbase\Quickbooks\Support\CredentialResolver;
 use Fleetbase\Quickbooks\Support\SecretCipher;
 use Fleetbase\Quickbooks\Support\SettingsKeys;
 use Fleetbase\Quickbooks\Support\SyncSettingsResolver;
+use Fleetbase\Quickbooks\Tests\Support\CustomerPreferencesTable;
 use Fleetbase\Quickbooks\Tests\Support\FakeQuickBooks;
 use Fleetbase\Quickbooks\Tests\Support\MemorySettingsStore;
 use Illuminate\Cache\ArrayStore;
@@ -133,6 +134,7 @@ function cicEnsureContacts(): void
         $config->set('fleetbase.connection.db', 'sqlite');
     }
     $schema = app('db')->connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
     if ($schema->hasTable('contacts') === true) {
         return;
     }

@@ -395,6 +395,7 @@ class CustomerImporter
             if (($emails !== [] || $names !== []) && class_exists($class) === true) {
                 $candidates = $this->candidateContacts($class, $companyUuid);
                 $matching   = $this->matchingCandidates($candidates, $companyUuid, $emails, $names);
+                $matching   = (new CustomerPreferences())->marked($matching, $companyUuid);
             }
             $this->loadLinks($ledger, $page, array_keys($matching));
         } catch (\Throwable $exception) {
@@ -521,6 +522,11 @@ class CustomerImporter
         $realm    = (string) ($connection['realm_id'] ?? '');
         if ($remoteId !== '' && $ledger->linkForRemote($realm, 'Customer', $remoteId) !== null) {
             return 'linked';
+        }
+        // A QuickBooks customer that is a customer kept out of QuickBooks is neither linked to it nor imported again.
+        $email = strtolower((string) ($remote['PrimaryEmailAddr']['Address'] ?? ''));
+        if ($ledger->matchesExcluded($email, $this->displayName($remote)) === true) {
+            return 'skipped';
         }
         if ($this->linkMatchedCustomer($ledger, $remote, $remoteId, $company, $realm) === true) {
             return 'linked';

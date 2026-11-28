@@ -1,6 +1,7 @@
 <?php
 
 use Fleetbase\Quickbooks\Http\Controllers\ConnectionController;
+use Fleetbase\Quickbooks\Http\Controllers\CustomerPreferenceController;
 use Fleetbase\Quickbooks\Http\Controllers\SettingController;
 use Fleetbase\Quickbooks\Http\Controllers\WebhookController;
 use Illuminate\Routing\Router;
@@ -25,6 +26,9 @@ Route::prefix($prefix)->group(function (Router $router) use ($internalPrefix) {
             // QuickBooks Operator and Administrator grant these. Authorizer also allows installation admins.
             $router->get('settings', [SettingController::class, 'show']);
             $router->post('settings', [SettingController::class, 'save']);
+            // Customers kept out of QuickBooks: view settings lists them, update settings changes them.
+            $router->get('customers', [CustomerPreferenceController::class, 'index']);
+            $router->post('customers', [CustomerPreferenceController::class, 'update']);
             $router->post('oauth/start', [ConnectionController::class, 'start']);
             $router->post('oauth/complete', [ConnectionController::class, 'complete']);
             $router->post('disconnect', [ConnectionController::class, 'disconnect']);

@@ -99,7 +99,21 @@ quickbooks:
       synced: Synced
       waiting: Waiting
       failed: Failed
+      excluded: Kept out of QuickBooks
       not-synced: Not synced
+  excluded:
+    title: Customers kept out of QuickBooks
+    description: A customer kept out of QuickBooks, and its invoices, are not sent to QuickBooks, and changes made to them in QuickBooks are not copied to Fleetbase. What is already in QuickBooks stays there. When you let a customer sync again, it is sent on the next sync.
+    search: Search customers by name or email to keep one out of QuickBooks
+    loading: Loading customers.
+    unavailable: Customers kept out of QuickBooks could not be loaded.
+    empty: No customers are kept out of QuickBooks.
+    no-match: No customers match this search.
+    badge: Kept out of QuickBooks
+    exclude: Keep out of QuickBooks
+    include: Sync with QuickBooks
+    kept-out: "{name} is now kept out of QuickBooks."
+    synced-again: "{name} will sync with QuickBooks again."
   menu:
     setup: QuickBooks Setup
     activity: QuickBooks Activity
@@ -278,6 +292,8 @@ quickbooks:
     import-customers-off: Customers are turned off in Data Resolution, so they are not imported.
     import-failed: Customer import failed.
     customer-missing: Customer no longer exists in Fleetbase.
+    customer-not-found: This customer was not found in your organization.
+    customer-preference-invalid: Send the customer and whether to keep it out of QuickBooks.
     customer-name-taken: 'QuickBooks did not accept customer "{name}": a QuickBooks customer, vendor or employee already uses that name. Rename one of them, then sync again.'
     customer-inactive-open-balance: 'Customer "{name}" was deleted in Fleetbase but still has an open balance of {amount} in QuickBooks, so it was left active.'
     wallet-missing: Wallet no longer exists in Fleetbase.

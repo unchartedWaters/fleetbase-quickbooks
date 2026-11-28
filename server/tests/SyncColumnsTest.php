@@ -135,6 +135,39 @@ test('customer rows carry their sync status, QuickBooks ID and last sync time in
     }
 });
 
+test('a customer kept out of QuickBooks, and its invoices, show as excluded in this organization only', function () {
+    $restore = Fixture::open();
+    try {
+        ImportDatabase::contact('c-out', 'Kept out');
+        ImportDatabase::contact('c-in', 'Synced');
+        ImportDatabase::contact('c-other', 'Other organization', ['company_uuid' => 'company-2']);
+        Fixture::link('c-out', 'QB-1');
+        Fixture::invoice('i-out', 'INV-1', 'company-uuid', 'c-out');
+        Fixture::invoice('i-in', 'INV-2', 'company-uuid', 'c-in');
+        Fixture::exclude('c-out');
+        // The same uuid excluded in another organization, and a customer let back in, change nothing here.
+        Fixture::exclude('c-in', 'company-2');
+        Fixture::exclude('c-other', 'company-uuid', false);
+
+        $customers = array_column(Fixture::decorated(
+            Contact::query()->orderBy('uuid')->get()->all(),
+            Fixture::request('fleet-ops/int/v1/contacts')
+        ), 'meta', 'uuid');
+        $invoices = array_column(Fixture::decorated(
+            Invoice::query()->orderBy('uuid')->get()->all(),
+            Fixture::request('ledger/int/v1/invoices')
+        ), 'meta', 'uuid');
+
+        expect($customers['c-out']['quickbooks']['status'])->toBe('excluded')
+            ->and($customers['c-in']['quickbooks']['status'])->toBe('not_synced')
+            ->and($customers['c-other']['quickbooks']['status'])->toBe('not_synced')
+            ->and($invoices['i-out']['quickbooks']['status'])->toBe('excluded')
+            ->and($invoices['i-in']['quickbooks']['status'])->toBe('not_synced');
+    } finally {
+        $restore();
+    }
+});
+
 test('invoice rows are decorated from invoice links', function () {
     $restore = Fixture::open();
     try {
@@ -163,7 +196,8 @@ test('a list is decorated with a fixed number of queries', function () {
 
         Fixture::decorated($models, Fixture::request('fleet-ops/int/v1/contacts'));
 
-        expect(DB::connection('sqlite')->getQueryLog())->toHaveCount(2);
+        // Links, the queue and the customers kept out of QuickBooks: one query each, however long the list.
+        expect(DB::connection('sqlite')->getQueryLog())->toHaveCount(3);
     } finally {
         $restore();
     }

@@ -20,6 +20,7 @@ use Fleetbase\Quickbooks\Support\SettingsKeys;
 use Fleetbase\Quickbooks\Support\SyncSettingsResolver;
 use Fleetbase\Quickbooks\Support\WebhookSignature;
 use Fleetbase\Quickbooks\Tests\Support\ConnectedCompany;
+use Fleetbase\Quickbooks\Tests\Support\CustomerPreferencesTable;
 use Fleetbase\Quickbooks\Tests\Support\MemorySettingsStore;
 use Illuminate\Container\Container;
 use Illuminate\Contracts\Bus\Dispatcher;
@@ -604,6 +605,7 @@ test('a duplicate pending insert does not discard a later new row', function () 
     ]);
     DB::purge('sqlite');
     $schema = DB::connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
 
     try {
         $schema->create('quickbooks_connections', function (Blueprint $table) {
@@ -701,6 +703,7 @@ test('a quickbooks delete voids the invoice and retires customers and wallets wi
     config()->set('fleetbase.connection.db', 'sqlite');
     DB::purge('sqlite');
     $schema = DB::connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
 
     try {
         $schema->create('quickbooks_connections', function (Blueprint $table) {
@@ -895,6 +898,7 @@ test('a deleted payment stored under its quickbooks id unmarks the invoice and d
     config()->set('fleetbase.connection.db', 'sqlite');
     DB::purge('sqlite');
     $schema = DB::connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
 
     try {
         ConnectedCompany::create($schema, 'company-a', 'realm-1');
@@ -1014,6 +1018,7 @@ test('a deleted or voided payment quickbooks no longer returns unmarks only the 
     config()->set('fleetbase.connection.db', 'sqlite');
     DB::purge('sqlite');
     $schema = DB::connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
 
     try {
         ConnectedCompany::create($schema, 'company-a', 'realm-1');
@@ -1136,6 +1141,7 @@ test('a payment read does not unmark an invoice that payment did not pay', funct
     config()->set('fleetbase.connection.db', 'sqlite');
     DB::purge('sqlite');
     $schema = DB::connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
 
     try {
         ConnectedCompany::create($schema, 'company-a', 'realm-1');
@@ -1254,6 +1260,7 @@ test('a deleted payment unmarks every invoice it paid and leaves the others', fu
     config()->set('fleetbase.connection.db', 'sqlite');
     DB::purge('sqlite');
     $schema = DB::connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
 
     try {
         ConnectedCompany::create($schema, 'company-a', 'realm-1');
@@ -1378,6 +1385,7 @@ test('a missing payment read unmarks every stored invoice on that payment', func
     config()->set('fleetbase.connection.db', 'sqlite');
     DB::purge('sqlite');
     $schema = DB::connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
 
     try {
         ConnectedCompany::create($schema, 'company-a', 'realm-1');
@@ -1502,6 +1510,7 @@ function qboChangedUnreadPaymentDelete(string $failure): void
     config()->set('fleetbase.connection.db', 'sqlite');
     DB::purge('sqlite');
     $schema = DB::connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
 
     $client = new class($failure) extends QuickBooksClient {
         public int $reads = 0;
@@ -1729,6 +1738,7 @@ test('a delete or void webhook does not create a pending sync row', function () 
     ]);
     DB::purge('sqlite');
     $schema = DB::connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
 
     try {
         $schema->create('quickbooks_connections', function (Blueprint $table) {
@@ -1840,6 +1850,7 @@ test('payments from quickbooks leave linked and unlinked payment webhooks to the
     ]);
     DB::purge('sqlite');
     $schema = DB::connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
 
     try {
         $schema->create('quickbooks_links', function (Blueprint $table) {
@@ -1960,6 +1971,7 @@ test('a payment stored under its quickbooks id queues the fleetbase invoice', fu
     ]);
     DB::purge('sqlite');
     $schema = DB::connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
 
     try {
         $schema->create('quickbooks_links', function (Blueprint $table) {
@@ -2089,6 +2101,7 @@ test('a connection is not shared with another organization on the same realm', f
     config()->set('fleetbase.connection.db', 'sqlite');
     DB::purge('sqlite');
     $schema = DB::connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
 
     try {
         $schema->create('quickbooks_connections', function (Blueprint $table) {

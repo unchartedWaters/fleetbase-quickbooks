@@ -318,6 +318,20 @@ class SyncLedger
     }
 
     /**
+     * Whether a customer this email or name matches is one the organization keeps out of QuickBooks.
+     */
+    public function matchesExcluded(string $email, string $name): bool
+    {
+        foreach ($this->matchCustomers($email, $name) as $match) {
+            if (($match[CustomerPreferences::EXCLUDED_KEY] ?? false) === true) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * @param array<string, mixed> $attributes
      */
     public function putLink(array $attributes): void
