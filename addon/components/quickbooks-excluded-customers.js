@@ -1,7 +1,7 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
-import { debounce } from '@ember/runloop';
+import { debounceTask } from 'ember-lifeline';
 import { inject as service } from '@ember/service';
 
 const NAMESPACE = 'quickbooks/int/v1';
@@ -68,7 +68,7 @@ export default class QuickbooksExcludedCustomersComponent extends Component {
     @action
     search(event) {
         this.query = event.target.value;
-        debounce(this, this.load, SEARCH_DELAY);
+        debounceTask(this, 'load', SEARCH_DELAY);
     }
 
     @action
