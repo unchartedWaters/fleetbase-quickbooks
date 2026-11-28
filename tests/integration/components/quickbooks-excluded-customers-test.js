@@ -54,7 +54,7 @@ class FetchStubService extends Service {
     }
 }
 
-module('Integration | Component | quickbooks-excluded-customers', function (hooks) {
+module('Integration | Component | quickbooks-excluded-customers', (hooks) => {
     setupRenderingTest(hooks);
 
     hooks.beforeEach(function () {
