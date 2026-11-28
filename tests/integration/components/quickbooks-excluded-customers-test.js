@@ -39,14 +39,18 @@ class FetchStubService extends Service {
         const all = [ADA, BEA].map((customer) => ({ ...customer, excluded: this.kept.some((kept) => kept.uuid === customer.uuid) }));
         const customers = text === '' ? all.filter((customer) => customer.excluded) : all.filter((customer) => customer.name.toLowerCase().includes(text));
 
-        return { customers, can_edit: this.canEdit };
+        const result = { customers, can_edit: this.canEdit };
+
+        return result;
     }
 
     async post(path, body) {
         this.posts.push([path, body]);
         this.kept = body.excluded ? [...this.kept, ADA] : this.kept.filter((customer) => customer.uuid !== body.customer);
 
-        return { customer: { uuid: body.customer, excluded: body.excluded } };
+        const result = { customer: { uuid: body.customer, excluded: body.excluded } };
+
+        return result;
     }
 }
 
@@ -104,7 +108,7 @@ module('Integration | Component | quickbooks-excluded-customers', function (hook
         assert.deepEqual(this.notifications.messages, [['success', 'Bea Logistics will sync with QuickBooks again.']]);
     });
 
-    test('a search with no match says so', async function (assert) {
+    test('a search with no match says so', async (assert) => {
         await render(hbs`<QuickbooksExcludedCustomers />`);
 
         await fillIn('[data-test-excluded-search]', 'zzz');

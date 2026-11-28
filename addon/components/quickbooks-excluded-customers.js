@@ -25,8 +25,8 @@ export default class QuickbooksExcludedCustomersComponent extends Component {
     // The latest request wins: an answer to an older search must not replace a newer one.
     latest = 0;
 
-    constructor() {
-        super(...arguments);
+    constructor(owner, args) {
+        super(owner, args);
         this.load();
     }
 
@@ -53,7 +53,7 @@ export default class QuickbooksExcludedCustomersComponent extends Component {
             this.customers = result?.customers ?? [];
             this.canEdit = result?.can_edit === true;
             this.loadFailed = false;
-        } catch (error) {
+        } catch {
             if (request === this.latest) {
                 this.customers = [];
                 this.loadFailed = true;

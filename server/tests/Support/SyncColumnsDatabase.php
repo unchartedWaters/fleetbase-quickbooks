@@ -77,8 +77,11 @@ class SyncColumnsDatabase
         ]);
     }
 
-    public static function exclude(string $customerUuid, string $companyUuid = 'company-uuid', bool $excluded = true): void
-    {
+    public static function exclude(
+        string $customerUuid,
+        string $companyUuid = 'company-uuid',
+        bool $excluded = true,
+    ): void {
         DB::table('quickbooks_customer_preferences')->insert([
             'uuid'          => 'pref-' . $companyUuid . '-' . $customerUuid,
             'company_uuid'  => $companyUuid,

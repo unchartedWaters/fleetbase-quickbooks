@@ -27,8 +27,10 @@ test('the create migration builds every table and index, runs twice and rolls ba
         $preferences = require $files[1];
         $preferences->up();
         $preferences->up();
-        expect(Schema::hasColumns('quickbooks_customer_preferences', ['company_uuid', 'customer_uuid', 'excluded']))->toBeTrue()
-            ->and(Schema::hasIndex('quickbooks_customer_preferences', 'quickbooks_customer_preferences_unique'))->toBeTrue();
+        $columns = ['company_uuid', 'customer_uuid', 'excluded'];
+        $unique  = 'quickbooks_customer_preferences_unique';
+        expect(Schema::hasColumns('quickbooks_customer_preferences', $columns))->toBeTrue()
+            ->and(Schema::hasIndex('quickbooks_customer_preferences', $unique))->toBeTrue();
 
         $indexes = [
             'quickbooks_connections' => [
