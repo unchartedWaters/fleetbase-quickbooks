@@ -14,6 +14,11 @@ Upgrading from 0.0.2: read the one-time effects in
   date differs are updated once where Fleetbase is Primary for payments.
 - New permission `quickbooks change-company connection`: run
   `php artisan fleetbase:create-permissions`.
+- An organization can keep individual customers out of QuickBooks sync, from
+  QuickBooks Setup (see [Customers kept out of
+  QuickBooks](docs/SETUP.md#customers-kept-out-of-quickbooks)).
+  It adds the table `quickbooks_customer_preferences`: run
+  `php artisan migrate` after updating.
 - Removed the empty `WebhookSubscriptions` class. Fleetbase never called Intuit
   to register webhooks; the endpoint is still set in the Intuit developer
   portal.
