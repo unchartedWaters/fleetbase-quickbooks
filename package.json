@@ -47,7 +47,7 @@
     "@fleetbase/ember-core": "^0.3.27",
     "@fleetbase/ember-ui": "^0.4.7",
     "@fortawesome/ember-fontawesome": "^2.0.0",
-    "@fortawesome/fontawesome-svg-core": "6.4.0",
+    "@fortawesome/fontawesome-svg-core": "7.3.1",
     "@fortawesome/free-solid-svg-icons": "6.4.0",
     "@glimmer/component": "^1.1.2",
     "@glimmer/tracking": "^1.1.2",
