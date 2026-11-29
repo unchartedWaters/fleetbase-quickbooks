@@ -148,7 +148,9 @@ screens without the surrounding Fleetbase console menus.
   QuickBooks values (QuickBooks Primary, or From QuickBooks). A part-paid
   invoice has no paid date in Fleetbase.
 - **Wallets** — a QuickBooks account (`Other Current Asset`). Fleetbase sends
-  the wallet public ID as `AcctNum` only when that ID is 7 characters or fewer.
+  the wallet public ID as `AcctNum` only for a wallet whose reference is
+  `fleetbase` (a Fleetbase-origin wallet), and only when that ID is 7 characters
+  or fewer.
   Longer public IDs, such as `wallet_` plus 10 characters, are not sent. If the
   link is lost, a unique account with the same name and currency is reattached
   instead of creating a duplicate; an account another wallet is linked to is
@@ -643,9 +645,11 @@ console has no Test connection button. Tokens are refreshed before a sync,
 import, webhook job, or connection test when they expire within 5 minutes. HTTP
 401 during a sync first refreshes the token and retries that call once. The
 console asks to connect QuickBooks again only when Intuit refuses the refresh
-token (`invalid_grant`) or the new token is also refused. A refresh that fails
-for another reason (for example a 503) does not ask to reconnect: the row that
-hit it is retried later, the rest of that run is left pending, and the refresh
+token (`invalid_grant`) or the new token is also refused. Then the
+organization's owner also gets an in-app `QuickBooks needs reauthorization`
+notification, at most once an hour, until QuickBooks is connected again. A
+refresh that fails for another reason (for example a 503) does not ask to
+reconnect: the row that hit it is retried later, the rest of that run is left pending, and the refresh
 is not tried again until the next scheduled run (a Sync now or drain run does
 not queue another run straight away). The same refresh-and-retry applies when
 QuickBooks answers a batch with an authentication fault on every item instead of
@@ -1166,14 +1170,15 @@ webhook verifier again, and connect each organization again.
 
 ### Developer checkout
 
-On this machine the repository is checked out at `/opt/fleetbase-quickbooks` on `main`, next to Fleetbase, not inside the Fleetbase tree. `application`, `queue`, and `scheduler` use the published `fleetbase/fleetbase-api:latest` image. That image does not contain this package. Do not build a custom API image for it. The running console bakes this engine into its image. A change in this checkout shows up in the API through the read-only mount. The console UI stays at that image build until the console image is rebuilt.
+In the reference deployment the repository is checked out at `<checkout>` (for example `/opt/fleetbase-quickbooks`) on `main`, next to Fleetbase, not inside the Fleetbase tree. `application`, `queue`, and `scheduler` use the published `fleetbase/fleetbase-api:latest` image. That image does not contain this package. Do not build a custom API image for it. The running console bakes this engine into its image. A change in this checkout shows up in the API through the read-only mount. The console UI stays at that image build until the console image is rebuilt.
 
-1. Check out this repository to `/opt/fleetbase-quickbooks` on `main`.
-2. Point the Fleetbase app at that directory. Composer path repository `../../fleetbase-quickbooks`, console dependency `link:../../fleetbase-quickbooks`, and a read-only mount of `/opt/fleetbase-quickbooks` at `/fleetbase/packages/quickbooks`. A symlink at `packages/quickbooks` can point at the same checkout. These Fleetbase edits stay local and are not committed to `fleetbase/fleetbase`.
+1. Check out this repository to `<checkout>` on `main`.
+2. Point the Fleetbase app at that directory. Composer path repository `../../fleetbase-quickbooks`, console dependency `link:../../fleetbase-quickbooks`, and a read-only mount of `<checkout>` at `/fleetbase/packages/quickbooks`. A symlink at `packages/quickbooks` can point at the same checkout. These Fleetbase edits stay local and are not committed to `fleetbase/fleetbase`.
 3. Put the existing Fleetbase `APP_KEY` in `api/.env`. Use the key that already decrypts this install.
-4. Start the stack with Docker Compose. `docker-compose.yml` mounts `./api/.env` into `application`, `queue`, and `scheduler`, so all three read the same `APP_KEY`. It mounts `/opt/fleetbase-quickbooks` read-only at `/fleetbase/packages/quickbooks`. The entrypoint for those three services is `/fleetbase/packages/quickbooks/docker/ensure-quickbooks-extension.sh`. Console and API image builds take the package from a BuildKit context named `quickbooks`, not from a copy inside the Fleetbase tree.
+4. Start the stack with Docker Compose. `docker-compose.yml` mounts `./api/.env` into `application`, `queue`, and `scheduler`, so all three read the same `APP_KEY`. It mounts `<checkout>` read-only at `/fleetbase/packages/quickbooks`. The entrypoint for those three services is `/fleetbase/packages/quickbooks/docker/ensure-quickbooks-extension.sh`. Console and API image builds take the package from a BuildKit context named `quickbooks`, not from a copy inside the Fleetbase tree.
 5. On start, that script exits with an error if `/fleetbase/packages/quickbooks`
-   is missing. It Composer-requires `unchartedwaters/quickbooks-api:0.0.2` when
+   is missing. It Composer-requires `unchartedwaters/quickbooks-api:<version>` (the mounted
+   `composer.json` version, currently 0.0.2) when
    the provider is not installed, or when the mounted `composer.json` version or
    `require` entries differ from the installed package. It then runs
    `php artisan migrate --force` unless `QUICKBOOKS_SKIP_MIGRATE` is `1`.
@@ -1215,7 +1220,7 @@ now and the schedule do not need the public redirect once a connection exists.
 
 PHP 8.2 is the supported version. It matches Fleetbase and is the version CI runs (`.github/workflows/server.yml`).
 
-From `packages/quickbooks`:
+From the package root (`packages/quickbooks` when mounted inside a Fleetbase tree):
 
 ```bash
 composer test:unit
