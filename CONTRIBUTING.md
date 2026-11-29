@@ -117,11 +117,11 @@ accounts), and products with QuickBooks Online.
 PHP 8.2 is the supported and CI version, matching Fleetbase.
 
 Back end versions follow Fleetbase. Its API requires PHP `>=8.2 <8.5` and the
-v0.8.1 image runs PHP 8.2.35, so `composer.json` requires the same range and
+v0.8.3 image runs PHP 8.2.35, so `composer.json` requires the same range and
 resolves the lock for PHP 8.2 (`config.platform.php`). `composer.lock` pins
 every package that Fleetbase's API also ships to the version in the
 `/fleetbase/api/composer.lock` of the `fleetbase/fleetbase-api` image for the
-newest supported release (v0.8.1 now). Fleetbase installs `laravel/framework`
+newest supported release (v0.8.3 now). Fleetbase installs `laravel/framework`
 12.72.0, which replaces the `illuminate/*` packages, so those are locked at
 v12.72.0. `composer/pcre` 3.4.0, which Fleetbase ships, conflicts with
 PHPStan before 2.2.2, so the dev dependency is PHPStan 2. When Fleetbase
@@ -189,7 +189,7 @@ Otherwise the run stops after the lookup. The rules are in
 
 Each run that checks a release keeps its screenshots and logs for 90 days as
 the `fleetbase-<version>-results` artifact, such as
-`fleetbase-v0.8.1-results`, passed or failed. A release with that artifact
+`fleetbase-v0.8.3-results`, passed or failed. A release with that artifact
 counts as checked, so the schedule does not retry a failed release: run the
 workflow by hand from the Actions tab after a fix. A run by hand always
 checks; to check an older release, give its tag, such as `v0.8.1`, as
