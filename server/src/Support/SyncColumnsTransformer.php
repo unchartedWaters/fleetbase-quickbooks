@@ -4,6 +4,7 @@ namespace Fleetbase\Quickbooks\Support;
 
 use Fleetbase\Contracts\PreparesResourceTransformation;
 use Fleetbase\Contracts\ResourceTransformer;
+use Fleetbase\Quickbooks\Models\CustomerPreference;
 use Fleetbase\Quickbooks\Models\Link;
 use Fleetbase\Quickbooks\Models\PendingSync;
 use Fleetbase\Support\ResourceTransformerContext;
@@ -17,7 +18,7 @@ use Illuminate\Support\Collection;
 
 /**
  * Adds a QuickBooks summary to the console's Customers and Invoices rows, in meta.quickbooks, where a
- * table column reads it: status (synced, waiting, failed, not_synced), QuickBooks ID and last sync time.
+ * table column reads it: status (synced, waiting, failed, excluded, not_synced), QuickBooks ID and last sync time.
  * One query for the links and one for the queue cover the whole page.
  *
  * @SuppressWarnings("PHPMD.CouplingBetweenObjects") It ties Fleetbase's contracts to the plugin's tables.
@@ -129,13 +130,15 @@ class SyncColumnsTransformer implements ResourceTransformer, PreparesResourceTra
             $state[$record] = ($state[$record] ?? '') === 'pending' ? 'pending' : (string) $row->status;
         }
 
+        $excluded  = $this->excludedCustomers($type, $models, $companies);
         $summaries = [];
         foreach ($models as $model) {
             $key  = self::record($model->company_uuid, $model->uuid);
             $link = $linked[$key] ?? null;
+            $kept = isset($excluded[self::record($model->company_uuid, self::customerOf($type, $model))]);
 
             $summaries[self::key($model, $type)] = [
-                'status'    => $this->status($state[$key] ?? null, $link !== null),
+                'status'    => $this->status($state[$key] ?? null, $link !== null, $kept),
                 'id'        => $link === null ? null : (string) $link->qbo_id,
                 'synced_at' => $link?->updated_at === null
                     ? null
@@ -146,9 +149,40 @@ class SyncColumnsTransformer implements ResourceTransformer, PreparesResourceTra
         return $summaries;
     }
 
-    private function status(?string $queued, bool $linked): string
+    /**
+     * The customers among these rows' own (or, for an invoice, its customer) that the organization keeps
+     * out of QuickBooks, keyed by organization and customer.
+     *
+     * @param array<int, Model>  $models
+     * @param array<int, string> $companies
+     *
+     * @return array<string, true>
+     */
+    private function excludedCustomers(string $type, array $models, array $companies): array
+    {
+        $customers = array_values(array_unique(array_filter(
+            array_map(static fn (Model $model): string => self::customerOf($type, $model), $models)
+        )));
+        $kept      = [];
+        $rows      = CustomerPreference::query()->toBase()
+            ->where('excluded', true)->whereIn('customer_uuid', $customers)->whereIn('company_uuid', $companies)
+            ->get(['company_uuid', 'customer_uuid']);
+        foreach ($rows as $row) {
+            $kept[self::record($row->company_uuid, $row->customer_uuid)] = true;
+        }
+
+        return $kept;
+    }
+
+    private static function customerOf(string $type, Model $model): string
+    {
+        return $type === 'customer' ? (string) $model->uuid : (string) $model->getAttribute('customer_uuid');
+    }
+
+    private function status(?string $queued, bool $linked, bool $excluded): string
     {
         return match (true) {
+            $excluded             => 'excluded',
             $queued === 'pending' => 'waiting',
             $queued === 'failed'  => 'failed',
             $linked               => 'synced',

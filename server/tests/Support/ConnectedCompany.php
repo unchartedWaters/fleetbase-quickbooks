@@ -14,6 +14,7 @@ class ConnectedCompany
 {
     public static function create(Builder $schema, string $companyUuid, string $realmId): void
     {
+        CustomerPreferencesTable::ensure($schema);
         if ($schema->hasTable('quickbooks_connections') === false) {
             $schema->create('quickbooks_connections', function (Blueprint $table) {
                 $table->char('uuid', 36)->primary();

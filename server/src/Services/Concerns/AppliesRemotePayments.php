@@ -3,6 +3,7 @@
 namespace Fleetbase\Quickbooks\Services\Concerns;
 
 use Fleetbase\Quickbooks\Services\SyncLedger;
+use Fleetbase\Quickbooks\Support\ExcludedCustomers;
 use Fleetbase\Quickbooks\Support\PaymentTokens;
 
 /**
@@ -29,7 +30,7 @@ trait AppliesRemotePayments
         $invoiceUuid = isset($ledger->invoices[$localUuid]) === true
             ? $localUuid
             : $this->invoiceUuidForPayment($ledger, $connection, $remote);
-        if ($invoiceUuid === null) {
+        if ($invoiceUuid === null || ExcludedCustomers::invoice($ledger, $invoiceUuid) === true) {
             return false;
         }
         $invoiceLink = $ledger->link($companyUuid, (string) $connection['realm_id'], 'invoice', $invoiceUuid);

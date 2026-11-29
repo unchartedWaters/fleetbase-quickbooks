@@ -10,6 +10,7 @@ const HOST_COMPONENTS = [
     'quickbooks-settings-fields',
     'quickbooks-connection',
     'quickbooks-data-choice',
+    'quickbooks-excluded-customers',
     'quickbooks-activity',
     'widget/quickbooks-sync',
 ];

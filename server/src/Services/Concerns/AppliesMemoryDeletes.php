@@ -3,6 +3,7 @@
 namespace Fleetbase\Quickbooks\Services\Concerns;
 
 use Fleetbase\Quickbooks\Models\Link;
+use Fleetbase\Quickbooks\Support\ExcludedCustomers;
 
 /**
  * The in-memory directory's version of QuickBooks deletes: the same retiring, voiding and
@@ -131,6 +132,11 @@ trait AppliesMemoryDeletes
             return;
         }
         $pendingUuids = [$uuid];
+        // A customer kept out of QuickBooks, and its invoices, stay as they are.
+        $record = ['local_type' => $localType, 'local_uuid' => $uuid];
+        if (ExcludedCustomers::row($memory, $record) === true) {
+            return;
+        }
         if ($localType === 'invoice') {
             $this->voidMemoryInvoice($companyUuid, $realmId, $uuid);
         } elseif ($localType === 'payment') {

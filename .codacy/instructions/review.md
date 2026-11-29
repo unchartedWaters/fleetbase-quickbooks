@@ -33,6 +33,14 @@
   when it connects, saves or resets. Template edits must never change or queue
   an organization that has a copy. `SyncSettingsResolver` merges config
   defaults, global row, organization row. The default Primary is QuickBooks.
+- An organization can keep a customer out of QuickBooks
+  (`quickbooks_customer_preferences`, `CustomerPreferenceController`, needs
+  `quickbooks update settings`). `FleetbaseDirectory` marks such customers
+  (`CustomerPreferences::EXCLUDED_KEY`) when it loads them; the engine reads
+  only that mark (`Support\ExcludedCustomers`). A new path that sends a
+  customer or invoice to QuickBooks, or applies a QuickBooks change or delete to
+  one, must honor it. The preference is per organization and never read across
+  companies.
 - User-visible server text is a translation key in `translations/en-us.yaml`.
   Activity errors are rendered and named per record by `ActivityErrors`;
   a note not about its record goes in `ActivityErrors::GENERAL_NOTES`.

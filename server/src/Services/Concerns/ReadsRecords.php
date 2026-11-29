@@ -3,6 +3,7 @@
 namespace Fleetbase\Quickbooks\Services\Concerns;
 
 use Fleetbase\Quickbooks\Models\Link;
+use Fleetbase\Quickbooks\Services\CustomerPreferences;
 use Fleetbase\Quickbooks\Services\SyncEngine;
 use Fleetbase\Quickbooks\Services\SyncLedger;
 use Fleetbase\Quickbooks\Support\CustomerMapper;
@@ -289,7 +290,8 @@ trait ReadsRecords
             $rows[(string) $customer->uuid] = $row;
         }
 
-        return $rows;
+        // A customer the organization keeps out of QuickBooks carries the mark, so the engine needs no query.
+        return (new CustomerPreferences())->marked($rows, $companyUuid);
     }
 
     /**

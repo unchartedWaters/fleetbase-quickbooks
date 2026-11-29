@@ -12,6 +12,7 @@ use Fleetbase\Quickbooks\Services\SyncLedger;
 use Fleetbase\Quickbooks\Support\CustomerMapper;
 use Fleetbase\Quickbooks\Support\InvoiceMapper;
 use Fleetbase\Quickbooks\Support\SyncSuppressor;
+use Fleetbase\Quickbooks\Tests\Support\CustomerPreferencesTable;
 use Illuminate\Container\Container;
 use Illuminate\Database\QueryException;
 use Illuminate\Database\Schema\Blueprint;
@@ -1616,6 +1617,7 @@ test('an invoice customer and currency from quickbooks are saved and an empty va
 
 function directoryWebhookSchema(Illuminate\Database\Schema\Builder $schema): void
 {
+    CustomerPreferencesTable::ensure($schema);
     $schema->create('quickbooks_connections', function (Blueprint $table) {
         $table->char('uuid', 36)->primary();
         $table->char('company_uuid', 36);

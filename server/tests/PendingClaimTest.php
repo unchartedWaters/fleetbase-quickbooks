@@ -17,6 +17,7 @@ use Fleetbase\Quickbooks\Support\SecretCipher;
 use Fleetbase\Quickbooks\Support\SettingsKeys;
 use Fleetbase\Quickbooks\Support\SyncSettingsResolver;
 use Fleetbase\Quickbooks\Support\WalletMapper;
+use Fleetbase\Quickbooks\Tests\Support\CustomerPreferencesTable;
 use Fleetbase\Quickbooks\Tests\Support\FakeQuickBooks;
 use Fleetbase\Quickbooks\Tests\Support\MemorySettingsStore;
 use Illuminate\Cache\ArrayStore;
@@ -123,6 +124,7 @@ function claimSqlite(): array
 function claimSchema(): void
 {
     $schema = DB::connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
     $schema->create('quickbooks_connections', function (Blueprint $table) {
         $table->char('uuid', 36)->primary();
         $table->char('company_uuid', 36);

@@ -11,6 +11,7 @@ use Fleetbase\Quickbooks\Services\SyncLedger;
 use Fleetbase\Quickbooks\Support\Batch;
 use Fleetbase\Quickbooks\Support\QuickBooksException;
 use Fleetbase\Quickbooks\Support\WebhookRetry;
+use Fleetbase\Quickbooks\Tests\Support\CustomerPreferencesTable;
 use Fleetbase\Quickbooks\Tests\Support\FakeQuickBooks;
 use Fleetbase\Quickbooks\Tests\Support\ImportDatabase;
 use Illuminate\Cache\ArrayStore;
@@ -1083,6 +1084,7 @@ if (function_exists('qbEnsureCustomerTable') === false) {
             return;
         }
         $schema = $database->connection('sqlite')->getSchemaBuilder();
+        CustomerPreferencesTable::ensure($schema);
         if ($schema->hasTable('contacts') === true) {
             return;
         }

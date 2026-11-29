@@ -4,6 +4,7 @@ namespace Fleetbase\Quickbooks\Services\Concerns;
 
 use Fleetbase\Quickbooks\Models\Link;
 use Fleetbase\Quickbooks\Models\PendingSync;
+use Fleetbase\Quickbooks\Services\CustomerPreferences;
 use Fleetbase\Quickbooks\Services\FleetbaseDirectory;
 use Fleetbase\Quickbooks\Support\SafeLog;
 use Fleetbase\Quickbooks\Support\Translation;
@@ -215,18 +216,20 @@ trait RetiresDeleteBatches
             static fn (string $uuid): bool => $uuid !== '' && in_array($uuid, $voidInvoices, true) === false
         )));
         $customers = array_values(array_unique($state['customers']));
+        // A customer the organization keeps out of QuickBooks, and its invoices, stay as they are:
+        // only the links to what QuickBooks deleted are dropped.
+        [$voidInvoices, $sentInvoices, $customers] = $this->withoutExcludedRecords(
+            $companyUuid,
+            $voidInvoices,
+            $sentInvoices,
+            $customers
+        );
         // Every deleted wallet's pending row is finished, held or not: pushing a held wallet
         // would reactivate the account that was deleted in QuickBooks.
         $settled   = array_values(array_unique($state['wallets']));
         $held      = $this->walletsHoldingBalance($companyUuid, $settled);
         $wallets   = array_values(array_diff($settled, $held));
-        $linkUuids = $state['link_uuids'];
-        foreach ($wallets as $wallet) {
-            foreach ($state['wallet_links'][$wallet] ?? [] as $walletLink) {
-                $linkUuids[] = $walletLink;
-            }
-        }
-        $linkUuids = array_values(array_unique($linkUuids));
+        $linkUuids = $this->deletedLinkUuids($state, $wallets);
 
         $this->updateInvoiceStatuses($companyUuid, $voidInvoices, $sentInvoices);
         foreach ($sentInvoices as $invoiceUuid) {
@@ -240,19 +243,102 @@ trait RetiresDeleteBatches
             'customer' => $customers,
             'wallet'   => $settled,
         ]);
+        $this->noteRemoteDeletes($companyUuid, $this->heldWalletNotes($held, $state['wallet_accounts']));
+    }
+
+    /**
+     * Every link a delete batch drops: the ones it names, and those of each wallet it retires.
+     *
+     * @param array{link_uuids: array<int, string>, wallet_links: array<string, array<int, string>>} $state
+     * @param array<int, string>                                                                     $wallets
+     *
+     * @return array<int, string>
+     */
+    private function deletedLinkUuids(array $state, array $wallets): array
+    {
+        $linkUuids = $state['link_uuids'];
+        foreach ($wallets as $wallet) {
+            foreach ($state['wallet_links'][$wallet] ?? [] as $walletLink) {
+                $linkUuids[] = $walletLink;
+            }
+        }
+
+        return array_values(array_unique($linkUuids));
+    }
+
+    /**
+     * The note on each deleted wallet that stays open because it still holds a balance.
+     *
+     * @param array<int, string>    $held
+     * @param array<string, string> $accounts
+     *
+     * @return array<int, array{local_type: string, local_uuid: string, error: string}>
+     */
+    private function heldWalletNotes(array $held, array $accounts): array
+    {
         $notes = [];
         foreach ($held as $wallet) {
-            $account = (string) ($state['wallet_accounts'][$wallet] ?? '');
             $notes[] = [
                 'local_type' => 'wallet',
                 'local_uuid' => $wallet,
                 'error'      => Translation::encode(
                     'quickbooks.messages.remote-delete-wallet-balance',
-                    ['id' => $account]
+                    ['id' => (string) ($accounts[$wallet] ?? '')]
                 ),
             ];
         }
-        $this->noteRemoteDeletes($companyUuid, $notes);
+
+        return $notes;
+    }
+
+    /**
+     * The records of a delete batch that no customer kept out of QuickBooks owns.
+     *
+     * @param array<int, string> $voidInvoices
+     * @param array<int, string> $sentInvoices
+     * @param array<int, string> $customers
+     *
+     * @return array{0: array<int, string>, 1: array<int, string>, 2: array<int, string>}
+     */
+    private function withoutExcludedRecords(
+        string $companyUuid,
+        array $voidInvoices,
+        array $sentInvoices,
+        array $customers,
+    ): array {
+        if ($voidInvoices === [] && $sentInvoices === [] && $customers === []) {
+            return [$voidInvoices, $sentInvoices, $customers];
+        }
+        $preferences = new CustomerPreferences();
+        $excluded    = $preferences->excludedUuids($companyUuid);
+        if ($excluded === []) {
+            return [$voidInvoices, $sentInvoices, $customers];
+        }
+        $owned = $preferences->invoicesOf($companyUuid, $excluded, array_merge($voidInvoices, $sentInvoices));
+
+        return [
+            $this->withoutUuids($voidInvoices, $owned),
+            $this->withoutUuids($sentInvoices, $owned),
+            $this->withoutUuids($customers, array_fill_keys($excluded, true)),
+        ];
+    }
+
+    /**
+     * @param array<int, string>  $uuids
+     * @param array<string, true> $skip
+     *
+     * @return array<int, string>
+     */
+    private function withoutUuids(array $uuids, array $skip): array
+    {
+        $kept = [];
+        foreach ($uuids as $uuid) {
+            if (isset($skip[$uuid]) === false) {
+                $kept[] = $uuid;
+            }
+        }
+
+        return $kept;
     }
 
     /**

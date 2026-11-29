@@ -36,6 +36,7 @@ $check('migrations ran', ReleaseChecks::missing(
 
 $tables = [
     'quickbooks_connections',
+    'quickbooks_customer_preferences',
     'quickbooks_links',
     'quickbooks_pending_syncs',
     'quickbooks_sync_attempts',

@@ -19,11 +19,18 @@ test('the create migration builds every table and index, runs twice and rolls ba
 
     try {
         $files = glob(dirname(__DIR__) . '/migrations/*.php');
-        expect($files)->toHaveCount(1);
+        expect($files)->toHaveCount(2);
 
         $migration = require $files[0];
         $migration->up();
         $migration->up();
+        $preferences = require $files[1];
+        $preferences->up();
+        $preferences->up();
+        $columns = ['company_uuid', 'customer_uuid', 'excluded'];
+        $unique  = 'quickbooks_customer_preferences_unique';
+        expect(Schema::hasColumns('quickbooks_customer_preferences', $columns))->toBeTrue()
+            ->and(Schema::hasIndex('quickbooks_customer_preferences', $unique))->toBeTrue();
 
         $indexes = [
             'quickbooks_connections' => [
@@ -63,6 +70,8 @@ test('the create migration builds every table and index, runs twice and rolls ba
             expect(Schema::hasColumns($table, $names))->toBeTrue($table);
         }
 
+        $preferences->down();
+        expect(Schema::hasTable('quickbooks_customer_preferences'))->toBeFalse();
         $migration->down();
         foreach (array_keys($indexes) as $table) {
             expect(Schema::hasTable($table))->toBeFalse($table);

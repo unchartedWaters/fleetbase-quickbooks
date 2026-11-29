@@ -413,6 +413,41 @@ does not save an activity row. The console shows that error. A stored realm that
 needs reconnect returns HTTP 422 and saves a skipped activity row, at most once
 per cooldown.
 
+### Customers kept out of QuickBooks
+
+An organization can keep individual customers out of QuickBooks. On QuickBooks
+Setup, under the sync settings, search for a customer by name or email and
+choose **Keep out of QuickBooks**; the list shows every customer kept out, each
+with **Sync with QuickBooks** to let it back in. The preference belongs to the
+organization (the same name in another organization is a different customer) and
+needs `quickbooks update settings`, which the QuickBooks Administrator policy
+grants. A QuickBooks Operator can see the list but not change it. It is stored
+in `quickbooks_customer_preferences`, so run `php artisan migrate` after
+updating.
+
+A customer kept out of QuickBooks is left alone in both directions, whatever the
+sync settings say:
+
+- It is not sent to QuickBooks, and neither are its invoices or their
+  payments. Edits, the daily pass, Sync now and reconcile all skip them: the
+  queued rows are closed with no QuickBooks call and no Activity row.
+- A QuickBooks change to its linked customer or invoices, from a webhook or a
+  sync, is not copied to Fleetbase.
+- The customer import does not link it and does not create a second copy: a
+  QuickBooks customer with its email or name is skipped.
+- When someone deletes the linked customer or invoice in QuickBooks, the link is
+  dropped but the Fleetbase customer is not deleted and its invoices are not
+  voided.
+- Nothing already in QuickBooks is changed or made inactive. An existing link
+  stays, so the QuickBooks records are kept as they were. If the customer is let
+  back in, it and its invoices are queued, and the next sync brings the two
+  sides together as the sync settings say.
+
+On the Customers and Invoices tables, QuickBooks status shows **Kept out of
+QuickBooks** for these customers and their invoices. Customers added to
+Fleetbase later are synced as usual; there is no setting that keeps new
+customers out by default.
+
 ### Tax
 
 **Who works out invoice tax** (`tax_source`) is QuickBooks or Fleetbase, one
@@ -775,7 +810,9 @@ QuickBooks columns. They are hidden until someone turns them on in Customize
 Columns, where they sit under their own QuickBooks heading:
 
 - **QuickBooks status**: Synced (linked and nothing waiting), Waiting (a change
-  is queued), Failed (the last attempt could not be sent; see Activity) or Not
+  is queued), Failed (the last attempt could not be sent; see Activity), Kept
+  out of QuickBooks (a customer, or an invoice of one, that an organization
+  keeps out of the sync; see the section above on keeping customers out) or Not
   synced (no QuickBooks record yet).
 - **QuickBooks ID**: the ID of the linked QuickBooks record. Sort by it or
   filter on it. On Customers, the search box finds it too; the Invoices search

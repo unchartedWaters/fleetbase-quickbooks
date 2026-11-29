@@ -24,6 +24,7 @@ use Fleetbase\Quickbooks\Support\BackoffPolicy;
 use Fleetbase\Quickbooks\Support\Batch;
 use Fleetbase\Quickbooks\Support\ConnectionGate;
 use Fleetbase\Quickbooks\Support\CustomerMapper;
+use Fleetbase\Quickbooks\Support\ExcludedCustomers;
 use Fleetbase\Quickbooks\Support\FleetbaseTax;
 use Fleetbase\Quickbooks\Support\InvoiceMapper;
 use Fleetbase\Quickbooks\Support\InvoiceTax;
@@ -940,11 +941,28 @@ class SyncEngine
             return null;
         }
         $link = $ledger->linkForRemote((string) $connection['realm_id'], self::readEntity($name), $remoteId);
-        if ($link === null) {
+        if ($link === null || $this->linkExcluded($ledger, $name, $link) === true) {
             return null;
         }
 
         return ['name' => $name, 'remote_id' => $remoteId, 'link' => $link];
+    }
+
+    /**
+     * A QuickBooks change to a customer the organization keeps out of QuickBooks, or to one of its
+     * invoices, is not copied. A payment link names its invoice.
+     *
+     * @param array<string, mixed> $link
+     */
+    private function linkExcluded(SyncLedger $ledger, string $name, array $link): bool
+    {
+        $uuid = (string) ($link['local_uuid'] ?? '');
+
+        return match ($name) {
+            'Customer' => ExcludedCustomers::customer($ledger, $uuid),
+            'Account'  => false,
+            default    => ExcludedCustomers::invoice($ledger, $uuid),
+        };
     }
 
     /**
@@ -1236,6 +1254,7 @@ class SyncEngine
         unset($this->refreshFailed[$companyUuid]);
         $this->permanentFailures[$companyUuid] = [];
         $ledger->rebuildIndex();
+        $rows       = $this->withoutExcludedRows($ledger, $companyUuid, $rows);
         $connection = $this->processRows($ledger, $connection, $rows, $settings, $batch, $now, $trigger);
         $connection = $this->runFollowUps($ledger, $connection, $settings, $batch, $now, $trigger);
 
@@ -1252,6 +1271,29 @@ class SyncEngine
         $ledger->batches[]    = $batch;
 
         return $batch;
+    }
+
+    /**
+     * Rows of customers the organization keeps out of QuickBooks, and of their invoices, are closed
+     * here: no QuickBooks call and no Activity row, whichever way they were queued.
+     *
+     * @param array<int, array<string, mixed>> $rows
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function withoutExcludedRows(SyncLedger $ledger, string $companyUuid, array $rows): array
+    {
+        $kept = [];
+        foreach ($rows as $row) {
+            if (ExcludedCustomers::row($ledger, $row) === false) {
+                $kept[] = $row;
+                continue;
+            }
+            $type = (string) $row['local_type'];
+            $ledger->updatePending($companyUuid, $type, (string) $row['local_uuid'], ['status' => 'done']);
+        }
+
+        return $kept;
     }
 
     /**

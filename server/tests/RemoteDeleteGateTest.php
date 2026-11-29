@@ -10,6 +10,7 @@ use Fleetbase\Quickbooks\Support\SettingsKeys;
 use Fleetbase\Quickbooks\Support\SyncSettingsResolver;
 use Fleetbase\Quickbooks\Tests\Support\CapturedJobs;
 use Fleetbase\Quickbooks\Tests\Support\ConnectedCompany;
+use Fleetbase\Quickbooks\Tests\Support\CustomerPreferencesTable;
 use Fleetbase\Quickbooks\Tests\Support\MemorySettingsStore;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
@@ -46,6 +47,7 @@ function rdgDeliver(
     config()->set('fleetbase.connection.db', 'sqlite');
     DB::purge('sqlite');
     $schema = DB::connection('sqlite')->getSchemaBuilder();
+    CustomerPreferencesTable::ensure($schema);
 
     try {
         ConnectedCompany::create($schema, 'company-a', 'realm-1');

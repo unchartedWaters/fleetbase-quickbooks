@@ -38,6 +38,7 @@ class SyncColumnsDatabase
             $table->char('uuid', 36)->primary();
             $table->string('public_id')->nullable();
             $table->char('company_uuid', 36)->nullable();
+            $table->char('customer_uuid', 36)->nullable();
             $table->string('number')->nullable();
             $table->text('meta')->nullable();
             $table->timestamps();
@@ -60,14 +61,34 @@ class SyncColumnsDatabase
         };
     }
 
-    public static function invoice(string $uuid, string $number, string $companyUuid = 'company-uuid'): void
-    {
+    public static function invoice(
+        string $uuid,
+        string $number,
+        string $companyUuid = 'company-uuid',
+        ?string $customerUuid = null,
+    ): void {
         DB::table('ledger_invoices')->insert([
-            'uuid'         => $uuid,
-            'company_uuid' => $companyUuid,
-            'number'       => $number,
-            'created_at'   => now(),
-            'updated_at'   => now(),
+            'uuid'          => $uuid,
+            'company_uuid'  => $companyUuid,
+            'customer_uuid' => $customerUuid,
+            'number'        => $number,
+            'created_at'    => now(),
+            'updated_at'    => now(),
+        ]);
+    }
+
+    public static function exclude(
+        string $customerUuid,
+        string $companyUuid = 'company-uuid',
+        bool $excluded = true,
+    ): void {
+        DB::table('quickbooks_customer_preferences')->insert([
+            'uuid'          => 'pref-' . $companyUuid . '-' . $customerUuid,
+            'company_uuid'  => $companyUuid,
+            'customer_uuid' => $customerUuid,
+            'excluded'      => $excluded,
+            'created_at'    => now(),
+            'updated_at'    => now(),
         ]);
     }
 

@@ -122,6 +122,7 @@ class ImportDatabase
 
     private static function quickbooksTables(Builder $schema): void
     {
+        CustomerPreferencesTable::ensure($schema);
         $schema->create('quickbooks_connections', function (Blueprint $table) {
             $table->char('uuid', 36)->primary();
             $table->char('company_uuid', 36);
