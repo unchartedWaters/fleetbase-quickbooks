@@ -13,7 +13,6 @@ use Fleetbase\Quickbooks\Services\FleetbaseDirectory;
 use Fleetbase\Quickbooks\Services\QuickBooksClient;
 use Fleetbase\Quickbooks\Services\SettingsService;
 use Fleetbase\Quickbooks\Services\SettingsStore;
-use Fleetbase\Quickbooks\Services\WebhookSubscriptions;
 use Fleetbase\Quickbooks\Support\CredentialResolver;
 use Fleetbase\Quickbooks\Support\SecretCipher;
 use Fleetbase\Quickbooks\Support\SettingsKeys;
@@ -668,12 +667,8 @@ SQL);
     }
 })->skip(in_array('sqlite', PDO::getAvailableDrivers(), true) === false, 'PDO SQLite is unavailable.');
 
-test('apply does not call Intuit and the receiver url is computed', function () {
+test('the receiver url is computed', function () {
     config()->set('app.url', 'https://api.example.test');
-    Http::fake();
-
-    $subscriptions = new WebhookSubscriptions();
-    $subscriptions->apply('company', 'company-a');
 
     expect(SettingController::publicReceiverUrl())->toBe('https://api.example.test/quickbooks/int/v1/webhooks');
 
@@ -683,8 +678,6 @@ test('apply does not call Intuit and the receiver url is computed', function () 
     config()->set('fleetbase.console.host', null);
 
     expect(SettingController::publicReceiverUrl())->toBe('/quickbooks/int/v1/webhooks');
-
-    Http::assertNothingSent();
 });
 
 test('a quickbooks delete voids the invoice and retires customers and wallets without an outbound create', function () {

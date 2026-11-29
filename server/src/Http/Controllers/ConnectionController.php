@@ -22,7 +22,6 @@ use Fleetbase\Quickbooks\Services\QuickBooksClient;
 use Fleetbase\Quickbooks\Services\SettingsService;
 use Fleetbase\Quickbooks\Services\SettingsStore;
 use Fleetbase\Quickbooks\Services\SyncFlagger;
-use Fleetbase\Quickbooks\Services\WebhookSubscriptions;
 use Fleetbase\Quickbooks\Support\ActivityErrors;
 use Fleetbase\Quickbooks\Support\Authorizer;
 use Fleetbase\Quickbooks\Support\ConnectionGate;
@@ -323,9 +322,6 @@ class ConnectionController extends QuickbooksController
                 return response()->json(['message' => $message], 422);
             }
 
-            // The webhook endpoint is set in the Intuit developer portal. This does not call Intuit.
-            app(WebhookSubscriptions::class)->apply('admin', $companyUuid);
-
             return response()->json(['connected' => true]);
         }
 
@@ -334,8 +330,6 @@ class ConnectionController extends QuickbooksController
             $this->reset()->clear($companyUuid, $level, true);
         }
         $this->persist($connection);
-        // The webhook endpoint is set in the Intuit developer portal. This does not call Intuit.
-        app(WebhookSubscriptions::class)->apply('admin', $companyUuid);
         // The catalog is queued in the background, and that job then starts the first sync.
         $this->queueExistingRecords($companyUuid);
         // Customers in Data Resolution is the control for copying QuickBooks customers.

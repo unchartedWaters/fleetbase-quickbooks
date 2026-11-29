@@ -922,7 +922,7 @@ Paste the URL into the Intuit Endpoint URL.
 The path is `/quickbooks/int/v1/webhooks`. Saving settings does not register
 the URL with Intuit.
 
-Intuit subscription is configured in the Intuit developer portal only. Open the app, choose Webhooks, then Production or Development, and paste this URL into Endpoint URL. Subscribe to Customer, Invoice, Payment, and Account when that type's direction is From QuickBooks or Both. Fleetbase does not call an Intuit API to register the URL, choose entities, or unsubscribe a realm. `WebhookSubscriptions::apply()` does not call Intuit.
+Intuit subscription is configured in the Intuit developer portal only. Open the app, choose Webhooks, then Production or Development, and paste this URL into Endpoint URL. Subscribe to Customer, Invoice, Payment, and Account when that type's direction is From QuickBooks or Both. Fleetbase does not call an Intuit API to register the URL, choose entities, or unsubscribe a realm.
 
 The system webhook verifier is stored encrypted on the install-wide settings row and is not shown again after save. Leave the field blank to keep the saved token.
 
@@ -1198,7 +1198,7 @@ image is rebuilt.
 5. On start, that script exits with an error if `/fleetbase/packages/quickbooks`
    is missing. It Composer-requires `unchartedwaters/quickbooks-api:<version>`
    (the mounted
-   `composer.json` version, currently 0.0.2) when
+   `composer.json` version, currently 0.0.3) when
    the provider is not installed, or when the mounted `composer.json` version or
    `require` entries differ from the installed package. It then runs
    `php artisan migrate --force` unless `QUICKBOOKS_SKIP_MIGRATE` is `1`.
