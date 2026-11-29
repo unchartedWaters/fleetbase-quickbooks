@@ -101,7 +101,9 @@ accounts), and products with QuickBooks Online.
   least 20 pending rows are already due. The customer catalog can also start a
   minute, and it is skipped when Customers is off. Sync now still runs before
   that interval. One flagged row does not start the next minute. Sync now
-  processes one pending page and does not drain the rest of the queue.
+  processes one pending page. When that page was full and rows are still due,
+  it queues a drain that works through the rest of the queue a page at a time
+  (see [docs/SETUP.md](docs/SETUP.md#sync)).
 - Deletes: a Fleetbase customer or wallet delete makes the linked QuickBooks
   record inactive, and a deleted invoice line is removed from the QuickBooks
   invoice (item `meta` keeps each line's QuickBooks id). A QuickBooks delete

@@ -55,8 +55,10 @@ and earlier, including 0.7.x and `core-api` 1.x, are not supported.
 2. As an installation administrator, open Admin → QuickBooks → Settings and
    save the Intuit Client ID and Client secret.
 3. As an organization administrator, or a user with the QuickBooks
-   Administrator or QuickBooks Operator role, open Organization settings →
-   QuickBooks Setup and connect. See
+   Administrator role, open Organization settings → QuickBooks Setup and
+   connect. A QuickBooks Operator can connect again only the company the
+   organization already uses; a first connection or a different company needs
+   `quickbooks change-company connection`. See
    [Permissions](docs/SETUP.md#permissions).
 
 The rest of setup is in [docs/SETUP.md](docs/SETUP.md).

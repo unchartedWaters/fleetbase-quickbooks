@@ -10,7 +10,7 @@ class Quickbooks
     public string $name = 'quickbooks';
 
     /**
-     * Produces QuickbooksFullAccess and QuickbooksReadOnly.
+     * Produces QuickbooksAdministrator and QuickbooksOperator.
      */
     public string $policyName = 'Quickbooks';
 

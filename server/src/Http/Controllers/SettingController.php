@@ -91,7 +91,6 @@ class SettingController extends QuickbooksController
         $this->stripReadOnly($mergedSync);
         $this->store->put($syncKey, $mergedSync);
         // The global row is only a template: no organization that has its own copy changes, so nothing is queued.
-        $this->applyWebhookSubscriptions($companyUuid);
 
         return response()->json($this->payload($request));
     }
@@ -509,25 +508,6 @@ class SettingController extends QuickbooksController
         }
 
         return 'https://' . $url;
-    }
-
-    /**
-     * The webhook endpoint is set in the Intuit developer portal.
-     * apply() does not call Intuit, and saving settings does not mean Intuit accepted a subscription.
-     */
-    private function applyWebhookSubscriptions(string $companyUuid): void
-    {
-        $class = 'Fleetbase\\Quickbooks\\Services\\WebhookSubscriptions';
-        if (class_exists($class) === false) {
-            return;
-        }
-
-        $subscriptions = app($class);
-        if (is_object($subscriptions) === false || method_exists($subscriptions, 'apply') === false) {
-            return;
-        }
-
-        $subscriptions->apply('admin', $companyUuid);
     }
 
     /**
