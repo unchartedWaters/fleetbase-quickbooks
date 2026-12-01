@@ -11,6 +11,7 @@ PHP package reads from outside those folders is missing after an install.
 """
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -77,8 +78,7 @@ def pack_paths() -> list[str]:
 
 def strip_dot_slash(path):
     """Drop a leading ./ the way the CLI normalises an autoload path."""
-    path = str(path)
-    return path[2:] if path.startswith("./") else path
+    return re.sub(r"^\./", "", str(path))
 
 
 def autoload_roots(autoload):
@@ -90,7 +90,7 @@ def autoload_roots(autoload):
     values += [autoload.get("classmap", []), autoload.get("files", [])]
     for value in values:
         for item in value if isinstance(value, list) else [value]:
-            top = strip_dot_slash(item).split("/")[0]
+            top = strip_dot_slash(item).partition("/")[0]
             if top not in ("", ".", ".."):
                 roots.add(top)
     return roots
