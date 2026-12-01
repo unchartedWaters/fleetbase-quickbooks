@@ -4,10 +4,32 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Fleetbase v0.8.3 (api/composer.json): fleetbase/core-api ^2.0.5,
+    # fleetops-api ^0.7.3, ledger-api ^0.1.0, laravel/framework ^12.69.
+    # Dependabot cannot read Fleetbase's versions, so these hold the minor and
+    # major lines Fleetbase ships; patch updates still arrive. Remove an entry
+    # when a Fleetbase release moves to the new line.
+    ignore:
+      - dependency-name: "fleetbase/*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: laravel/framework
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "illuminate/*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    # Fleetbase v0.8.3 (console/package.json, and the ember-ui, fleetops and
+    # ledger engine package.json files on npm) ships @fleetbase/ember-core
+    # ^0.3.27, @fleetbase/ember-ui ^0.4.7, ember-fontawesome ^2.0.0, exact
+    # @fortawesome/fontawesome-svg-core and free-solid-svg-icons 6.4.0,
+    # ember-math-helpers ^4 (ember-ui) and concurrently ^8.2.2. A second copy of
+    # any of them next to Fleetbase's breaks icons or helpers, so hold the lines
+    # below. ember-core 0.4.0 belongs to Fleetbase v0.9.0 (release/v0.9.0, not
+    # yet tagged); ember-ui 0.4.7 still needs ember-core ^0.3.24. Remove an
+    # entry when a Fleetbase release moves to the new line.
+    #
     # Shared with Fleetbase 0.8.3, which ships ember-resolver ^11 (13 breaks
     # ember-can), ember-intl 6.3.2, ember-data 4.12, legacy-built-in-components
     # ^0.4.2, eslint-plugin-ember ^11 and ember-source ~5.4 (engines build
@@ -16,6 +38,18 @@ updates:
     # ember-load-initializers 3 (no tests run), ember-template-lint 7 (new
     # no-builtin-form-components errors).
     ignore:
+      - dependency-name: "@fleetbase/ember-core"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@fleetbase/ember-ui"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@fortawesome/fontawesome-svg-core"
+      - dependency-name: "@fortawesome/free-solid-svg-icons"
+      - dependency-name: "@fortawesome/ember-fontawesome"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: ember-math-helpers
+        update-types: ["version-update:semver-major"]
+      - dependency-name: concurrently
+        update-types: ["version-update:semver-major"]
       - dependency-name: ember-resolver
         update-types: ["version-update:semver-major"]
       - dependency-name: ember-intl
