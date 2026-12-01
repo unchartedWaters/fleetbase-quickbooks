@@ -34,7 +34,16 @@ API_REQUIRED = (
 
 API_REQUIRED_PREFIXES = ("server/migrations/",)
 
-ALWAYS_EXCLUDED = {".git", ".github", "node_modules", "vendor", "server_vendor", ".fleetbase", "dist", "tmp"}
+ALWAYS_EXCLUDED = {
+    ".git",
+    ".github",
+    "node_modules",
+    "vendor",
+    "server_vendor",
+    ".fleetbase",
+    "dist",
+    "tmp",
+}
 DOC_FILES = ("readme", "license", "licence", "changelog", "copying")
 
 
@@ -66,25 +75,32 @@ def pack_paths() -> list[str]:
     return [item["path"] for item in files if isinstance(item, dict) and "path" in item]
 
 
-def autoload_roots(autoload: dict) -> set[str]:
+def strip_dot_slash(path):
+    """Drop a leading ./ the way the CLI normalises an autoload path."""
+    path = str(path)
+    return path[2:] if path.startswith("./") else path
+
+
+def autoload_roots(autoload):
     """Top-level paths the autoload maps reference, as the CLI's `composerPaths`."""
-    roots: set[str] = set()
-    values: list = []
+    roots = set()
+    values = []
     for kind in ("psr-4", "psr-0"):
         values += list(autoload.get(kind, {}).values())
     values += [autoload.get("classmap", []), autoload.get("files", [])]
     for value in values:
         for item in value if isinstance(value, list) else [value]:
-            top = str(item).removeprefix("./").split("/")[0]
+            top = strip_dot_slash(item).split("/")[0]
             if top not in ("", ".", ".."):
                 roots.add(top)
     return roots
 
 
-def api_archive_paths(composer: dict) -> list[str]:
+def api_archive_paths(composer):
+    """Files the CLI puts in the api archive, relative to the package root."""
     roots = autoload_roots(composer.get("autoload", {})) | {"composer.json"}
     dev_paths = {
-        str(path).removeprefix("./").rstrip("/")
+        strip_dot_slash(path).rstrip("/")
         for value in composer.get("autoload-dev", {}).get("psr-4", {}).values()
         for path in (value if isinstance(value, list) else [value])
     }
@@ -92,7 +108,7 @@ def api_archive_paths(composer: dict) -> list[str]:
         if entry.is_file() and entry.name.lower().split(".")[0] in DOC_FILES:
             roots.add(entry.name)
 
-    paths: list[str] = []
+    paths = []
     for root in sorted(roots):
         start = Path(root)
         if not start.exists():
@@ -100,12 +116,8 @@ def api_archive_paths(composer: dict) -> list[str]:
         for found in [start, *start.rglob("*")] if start.is_dir() else [start]:
             relative = found.as_posix()
             parts = set(relative.split("/"))
-            if (
-                not found.is_file()
-                or found.is_symlink()
-                or parts & ALWAYS_EXCLUDED
-                or any(relative == dev or relative.startswith(dev + "/") for dev in dev_paths)
-            ):
+            in_dev = any(relative == dev or relative.startswith(dev + "/") for dev in dev_paths)
+            if not found.is_file() or found.is_symlink() or parts & ALWAYS_EXCLUDED or in_dev:
                 continue
             paths.append(relative)
     return paths

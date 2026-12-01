@@ -222,6 +222,7 @@ export default class QuickbooksActivityComponent extends Component {
             // Rebuilding the pager removes the button that had focus, so focus moves to the error instead.
             if (pageChange === true) {
                 // Runs after the render. Focusing a node that is gone does nothing, so teardown needs no cancel.
+                // eslint-disable-next-line ember/no-runloop -- ember-lifeline is not in the 0.9 console, so a runtime engine cannot import it
                 later(this, this.focusLoadFailed, 0);
             }
         }
