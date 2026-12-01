@@ -457,6 +457,7 @@ export default class QuickbooksSettingsComponent extends Component {
         const key = firstErrorKey(errors);
         // The render queue is already holding Glimmer's revalidate job, so this
         // runs after the DOM updates.
+        // eslint-disable-next-line ember/no-runloop -- ember-lifeline is not in the 0.9 console, so a runtime engine cannot import it
         schedule('render', () => {
             const root = document.querySelector('[data-test-settings-scope]');
             if (!root || !key) {

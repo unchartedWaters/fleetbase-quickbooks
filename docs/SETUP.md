@@ -1094,10 +1094,11 @@ new Extensions registry. It needs PHP
 `>=8.2 <8.5`, `fleetbase/core-api` `^2.0.1`, `fleetbase/fleetops-api` `^0.7.1`,
 and `fleetbase/ledger-api` `^0.1.0`. Fleetbase 0.8.x and earlier, including 0.7
 and `core-api` 1.x, are not supported (Laravel 12 is required); the `main`
-branch is the line for 0.8. Fleetbase 0.9.0 ships `core-api` 2.0.5. The ranges accept later patch releases of
-the same series on purpose: Fleetbase raises its own requirements with each
-release, and a narrower range would stop `composer require` (and the Docker
-start-up script) from installing this package next to it.
+branch is the line for 0.8. Fleetbase 0.9.0 ships `core-api` 2.0.5. The ranges
+accept later patch releases of the same series on purpose: Fleetbase raises its
+own requirements with each release, and a narrower range would stop
+`composer require` (and the Docker start-up script) from installing this
+package next to it.
 The Ember engine needs Node `>= 22`.
 
 Before you install, have:

@@ -30,8 +30,9 @@ export default class QuickbooksExcludedCustomersComponent extends Component {
         this.load();
     }
 
-    willDestroy() {
-        super.willDestroy(...arguments);
+    willDestroy(...args) {
+        super.willDestroy(...args);
+        // eslint-disable-next-line ember/no-runloop -- ember-lifeline is not in the 0.9 console, so a runtime engine cannot import it
         cancel(this.searchTimer);
     }
 
@@ -73,6 +74,7 @@ export default class QuickbooksExcludedCustomersComponent extends Component {
     @action
     search(event) {
         this.query = event.target.value;
+        // eslint-disable-next-line ember/no-runloop -- ember-lifeline is not in the 0.9 console, so a runtime engine cannot import it
         this.searchTimer = debounce(this, this.load, SEARCH_DELAY);
     }
 
