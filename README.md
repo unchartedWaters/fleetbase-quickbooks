@@ -29,22 +29,29 @@ for 0.8.
 
 ## Install
 
-1. From the Fleetbase directory, install the extension from the Fleetbase
-   registry. Pass `--path` when that directory is not the current one.
+Fleetbase 0.9 installs extensions from the Extensions registry. The API
+installs the Composer package into `api/extensions`, and the console mounts the
+extension's prebuilt engine at boot, so there is no console rebuild. The
+instance must be registered with the registry (Admin → Registry Service) and run
+a worker on the `installer` queue, which Fleetbase's Docker setup runs.
+
+1. Install the extension. Either open Extensions in the console, find
+   QuickBooks and choose Install, or from a shell with the Fleetbase CLI 2:
 
    ```bash
    flb install @unchartedwaters/fleetbase-quickbooks
    ```
 
-   This adds the Composer package `unchartedwaters/quickbooks-api` and the npm
-   package `@unchartedwaters/fleetbase-quickbooks`. To install from a checkout
-   instead, see
+   Pass `--path` with the Fleetbase directory, or `--docker`, when you are not
+   in it. This adds the Composer package `unchartedwaters/quickbooks-api` to
+   `api/extensions` and mounts the engine `@unchartedwaters/fleetbase-quickbooks`.
+   To install from a checkout instead, see
    [Install from a checkout](docs/SETUP.md#install-from-a-checkout).
 
-2. `flb install` only adds the packages. From the Fleetbase API directory, run
+2. The installer only adds the packages. From the Fleetbase API directory, run
    `php artisan migrate --force` and `php artisan fleetbase:create-permissions`
    (both are part of Fleetbase's `api/deploy.sh`).
-3. Rebuild or restart the console so it includes the engine.
+3. Reload the console. It loads the engine on the next page load.
 4. Make sure queue workers and the Laravel scheduler (cron every minute) run,
    and set `CONSOLE_HOST` on the API to the console address.
 
