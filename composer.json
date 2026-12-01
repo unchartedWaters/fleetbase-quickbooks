@@ -34,7 +34,10 @@
     "autoload": {
         "psr-4": {
             "Fleetbase\\Quickbooks\\": "server/src/"
-        }
+        },
+        "classmap": [
+            "translations/"
+        ]
     },
     "autoload-dev": {
         "psr-4": {

@@ -6,11 +6,11 @@ name: PHP CI
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main, develop, fleetbase-0.9 ]
     tags:
       - 'v*'
   pull_request:
-    branches: [ main, develop ]
+    branches: [ main, develop, fleetbase-0.9 ]
   workflow_call:
 
 permissions:

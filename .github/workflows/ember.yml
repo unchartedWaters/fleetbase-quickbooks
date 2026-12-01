@@ -2,11 +2,11 @@ name: Ember.js CI
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main, develop, fleetbase-0.9 ]
     tags:
       - 'v*'
   pull_request:
-    branches: [ main, develop ]
+    branches: [ main, develop, fleetbase-0.9 ]
   # deploy.yml calls this workflow so a release waits for the frontend tests.
   # It passes test_only so the GitHub Packages publish below runs only from
   # this workflow's own tag push, not a second time from the release.
