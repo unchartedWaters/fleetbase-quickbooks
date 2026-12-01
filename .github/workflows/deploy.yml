@@ -7,16 +7,18 @@ name: Release deployment
 # with the organization secret NPM_AUTH_TOKEN. ember.yml job github_publish
 # still publishes that engine to GitHub Packages and does not publish to npmjs.
 #
-# registry_publish is the Fleetbase registry path: npm-cli-login, `flb publish`,
-# then `flb bundle --upload`. `flb publish` runs `npm publish` against
-# https://registry.fleetbase.io. That registry stores composer.json from the
-# tarball, and Composer resolves unchartedwaters/quickbooks-api from it.
-# The upload API only attaches a bundle to an extension it can already find
-# by package name, so the first listing is still created in the Fleetbase
-# console. Later tags upload the new bundle.
+# registry_publish is the Fleetbase Extensions registry path (registry v2, CLI 2):
+# it builds the console of the Fleetbase release this line targets with the engine
+# in it, then `flb publish --prebuilt` uploads the engine tarball, the Composer
+# api archive and the prebuilt engine release the console mounts at boot (so an
+# install needs no console rebuild). It uses trusted publishing: no stored token.
+# In the registry's Studio → Access, add a trusted publisher for this repository
+# with workflow `deploy.yml`, environment `release` and refs `refs/tags/v*`. The
+# listing must exist first (publish the first release by hand with `flb login` and
+# `flb publish`); trusted publishing cannot create one.
 #
 # Both publish jobs wait for `check`, which fails unless the tagged commit is
-# on main, and for the PHP and Ember test workflows (server.yml, ember.yml),
+# on fleetbase-0.9, and for the PHP and Ember test workflows (server.yml, ember.yml),
 # which this workflow calls.
 
 on:
@@ -30,6 +32,10 @@ permissions:
 env:
   NODE_VERSION: 24
   PNPM_VERSION: 12.4.2
+  # The Fleetbase release whose console the prebuilt engine is built against. A release
+  # is only mounted by a console with the same ember-ui and ember-core minor. Use the
+  # v0.9.0 tag once Fleetbase has made it.
+  FLEETBASE_REF: release/v0.9.0
 
 jobs:
   check:
@@ -39,11 +45,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check the tagged commit is on main
+      - name: Check the tagged commit is on fleetbase-0.9
         run: |
-          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
-          if ! git merge-base --is-ancestor HEAD origin/main; then
-            echo "Tag ${GITHUB_REF_NAME} is not on main. Release from a commit on main."
+          git fetch --no-tags origin +refs/heads/fleetbase-0.9:refs/remotes/origin/fleetbase-0.9
+          if ! git merge-base --is-ancestor HEAD origin/fleetbase-0.9; then
+            echo "Tag ${GITHUB_REF_NAME} is not on fleetbase-0.9. Release from a commit on that branch."
             exit 1
           fi
 
@@ -114,31 +120,65 @@ jobs:
   registry_publish:
     needs: [check, php_tests, ember_tests]
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     environment: release
+    permissions:
+      contents: read
+      # Lets flb exchange the job's GitHub OIDC token for a publish-only registry token.
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Setup Node.js ${{ env.NODE_VERSION }}
+      - name: Check out Fleetbase ${{ env.FLEETBASE_REF }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: fleetbase/fleetbase
+          ref: ${{ env.FLEETBASE_REF }}
+          path: fleetbase
+          persist-credentials: false
+
+      # The console builds on Node 22, as Fleetbase's own console/Dockerfile does.
+      - name: Setup Node.js 22
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: 22
 
-      - name: Install Fleetbase CLI
-        run: npm i -g @fleetbase/cli@0.0.6 npm-cli-login@1.0.0
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: fleetbase/console/package.json
 
-      - name: Login to Fleetbase Registry
+      - name: Add the packed engine to the console
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/engine"
+          npm pack --pack-destination "$RUNNER_TEMP/engine"
+          cd fleetbase/console
+          pnpm add "$RUNNER_TEMP"/engine/unchartedwaters-fleetbase-quickbooks-*.tgz
+
+      # The release is extracted from this build. API_HOST and the other hosts only fill the
+      # console's config; the release carries none of them.
+      - name: Build the console with the engine
+        working-directory: fleetbase/console
+        timeout-minutes: 30
         env:
-          NPM_USER: ${{ secrets.FLEETBASE_REGISTRY_USERNAME }}
-          NPM_PASS: ${{ secrets.FLEETBASE_REGISTRY_PASSWORD }}
-          NPM_EMAIL: ${{ secrets.FLEETBASE_REGISTRY_EMAIL }}
-          NPM_REGISTRY: https://registry.fleetbase.io
-        run: npm-cli-login
+          NODE_OPTIONS: --max-old-space-size=6144
+          EXTENSIONS: '@unchartedwaters/fleetbase-quickbooks'
+          API_HOST: http://localhost:8000
+          API_SECURE: 'false'
+          SOCKETCLUSTER_HOST: localhost
+          SOCKETCLUSTER_SECURE: 'false'
+        run: pnpm build --environment production
 
-      - name: Confirm registry login
-        run: npm whoami --registry https://registry.fleetbase.io
-
-      - name: Publish to Fleetbase registry
-        run: flb publish
-
-      - name: Upload extension bundle
-        run: flb bundle --upload
+      # flb builds the engine tarball, the api archive and the prebuilt release, then uploads them
+      # and follows the registry checks. The CLI is built from this commit of its repository
+      # (release/v2.0.0) until @fleetbase/cli 2 is on npm.
+      - name: Publish to the Fleetbase registry
+        uses: fleetbase/fleetbase-cli/action@95e7132b7759cfb24d7e0cd7be45128fc0c70e7d # release/v2.0.0
+        with:
+          cli-version: source
+          node-version: ''
+          notes: Release ${{ github.ref_name }}
+          args: --prebuilt --console fleetbase/console --console-dist fleetbase/console/dist

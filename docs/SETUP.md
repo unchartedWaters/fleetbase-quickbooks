@@ -1126,10 +1126,22 @@ current one. `flb install` looks the package up on
 `flb install` only adds the packages. Continue with
 [After installing](#after-installing).
 
-`.github/workflows/deploy.yml` publishes this package to the Fleetbase registry with `flb publish` when a `v*` tag is pushed. The tag has to contain that workflow, and the GitHub secrets named in it have to exist.
+`.github/workflows/deploy.yml` publishes this package to the Fleetbase registry
+with `flb publish --prebuilt` (Fleetbase CLI 2) when a `v*` tag is pushed. It
+builds the console of Fleetbase `release/v0.9.0` with the engine in it, then
+uploads the engine tarball, the Composer api archive and the prebuilt engine
+release that a 0.9 console mounts at boot, so an install needs no console
+rebuild. It uses trusted publishing, so it needs no stored token: in the
+registry's Studio, open the listing's Access tab and add a trusted publisher
+for this repository with workflow `deploy.yml`, environment `release` and refs
+`refs/tags/v*`. The listing has to exist first (run `flb login` and
+`flb publish` once by hand), and `extension.json` carries the `compat` ranges
+the registry matches against an instance.
 
-It publishes only when the tagged commit is on `main` and the PHP and Ember
-test workflows it calls (`server.yml`, `ember.yml`) pass.
+It publishes only when the tagged commit is on `fleetbase-0.9` and the PHP and
+Ember test workflows it calls (`server.yml`, `ember.yml`) pass. A prebuilt
+release is mounted only by a console with the same ember-ui and ember-core
+minor it was built against, so a new Fleetbase minor needs a new release.
 
 When upgrading from 0.0.2, also check these one-time effects first:
 
