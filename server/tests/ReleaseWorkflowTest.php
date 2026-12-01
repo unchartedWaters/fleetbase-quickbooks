@@ -40,7 +40,8 @@ test('release workflows grant least privilege and pin the registry tools', funct
     $deploy   = Yaml::parse(DocsSource::text('.github/workflows/deploy.yml'));
     $publish  = $deploy['jobs']['registry_publish'];
     $actions  = array_column($publish['steps'], 'uses');
-    $cli      = array_values(array_filter($actions, static fn ($uses): bool => str_starts_with((string) $uses, 'fleetbase/fleetbase-cli/action@')));
+    $isCli    = static fn ($uses): bool => str_starts_with((string) $uses, 'fleetbase/fleetbase-cli/action@');
+    $cli      = array_values(array_filter($actions, $isCli));
 
     expect($release['permissions'])->toBe(['contents' => 'read'])
         ->and($release['jobs']['create']['permissions'])->toBe(['contents' => 'write'])
