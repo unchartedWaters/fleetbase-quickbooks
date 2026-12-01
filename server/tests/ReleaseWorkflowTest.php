@@ -23,7 +23,7 @@ test('the test workflows can be called by the release and keep their own trigger
     $on       = $workflow['on'];
 
     expect($on)->toHaveKeys(['push', 'pull_request', 'workflow_call'])
-        ->and($on['push']['branches'])->toBe(['main', 'develop'])
+        ->and($on['push']['branches'])->toBe(['main', 'develop', 'fleetbase-0.9'])
         ->and($workflow['permissions'])->toBe(['contents' => 'read']);
 })->with(['server.yml', 'ember.yml']);
 
