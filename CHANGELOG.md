@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (Fleetbase 0.9 line)
+## 0.1.0 (Fleetbase 0.9 line)
 
 This branch targets Fleetbase 0.9.0 and its Extensions registry, where an
 extension installs without rebuilding the console. Fleetbase 0.8 stays on
