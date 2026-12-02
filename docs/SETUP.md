@@ -1235,7 +1235,7 @@ image is rebuilt.
 5. On start, that script exits with an error if `/fleetbase/packages/quickbooks`
    is missing. It Composer-requires `unchartedwaters/quickbooks-api:<version>`
    (the mounted
-   `composer.json` version, currently 0.0.3) when
+   `composer.json` version, currently 0.1.0) when
    the provider is not installed, or when the mounted `composer.json` version or
    `require` entries differ from the installed package. It then runs
    `php artisan migrate --force` unless `QUICKBOOKS_SKIP_MIGRATE` is `1`.
