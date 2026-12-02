@@ -42,7 +42,7 @@
     "publish:registry": "flb publish"
   },
   "dependencies": {
-    "@babel/core": "^7.29.13",
+    "@babel/core": "^7.29.16",
     "@embroider/test-setup": "^4.0.0",
     "@fleetbase/ember-core": "^0.3.27",
     "@fleetbase/ember-ui": "^0.4.7",
@@ -86,7 +86,7 @@
     "ember-template-lint": "^5.11.2",
     "ember-try": "^5.0.0",
     "eslint": "^8.52.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-ember": "^11.11.1",
     "eslint-plugin-n": "^18.5.0",
     "eslint-plugin-prettier": "^5.5.7",
