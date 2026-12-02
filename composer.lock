@@ -4387,7 +4387,7 @@
         },
         {
             "name": "illuminate/collections",
-            "version": "v12.74.0",
+            "version": "v12.75.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/collections.git",
@@ -4447,7 +4447,7 @@
         },
         {
             "name": "illuminate/conditionable",
-            "version": "v12.74.0",
+            "version": "v12.75.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/conditionable.git",
@@ -4669,7 +4669,7 @@
         },
         {
             "name": "illuminate/contracts",
-            "version": "v12.74.0",
+            "version": "v12.75.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/contracts.git",
@@ -4974,7 +4974,7 @@
         },
         {
             "name": "illuminate/macroable",
-            "version": "v12.74.0",
+            "version": "v12.75.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/macroable.git",
@@ -5260,7 +5260,7 @@
         },
         {
             "name": "illuminate/reflection",
-            "version": "v12.74.0",
+            "version": "v12.75.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/reflection.git",
@@ -5434,16 +5434,16 @@
         },
         {
             "name": "illuminate/support",
-            "version": "v12.74.0",
+            "version": "v12.75.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/support.git",
-                "reference": "ffd7e110a06b200b3828d8433f17029daa95f552"
+                "reference": "53c8aa169e682202ccd473d691eeb6df37dd31c8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/support/zipball/ffd7e110a06b200b3828d8433f17029daa95f552",
-                "reference": "ffd7e110a06b200b3828d8433f17029daa95f552",
+                "url": "https://api.github.com/repos/illuminate/support/zipball/53c8aa169e682202ccd473d691eeb6df37dd31c8",
+                "reference": "53c8aa169e682202ccd473d691eeb6df37dd31c8",
                 "shasum": ""
             },
             "require": {
@@ -5510,7 +5510,7 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-11-10T14:59:47+00:00"
+            "time": "2026-12-01T16:53:23+00:00"
         },
         {
             "name": "illuminate/view",
@@ -17096,16 +17096,16 @@
         },
         {
             "name": "illuminate/encryption",
-            "version": "v12.74.0",
+            "version": "v12.75.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/encryption.git",
-                "reference": "a12474102c6ca2e2c2ec4d612bc9fc0d2f0b9f86"
+                "reference": "576e55ccc412a56421c254f590c0657f60b499b9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/encryption/zipball/a12474102c6ca2e2c2ec4d612bc9fc0d2f0b9f86",
-                "reference": "a12474102c6ca2e2c2ec4d612bc9fc0d2f0b9f86",
+                "url": "https://api.github.com/repos/illuminate/encryption/zipball/576e55ccc412a56421c254f590c0657f60b499b9",
+                "reference": "576e55ccc412a56421c254f590c0657f60b499b9",
                 "shasum": ""
             },
             "require": {
@@ -17143,7 +17143,7 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-01-05T21:11:57+00:00"
+            "time": "2026-11-25T14:20:12+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -18090,8 +18090,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T10:31:11+00:00",
-            "published-time": "2026-11-19T10:31:27+00:00"
+            "time": "2026-11-19T10:31:11+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -20287,5 +20286,5 @@
     "platform-overrides": {
         "php": "8.2.0"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
