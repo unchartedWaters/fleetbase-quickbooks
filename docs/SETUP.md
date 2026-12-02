@@ -1271,7 +1271,7 @@ image is rebuilt.
    into `/fleetbase/api/extensions` (the extensions project of a 0.9 image;
    core's `/fleetbase/api` on an older one)
    (the mounted
-   `composer.json` version, currently 0.0.3) when
+   `composer.json` version, currently 0.1.0) when
    the provider is not installed, or when the mounted `composer.json` version or
    `require` entries differ from the installed package. It then runs
    `php artisan migrate --force` unless `QUICKBOOKS_SKIP_MIGRATE` is `1`.
