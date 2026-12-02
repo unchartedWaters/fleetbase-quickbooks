@@ -3,7 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { guidFor } from '@ember/object/internals';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
-import { runTask } from 'ember-lifeline';
+import { later } from '@ember/runloop';
 import { activityRows } from '../utils/activity-view';
 
 const NAMESPACE = 'quickbooks/int/v1';
@@ -221,8 +221,9 @@ export default class QuickbooksActivityComponent extends Component {
 
             // Rebuilding the pager removes the button that had focus, so focus moves to the error instead.
             if (pageChange === true) {
-                // Runs after the render and is cancelled if the component is torn down first.
-                runTask(this, this.focusLoadFailed, 0);
+                // Runs after the render. Focusing a node that is gone does nothing, so teardown needs no cancel.
+                // eslint-disable-next-line ember/no-runloop -- ember-lifeline is not in the 0.9 console, so a runtime engine cannot import it
+                later(this, this.focusLoadFailed, 0);
             }
         }
     }

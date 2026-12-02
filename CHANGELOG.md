@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.0 (Fleetbase 0.9 line)
+
+This branch targets Fleetbase 0.9.0 and its Extensions registry, where an
+extension installs without rebuilding the console. Fleetbase 0.8 stays on
+`main`.
+
+- `@fleetbase/ember-core` moves to `^0.4.0`, the version Fleetbase 0.9.0 ships.
+- The engine no longer imports `ember-lifeline`. A console loads a prebuilt
+  engine only when it defines every module the engine imports, and 0.9.0's
+  console does not define that one.
+- The Composer package now ships `translations/` (a `classmap` entry), which
+  the PHP side reads from the package root. The registry's api archive holds
+  only the folders `composer.json` autoloads, so without it an install from the
+  registry showed message keys instead of text.
+- `extension.json` declares `compat`: console `>=0.9.0 <0.10.0`, API `^2.0.5`.
+
 ## 0.0.3
 
 Upgrading from 0.0.2: read the one-time effects in
