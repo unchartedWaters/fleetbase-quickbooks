@@ -130,8 +130,8 @@ importers:
         specifier: ^4.12.5
         version: 4.12.8(@babel/core@7.29.16(supports-color@8.1.1))(@ember/string@3.1.1(supports-color@8.1.1))(@glimmer/tracking@1.1.2)(ember-source@5.4.1(@babel/core@7.29.16(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-engines:
-        specifier: ^0.9.0
-        version: 0.9.0(@babel/core@7.29.16(supports-color@8.1.1))(@ember/legacy-built-in-components@0.4.2(@babel/core@7.29.16(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.16(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.16(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)
+        specifier: ^0.13.1
+        version: 0.13.1(ember-source@5.4.1(@babel/core@7.29.13(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)
       ember-math-helpers:
         specifier: ^4.0.0
         version: 4.2.1(ember-source@5.4.1(@babel/core@7.29.16(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)
@@ -2349,12 +2349,6 @@ packages:
   array-equal@1.0.2:
     resolution: {integrity: sha512-gUHx76KtnhEgB3HOuFYiCm3FIdEs6ocM2asHvNTkfu/Y09qQVrrVVaOKENmS2KkSaGoxgXNqC+ZVtR/n0MOkSA==}
 
-  array-to-error@1.1.1:
-    resolution: {integrity: sha512-kqcQ8s7uQfg3UViYON3kCMcck3A9exxgq+riVuKy08Mx00VN4EJhK30L2VpjE58LQHKhcE/GRpvbVUhqTvqzGQ==}
-
-  array-to-sentence@1.1.0:
-    resolution: {integrity: sha512-YkwkMmPA2+GSGvXj1s9NZ6cc2LBtR+uSeWTy2IGi5MR1Wag4DdrcjTxA/YV/Fw+qKlBeXomneZgThEbm/wvZbw==}
-
   array-union@2.1.0:
     resolution: {integrity: sha512-HGyxoOTYUyCM6stUe6EJgnd4EoewAI7zMdfqO+kGjnlZmBDz/cR5pf8r/cR4Wq60sL/p0IkcjUEEPwS3GFrIyw==}
     engines: {node: '>=8'}
@@ -2698,9 +2692,6 @@ packages:
 
   broccoli-caching-writer@3.1.0:
     resolution: {integrity: sha512-3TWi92ogzUhLmCF5V4DjhN7v4t6OjXYO21p9GkuOZQ1SiVmM1sYio364y64dREHUzjFEcH8mdVCiRDdrwUGVTw==}
-
-  broccoli-clean-css@1.1.0:
-    resolution: {integrity: sha512-S7/RWWX+lL42aGc5+fXVLnwDdMtS0QEWUFalDp03gJ9Na7zj1rWa351N2HZ687E2crM9g+eDWXKzD17cbcTepg==}
 
   broccoli-concat@4.2.7:
     resolution: {integrity: sha512-JePfBFwHtZ2FR33PBZQA99/hQ4idIbZ205rH84Jw6vgkuKDRVXWVzZP2gvR2WXugXaQ1fj3+yO04b0QsstNHzQ==}
@@ -3053,9 +3044,6 @@ packages:
 
   clean-base-url@1.0.0:
     resolution: {integrity: sha512-9q6ZvUAhbKOSRFY7A/irCQ/rF0KIpa3uXpx6izm8+fp7b2H4hLeUJ+F1YYk9+gDQ/X8Q0MEyYs+tG3cht//HTg==}
-
-  clean-css-promise@0.1.1:
-    resolution: {integrity: sha512-tzWkANXMD70ETa/wAu2TXAAxYWS0ZjVUFM2dVik8RQBoAbGMFJv4iVluz3RpcoEbo++fX4RV/BXfgGoOjp8o3Q==}
 
   clean-css@5.3.3:
     resolution: {integrity: sha512-D5J+kHaVb/wKSFcyyV75uCn8fiY4sV38XJoe4CUyGQ+mOU/fMVYUdH1hJC+CJQ5uY3EnW27SbJYS4X8BiLrAFg==}
@@ -3866,9 +3854,6 @@ packages:
     resolution: {integrity: sha512-S2HQqmNtcezmLSt/OPZKCXg+aRV7yFoZp+tn1HCLSbR/eU95xl7MWxTjbj/wOIGMfhggy/hBT2+STDh8mGuVpw==}
     engines: {node: '>= 14'}
 
-  ember-cli-preprocess-registry@3.3.0:
-    resolution: {integrity: sha512-60GYpw7VPeB7TvzTLZTuLTlHdOXvayxjAQ+IxM2T04Xkfyu75O2ItbWlftQW7NZVGkaCsXSRAmn22PG03VpLMA==}
-
   ember-cli-preprocess-registry@5.0.1:
     resolution: {integrity: sha512-Jb2zbE5Kfe56Nf4IpdaQ10zZ72p/RyLdgE5j5/lKG3I94QHlq+7AkAd18nPpb5OUeRUT13yQTAYpU+MbjpKTtg==}
     engines: {node: 16.* || >= 18}
@@ -4014,14 +3999,14 @@ packages:
     resolution: {integrity: sha512-3slTltQV5ke53t3YVP2GYoswsQ6y+lhuVzKmt09tbEx91DapG8I/xa8W5OA0StvcQlavL3/vHrz/vCQEFs8bBA==}
     engines: {node: 14.* || 16.* || >= 18}
 
-  ember-engines@0.9.0:
-    resolution: {integrity: sha512-LVb1GrLGU2DXLXL2ynYXPHg0JJ6P3LRciOdDfjP0aRPLZ1evOr0h7IPIDq4SsT2nG0yhX5qBMJNB4NCyFZvcyA==}
-    engines: {node: 14.* || 16.* || >= 18}
+  ember-engines@0.13.1:
+    resolution: {integrity: sha512-aWoBBBlI0CfQFxL4Lz1ylqGCEtEtO+gSyS0E0Jx0aUVvZFvRccbbMOdRL8oMuenxmxjgJoiASvf2rtyF1sBN2Q==}
+    engines: {node: 16.* || 18.* || >= 20}
     peerDependencies:
-      '@ember/legacy-built-in-components': '*'
-      ember-source: ^3.24.1 || 4
+      ember-engines-router-service: '>=0.5.0'
+      ember-source: '>=3.28.12'
     peerDependenciesMeta:
-      '@ember/legacy-built-in-components':
+      ember-engines-router-service:
         optional: true
 
   ember-fetch@8.1.2:
@@ -4914,10 +4899,6 @@ packages:
     resolution: {integrity: sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g==}
     engines: {node: '>= 0.4'}
 
-  get-stdin@4.0.1:
-    resolution: {integrity: sha512-F5aQMywwJ2n85s4hJPTT9RPxGmubonuB10MNYo17/xph174n2MIR33HRguhzVag10O/npM7SPk73LMZNP+FaWw==}
-    engines: {node: '>=0.10.0'}
-
   get-stdin@9.0.0:
     resolution: {integrity: sha512-dVKBjfWisLAicarI2Sf+JuBE/DghV4UzNAVe9yhEJuzeREd3JhOTE9cUaJTeSa77fsbQUK3pcOpJfM59+VKZaA==}
     engines: {node: '>=12'}
@@ -5276,10 +5257,6 @@ packages:
 
   ini@1.3.8:
     resolution: {integrity: sha512-JV/yugV2uzW5iMRSiZAyDtQd+nxtUnjeLt0acNdw98kKLrvuRVyB80tsREOE7yvGVgalhZ6RNXCmEHkUKBKxew==}
-
-  inline-source-map-comment@1.0.5:
-    resolution: {integrity: sha512-a3/m6XgooVCXkZCduOb7pkuvUtNKt4DaqaggKKJrMQHQsqt6JcJXEreExeZiiK4vWL/cM/uF6+chH05pz2/TdQ==}
-    hasBin: true
 
   inquirer@13.4.3:
     resolution: {integrity: sha512-EPd3IqieHSavSOXh+LZhrIkdQcOELWeRblLT6kslQr+cF9XTh/HxZdSt1YkHH1iq4dvqBnV42uwg2YlorgOy6g==}
@@ -6586,14 +6563,6 @@ packages:
     resolution: {integrity: sha512-uB80kBFb/tfd68bVleG9T5GGsGPjJrLAUpR5PZIrhBnIaRTQRjqdJSsIKkOP6OAIFbj7GOrcudc5pNjZ+geV2g==}
     engines: {node: '>=6'}
 
-  pinkie-promise@2.0.1:
-    resolution: {integrity: sha512-0Gni6D4UcLTbv9c57DfxDGdr41XfgUjqWZu492f0cIGr16zDU06BWP/RAEvOuo7CQ0CNjHaLlM59YJJFm3NWlw==}
-    engines: {node: '>=0.10.0'}
-
-  pinkie@2.0.4:
-    resolution: {integrity: sha512-MnUuEycAemtSaeFSjXKW/aroV7akBbY+Sv+RkyqFjgAe73F+MR0TBWKBRDkmfWq/HiFmdavfZ1G7h4SPZXaCSg==}
-    engines: {node: '>=0.10.0'}
-
   pirates@4.0.7:
     resolution: {integrity: sha512-TfySrs/5nm8fQJDcBDuUng3VOUKsd7S+zqvbOTiGXHfxX4wK31ard+hoNuvkicM/2YFzlpDgABOevKSsB4G/FA==}
     engines: {node: '>= 6'}
@@ -6940,9 +6909,6 @@ packages:
 
   process-nextick-args@2.0.1:
     resolution: {integrity: sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag==}
-
-  process-relative-require@1.0.0:
-    resolution: {integrity: sha512-r8G5WJPozMJAiv8sDdVWKgJ4In/zBXqwJdMCGAXQt2Kd3HdbAuJVzWYM4JW150hWoaI9DjhtbjcsCCHIMxm8RA==}
 
   process@0.11.10:
     resolution: {integrity: sha512-cdGef/drWFoydD1JsMzuFf8100nZl+GT+yacc2bEced5f9Rjk4z+WtFUTBu9PhOi9j/jfmBPu0mMEY4wIdAF8A==}
@@ -7871,9 +7837,6 @@ packages:
     engines: {node: '>=12.0'}
     peerDependencies:
       postcss: 8.5.18
-
-  sum-up@1.0.3:
-    resolution: {integrity: sha512-zw5P8gnhiqokJUWRdR6F4kIIIke0+ubQSGyYUY506GCbJWtV7F6Xuy0j6S125eSX2oF+a8KdivsZ8PlVEH0Mcw==}
 
   supports-color@2.0.0:
     resolution: {integrity: sha512-KKNVtd6pCYgPIKU4cp2733HWYCpplQhddZLBUryaAHou723x+FRzQ5Df824Fj+IyyuiQTRoub4SnIFfIcrp70g==}
@@ -11426,12 +11389,6 @@ snapshots:
 
   array-equal@1.0.2: {}
 
-  array-to-error@1.1.1:
-    dependencies:
-      array-to-sentence: 1.1.0
-
-  array-to-sentence@1.1.0: {}
-
   array-union@2.1.0: {}
 
   array-unique@0.3.2: {}
@@ -11927,15 +11884,6 @@ snapshots:
       rimraf: 2.7.1
       rsvp: 3.6.2
       walk-sync: 0.3.4
-    transitivePeerDependencies:
-      - supports-color
-
-  broccoli-clean-css@1.1.0(supports-color@8.1.1):
-    dependencies:
-      broccoli-persistent-filter: 1.4.6(supports-color@8.1.1)
-      clean-css-promise: 0.1.1
-      inline-source-map-comment: 1.0.5
-      json-stable-stringify: 1.3.0
     transitivePeerDependencies:
       - supports-color
 
@@ -12650,12 +12598,6 @@ snapshots:
   cldr-core@44.1.0: {}
 
   clean-base-url@1.0.0: {}
-
-  clean-css-promise@0.1.1:
-    dependencies:
-      array-to-error: 1.1.1
-      clean-css: 5.3.3
-      pinkie-promise: 2.0.1
 
   clean-css@5.3.3:
     dependencies:
@@ -13590,15 +13532,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  ember-cli-preprocess-registry@3.3.0(supports-color@8.1.1):
-    dependencies:
-      broccoli-clean-css: 1.1.0(supports-color@8.1.1)
-      broccoli-funnel: 2.0.2(supports-color@8.1.1)
-      debug: 3.2.7(supports-color@8.1.1)
-      process-relative-require: 1.0.0
-    transitivePeerDependencies:
-      - supports-color
-
   ember-cli-preprocess-registry@5.0.1(supports-color@8.1.1):
     dependencies:
       broccoli-funnel: 3.0.8(supports-color@8.1.1)
@@ -14048,9 +13981,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  ember-engines@0.9.0(@babel/core@7.29.16(supports-color@8.1.1))(@ember/legacy-built-in-components@0.4.2(@babel/core@7.29.16(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.16(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.16(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1):
+  ember-engines@0.13.1(ember-source@5.4.1(@babel/core@7.29.13(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1):
     dependencies:
-      '@embroider/macros': 1.20.5(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1)
+      '@babel/core': 7.29.13(supports-color@8.1.1)
+      '@embroider/macros': 1.20.5(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1)
       amd-name-resolver: 1.3.1
       babel-plugin-compact-reexports: 1.1.0
       broccoli-babel-transpiler: 7.8.1(supports-color@8.1.1)
@@ -14062,16 +13996,14 @@ snapshots:
       broccoli-merge-trees: 4.2.0(supports-color@8.1.1)
       calculate-cache-key-for-tree: 2.0.0
       ember-asset-loader: 1.0.0(supports-color@8.1.1)
-      ember-cli-babel: 7.26.11(supports-color@8.1.1)
-      ember-cli-preprocess-registry: 3.3.0(supports-color@8.1.1)
+      ember-cli-babel: 8.3.2(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1)
+      ember-cli-htmlbars: 6.3.0(supports-color@8.1.1)
+      ember-cli-preprocess-registry: 5.0.1(supports-color@8.1.1)
       ember-cli-string-utils: 1.1.0
       ember-cli-version-checker: 5.1.2(supports-color@8.1.1)
       ember-source: 5.4.1(@babel/core@7.29.16(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       lodash: 4.18.1
-    optionalDependencies:
-      '@ember/legacy-built-in-components': 0.4.2(@babel/core@7.29.16(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.16(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)
     transitivePeerDependencies:
-      - '@babel/core'
       - '@glint/template'
       - supports-color
 
@@ -15531,8 +15463,6 @@ snapshots:
       dunder-proto: 1.0.1
       es-object-atoms: 1.1.2
 
-  get-stdin@4.0.1: {}
-
   get-stdin@9.0.0: {}
 
   get-stream@4.1.0:
@@ -15926,14 +15856,6 @@ snapshots:
   inherits@2.0.4: {}
 
   ini@1.3.8: {}
-
-  inline-source-map-comment@1.0.5:
-    dependencies:
-      chalk: 1.1.3
-      get-stdin: 4.0.1
-      minimist: 1.2.8
-      sum-up: 1.0.3
-      xtend: 4.0.2
 
   inquirer@13.4.3(@types/node@26.0.1):
     dependencies:
@@ -17186,12 +17108,6 @@ snapshots:
 
   pify@4.0.1: {}
 
-  pinkie-promise@2.0.1:
-    dependencies:
-      pinkie: 2.0.4
-
-  pinkie@2.0.4: {}
-
   pirates@4.0.7: {}
 
   pkg-dir@3.0.0:
@@ -17557,10 +17473,6 @@ snapshots:
   proc-log@6.1.0: {}
 
   process-nextick-args@2.0.1: {}
-
-  process-relative-require@1.0.0:
-    dependencies:
-      node-modules-path: 1.0.2
 
   process@0.11.10: {}
 
@@ -18710,10 +18622,6 @@ snapshots:
   sugarss@4.0.1(postcss@8.5.18):
     dependencies:
       postcss: 8.5.18
-
-  sum-up@1.0.3:
-    dependencies:
-      chalk: 1.1.3
 
   supports-color@2.0.0: {}
 
