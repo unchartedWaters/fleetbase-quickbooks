@@ -1,7 +1,7 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
-import { debounceTask } from 'ember-lifeline';
+import { cancel, debounce } from '@ember/runloop';
 import { inject as service } from '@ember/service';
 
 const NAMESPACE = 'quickbooks/int/v1';
@@ -28,6 +28,12 @@ export default class QuickbooksExcludedCustomersComponent extends Component {
     constructor(owner, args) {
         super(owner, args);
         this.load();
+    }
+
+    willDestroy(...args) {
+        super.willDestroy(...args);
+        // eslint-disable-next-line ember/no-runloop -- ember-lifeline is not in the 0.9 console, so a runtime engine cannot import it
+        cancel(this.searchTimer);
     }
 
     get searching() {
@@ -68,7 +74,8 @@ export default class QuickbooksExcludedCustomersComponent extends Component {
     @action
     search(event) {
         this.query = event.target.value;
-        debounceTask(this, 'load', SEARCH_DELAY);
+        // eslint-disable-next-line ember/no-runloop -- ember-lifeline is not in the 0.9 console, so a runtime engine cannot import it
+        this.searchTimer = debounce(this, this.load, SEARCH_DELAY);
     }
 
     @action

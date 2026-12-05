@@ -1,20 +1,17 @@
 name: Fleetbase Extension Registry Publish
 
-# deploy.yml publishes on a v* tag: npmjs, `flb publish`, and bundle upload.
-# This workflow only checks the tarball those steps pack.
-# `flb publish` runs `npm publish` against https://registry.fleetbase.io,
-# and that registry reads composer.json from the tarball for
-# unchartedwaters/quickbooks-api. check-registry-manifest.py fails the
-# run if a dry-run pack would omit composer.json, extension.json, or
-# the PHP package under server/.
+# deploy.yml publishes on a v* tag: npmjs and `flb publish --prebuilt` (CLI 2).
+# This workflow only checks what `flb build` would pack: the engine tarball
+# (`npm pack`) and the Composer api archive. check-registry-manifest.py fails
+# the run if either would omit a file the extension needs.
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, fleetbase-0.9 ]
     tags:
       - 'v*'
   pull_request:
-    branches: [ main ]
+    branches: [ main, fleetbase-0.9 ]
 
 permissions:
   contents: read

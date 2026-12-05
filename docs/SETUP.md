@@ -1089,19 +1089,21 @@ A company with no QuickBooks connection is looked up at most once per 30 seconds
 
 ## Requirements and install
 
-This extension works only with **Fleetbase 0.8.1 or later**. It needs PHP
+This branch works only with **Fleetbase 0.9.0 or later**, the release with the
+new Extensions registry. It needs PHP
 `>=8.2 <8.5`, `fleetbase/core-api` `^2.0.1`, `fleetbase/fleetops-api` `^0.7.1`,
-and `fleetbase/ledger-api` `^0.1.0`. Fleetbase 0.8.0 and earlier, including 0.7
-and `core-api` 1.x, are not supported (Laravel 12 is required). The release check
-runs against Fleetbase 0.8.3, which ships `core-api` 2.0.5. The ranges accept later patch releases of
-the same series on purpose: Fleetbase raises its own requirements with each
-release, and a narrower range would stop `composer require` (and the Docker
-start-up script) from installing this package next to it.
+and `fleetbase/ledger-api` `^0.1.0`. Fleetbase 0.8.x and earlier, including 0.7
+and `core-api` 1.x, are not supported (Laravel 12 is required); the `main`
+branch is the line for 0.8. Fleetbase 0.9.0 ships `core-api` 2.0.5. The ranges
+accept later patch releases of the same series on purpose: Fleetbase raises its
+own requirements with each release, and a narrower range would stop
+`composer require` (and the Docker start-up script) from installing this
+package next to it.
 The Ember engine needs Node `>= 22`.
 
 Before you install, have:
 
-- a running Fleetbase 0.8.1 or later, with queue workers and the Laravel
+- a running Fleetbase 0.9.0 or later, with queue workers and the Laravel
   scheduler (cron every minute);
 - a public https address for the console and for the API, because Intuit's
   sign-in redirect and webhooks need them (see Developing locally below);
@@ -1110,25 +1112,53 @@ Before you install, have:
 
 ### Install from the registry
 
-From the Fleetbase directory, install the extension from the Fleetbase
-registry:
+Fleetbase 0.9 installs an extension from the Extensions registry without
+rebuilding the console. The registry-bridge installer runs these stages: it adds
+the Composer package to the extensions project (`api/extensions`, separate from
+core's `api/composer.json`, so a core upgrade never conflicts with it),
+downloads the extension's prebuilt engine release into
+`api/storage/app/registry-runtime-engines`, refreshes the API caches and, in
+Docker, reloads Octane. The console reads the installed engines from
+`GET ~registry/v1/engines/runtime` at boot and mounts them. The instance needs
+to be registered with the registry (Admin → Registry Service, with a code from
+the registry website) and a worker on the `installer` queue. Fleetbase's Docker
+setup runs that worker and keeps `api/extensions` on a named volume; keep
+`api/storage/app/registry-runtime-engines` on persistent storage too, so
+installs survive image upgrades.
+
+Open Extensions in the console, find QuickBooks and choose Install, or from the
+Fleetbase directory run the Fleetbase CLI 2:
 
 ```bash
 flb install @unchartedwaters/fleetbase-quickbooks
 ```
 
-Pass `--path` with the Fleetbase directory when that directory is not the
-current one. `flb install` looks the package up on
-`https://api.fleetbase.io/~registry/v1/lookup` and installs
-`@unchartedwaters/fleetbase-quickbooks` and `unchartedwaters/quickbooks-api`.
+Pass `--path` with the Fleetbase directory, or `--docker`, when you are not in
+it. `flb install` calls the same queued installer (`php artisan registry:install`)
+and follows the job. A console refuses a prebuilt engine that needs a module it
+does not define, or that was built against another ember-ui or ember-core minor
+than its own; the installer then reports why. The registry offers a release only
+to a console in its `compat` range (`extension.json`).
 
-`flb install` only adds the packages. Continue with
+The installer only adds the packages. Continue with
 [After installing](#after-installing).
 
-`.github/workflows/deploy.yml` publishes this package to the Fleetbase registry with `flb publish` when a `v*` tag is pushed. The tag has to contain that workflow, and the GitHub secrets named in it have to exist.
+`.github/workflows/deploy.yml` publishes this package to the Fleetbase registry
+with `flb publish --prebuilt` (Fleetbase CLI 2) when a `v*` tag is pushed. It
+builds the console of Fleetbase `release/v0.9.0` with the engine in it, then
+uploads the engine tarball, the Composer api archive and the prebuilt engine
+release that a 0.9 console mounts at boot, so an install needs no console
+rebuild. It uses trusted publishing, so it needs no stored token: in the
+registry's Studio, open the listing's Access tab and add a trusted publisher
+for this repository with workflow `deploy.yml`, environment `release` and refs
+`refs/tags/v*`. The listing has to exist first (run `flb login` and
+`flb publish` once by hand), and `extension.json` carries the `compat` ranges
+the registry matches against an instance.
 
-It publishes only when the tagged commit is on `main` and the PHP and Ember
-test workflows it calls (`server.yml`, `ember.yml`) pass.
+It publishes only when the tagged commit is on `fleetbase-0.9` and the PHP and
+Ember test workflows it calls (`server.yml`, `ember.yml`) pass. A prebuilt
+release is mounted only by a console with the same ember-ui and ember-core
+minor it was built against, so a new Fleetbase minor needs a new release.
 
 When upgrading from 0.0.2, also check these one-time effects first:
 
@@ -1152,7 +1182,8 @@ To install without the registry, use a checkout of this repository. The
 release check (`.github/workflows/fleetbase-release.yml`) installs it the same
 way against each Fleetbase release.
 
-1. API: from the Fleetbase API directory, add the checkout as a Composer path
+1. API: from the Fleetbase `api/extensions` directory (the extensions project,
+   not core's `api/composer.json`), add the checkout as a Composer path
    repository and require the package.
 
    ```bash
@@ -1170,7 +1201,9 @@ way against each Fleetbase release.
 
 3. Turn the engine on: list `@unchartedwaters/fleetbase-quickbooks` in
    `EXTENSIONS` (the console's `fleetbase.config.json`, or the `EXTENSIONS`
-   environment variable when building), then build the console.
+   environment variable when building), then build the console. A console that
+   includes the engine this way mounts it itself, and ignores a registry
+   release of the same engine.
 4. Continue with [After installing](#after-installing).
 
 ### After installing
@@ -1178,7 +1211,8 @@ way against each Fleetbase release.
 1. From the Fleetbase API directory, run `php artisan migrate --force` and
    `php artisan fleetbase:create-permissions` (both are part of Fleetbase's
    `api/deploy.sh`).
-2. Rebuild or restart the console so it includes the engine.
+2. Reload the console. A registry install needs no rebuild; a console built
+   with the engine in `EXTENSIONS` needs the build from the checkout steps.
 3. Make sure queue workers and the Laravel scheduler run, and set
    `CONSOLE_HOST` on the API to the console address.
 4. As an installation administrator, open Admin → QuickBooks → Settings and
@@ -1234,8 +1268,10 @@ image is rebuilt.
    `quickbooks`, not from a copy inside the Fleetbase tree.
 5. On start, that script exits with an error if `/fleetbase/packages/quickbooks`
    is missing. It Composer-requires `unchartedwaters/quickbooks-api:<version>`
+   into `/fleetbase/api/extensions` (the extensions project of a 0.9 image;
+   core's `/fleetbase/api` on an older one)
    (the mounted
-   `composer.json` version, currently 0.0.3) when
+   `composer.json` version, currently 0.1.0) when
    the provider is not installed, or when the mounted `composer.json` version or
    `require` entries differ from the installed package. It then runs
    `php artisan migrate --force` unless `QUICKBOOKS_SKIP_MIGRATE` is `1`.

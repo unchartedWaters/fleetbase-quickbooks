@@ -1,6 +1,8 @@
 #!/bin/sh
 # Install the mounted QuickBooks package into this container's Composer project.
 # The published fleetbase/fleetbase-api image does not contain the package.
+# Fleetbase 0.9 keeps installed extensions in their own project, /fleetbase/api/extensions,
+# next to core's /fleetbase/api; an older image has only core's project.
 # Do not print the environment, api/.env, or other secrets.
 set -eu
 
@@ -13,6 +15,14 @@ fi
 
 cd /fleetbase/api
 export COMPOSER_ALLOW_SUPERUSER=1
+if [ -f /fleetbase/api/extensions/composer.json ]; then
+    PROJECT=/fleetbase/api/extensions
+    PACKAGE_URL=../../packages/quickbooks
+else
+    PROJECT=/fleetbase/api
+    PACKAGE_URL=../packages/quickbooks
+fi
+export QUICKBOOKS_PROJECT=$PROJECT
 
 decision=$(php <<'PHP'
 <?php
@@ -76,7 +86,8 @@ exit(0);
 
 function quickbooks_installed_package(): ?array
 {
-    $installedJson = '/fleetbase/api/vendor/composer/installed.json';
+    $project = (string) getenv('QUICKBOOKS_PROJECT');
+    $installedJson = $project . '/vendor/composer/installed.json';
     if (is_file($installedJson)) {
         $data = json_decode((string) file_get_contents($installedJson), true);
         $found = quickbooks_find_package($data);
@@ -85,7 +96,7 @@ function quickbooks_installed_package(): ?array
         }
     }
 
-    $lock = '/fleetbase/api/composer.lock';
+    $lock = $project . '/composer.lock';
     if (!is_file($lock)) {
         return null;
     }
@@ -176,12 +187,14 @@ case "$decision" in
         ;;
     require\ *)
         constraint=${decision#require }
-        composer config repositories.quickbooks '{"type":"path","url":"../packages/quickbooks","options":{"symlink":true}}'
+        cd "$PROJECT"
+        composer config repositories.quickbooks "{\"type\":\"path\",\"url\":\"$PACKAGE_URL\",\"options\":{\"symlink\":true}}"
         composer require "$constraint" \
             --update-no-dev \
             --no-interaction \
             --prefer-dist \
             --optimize-autoloader
+        cd /fleetbase/api
         ;;
     *)
         echo "error: QuickBooks install check returned an unexpected result" >&2

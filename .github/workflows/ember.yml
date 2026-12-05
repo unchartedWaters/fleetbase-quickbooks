@@ -2,11 +2,11 @@ name: Ember.js CI
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main, develop, fleetbase-0.9 ]
     tags:
       - 'v*'
   pull_request:
-    branches: [ main, develop ]
+    branches: [ main, develop, fleetbase-0.9 ]
   # deploy.yml calls this workflow so a release waits for the frontend tests.
   # It passes test_only so the GitHub Packages publish below runs only from
   # this workflow's own tag push, not a second time from the release.
@@ -65,11 +65,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check the tagged commit is on main
+      - name: Check the tagged commit is on fleetbase-0.9
         run: |
-          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
-          if ! git merge-base --is-ancestor HEAD origin/main; then
-            echo "Tag ${GITHUB_REF_NAME} is not on main. Release from a commit on main."
+          git fetch --no-tags origin +refs/heads/fleetbase-0.9:refs/remotes/origin/fleetbase-0.9
+          if ! git merge-base --is-ancestor HEAD origin/fleetbase-0.9; then
+            echo "Tag ${GITHUB_REF_NAME} is not on fleetbase-0.9. Release from a commit on that branch."
             exit 1
           fi
 
