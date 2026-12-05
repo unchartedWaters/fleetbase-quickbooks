@@ -14,7 +14,8 @@ class RerailRules
     public static function names(string $folder): array
     {
         $names = [];
-        foreach (glob(self::root() . '/' . $folder . '/*.json') ?: [] as $file) {
+        $files = glob(self::root() . '/' . $folder . '/*.json');
+        foreach (is_array($files) === true ? $files : [] as $file) {
             $names[] = basename($file, '.json');
         }
         sort($names);
