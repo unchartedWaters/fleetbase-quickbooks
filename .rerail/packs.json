@@ -1,0 +1,10 @@
+{
+  "schema": "rerail.packs/1",
+  "packs": [
+    { "id": "complexity", "version": "0.2.0" },
+    { "id": "javascript", "version": "0.2.1" },
+    { "id": "php", "version": "0.2.0" },
+    { "id": "python-practice", "version": "0.2.0", "folders": [".github/workflows"] },
+    { "id": "python-security", "version": "0.2.0", "folders": [".github/workflows"] }
+  ]
+}
