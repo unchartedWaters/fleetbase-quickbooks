@@ -12,9 +12,10 @@ import { extname, join, normalize, resolve, sep } from 'node:path';
 
 const require = createRequire(join(process.cwd(), 'noop.js'));
 let playwright;
-for (const name of ['playwright-core', 'playwright']) {
+// Literal package names, so nothing is required from a computed string.
+for (const load of [() => require('playwright-core'), () => require('playwright')]) {
     try {
-        playwright = require(name);
+        playwright = load();
         break;
     } catch {
         // try the next package
