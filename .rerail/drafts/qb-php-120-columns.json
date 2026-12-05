@@ -1,0 +1,47 @@
+{
+  "kind": "code",
+  "rule": {
+    "format": "rerail.policy/v1",
+    "id": "local:qb-php-120-columns",
+    "revision": 1,
+    "mode": "steer",
+    "title": "PHP lines stay within 120 columns",
+    "description": "PHPCS reports PHP lines longer than 120 columns.",
+    "scope": {
+      "include": [
+        "server/**/*.php"
+      ],
+      "exclude": []
+    },
+    "clauses": [
+      {
+        "id": "qb-php-120-columns",
+        "forbid": {
+          "regex": {
+            "source": "file.content",
+            "pattern": "(?m)^.{121,}$"
+          }
+        },
+        "violation": {
+          "code": "PHP_LINE_LENGTH",
+          "anchor": "witness.span",
+          "message": "This line is longer than 120 columns. Wrap it."
+        }
+      }
+    ]
+  },
+  "cases": {
+    "caught": [
+      {
+        "path": "server/src/Foo.php",
+        "content": "<?php\n\n$x = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';\n"
+      }
+    ],
+    "passed": [
+      {
+        "path": "server/src/Foo.php",
+        "content": "<?php\n\n$x = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';\n"
+      }
+    ]
+  }
+}

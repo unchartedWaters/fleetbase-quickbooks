@@ -1,0 +1,53 @@
+{
+  "kind": "code",
+  "rule": {
+    "format": "rerail.policy/v1",
+    "id": "local:qb-no-console-debugging",
+    "revision": 1,
+    "mode": "steer",
+    "title": "No console.log or debugger in the Ember engine",
+    "description": "Debug output and breakpoints are removed before commit.",
+    "scope": {
+      "include": [
+        "addon/**/*.js",
+        "app/**/*.js",
+        "addon/**/*.hbs"
+      ],
+      "exclude": []
+    },
+    "clauses": [
+      {
+        "id": "qb-no-console-debugging",
+        "forbid": {
+          "regex": {
+            "source": "file.content",
+            "pattern": "\\b(?:debugger|console\\.(?:log|debug))\\b"
+          }
+        },
+        "violation": {
+          "code": "NO_CONSOLE_DEBUG",
+          "anchor": "witness.span",
+          "message": "Remove this debugging statement."
+        }
+      }
+    ]
+  },
+  "cases": {
+    "caught": [
+      {
+        "path": "addon/components/foo.js",
+        "content": "export default function foo() {\n  console.log('x');\n}\n"
+      },
+      {
+        "path": "addon/components/foo.js",
+        "content": "debugger;\n"
+      }
+    ],
+    "passed": [
+      {
+        "path": "addon/components/foo.js",
+        "content": "export default function foo() {\n  return 'console is fine in prose';\n}\n"
+      }
+    ]
+  }
+}

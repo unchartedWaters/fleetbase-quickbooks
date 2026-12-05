@@ -1,0 +1,33 @@
+{
+  "format": "rerail.policy/v1",
+  "id": "local:qb-no-unconditional-test-skip",
+  "revision": 1,
+  "mode": "steer",
+  "title": "Do not skip tests to get green",
+  "description": "A test is fixed or removed with its code, never skipped. Conditional skips that carry a condition and a reason are fine.",
+  "scope": {
+    "include": [
+      "server/tests/**/*.php",
+      "tests/**/*.js"
+    ],
+    "exclude": [
+      "server/tests/SandboxLiveTest.php"
+    ]
+  },
+  "clauses": [
+    {
+      "id": "qb-no-unconditional-test-skip",
+      "forbid": {
+        "regex": {
+          "source": "file.content",
+          "pattern": "(?:->skip\\(\\s*(?:\\)|'[^']*'\\s*\\)|\"[^\"]*\"\\s*\\))|\\bmarkTestSkipped\\(|\\bmarkTestIncomplete\\(|->todo\\(|\\b(?:it|test|describe)\\.skip\\(|\\bx(?:it|describe|test)\\(|\\bQUnit\\.skip\\()"
+        }
+      },
+      "violation": {
+        "code": "NO_TEST_SKIP",
+        "anchor": "witness.span",
+        "message": "Fix the test or the code. Skipping a test hides a failure. Only a skip with a condition and a reason is allowed."
+      }
+    }
+  ]
+}

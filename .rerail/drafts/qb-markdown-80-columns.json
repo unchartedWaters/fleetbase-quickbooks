@@ -1,0 +1,55 @@
+{
+  "kind": "code",
+  "rule": {
+    "format": "rerail.policy/v1",
+    "id": "local:qb-markdown-80-columns",
+    "revision": 1,
+    "mode": "steer",
+    "title": "Markdown lines wrap at 80 columns",
+    "description": "markdownlint MD013: wrap prose at 80 columns. A long line with no spaces after column 80, such as a URL, is allowed.",
+    "scope": {
+      "include": [
+        "**/*.md"
+      ],
+      "exclude": [
+        "CHANGELOG.md",
+        "THIRD-PARTY-LICENSES.md",
+        "LICENSE.md"
+      ]
+    },
+    "clauses": [
+      {
+        "id": "qb-markdown-80-columns",
+        "forbid": {
+          "regex": {
+            "source": "file.content",
+            "pattern": "(?m)^.{80}.*[ \\t]"
+          }
+        },
+        "violation": {
+          "code": "MD_LINE_LENGTH",
+          "anchor": "witness.span",
+          "message": "Wrap this Markdown line at 80 columns (markdownlint MD013)."
+        }
+      }
+    ]
+  },
+  "cases": {
+    "caught": [
+      {
+        "path": "docs/SETUP.md",
+        "content": "word word word word word word word word word word word word word word word word word word word word \n"
+      }
+    ],
+    "passed": [
+      {
+        "path": "docs/SETUP.md",
+        "content": "word word word word word word word word word word word word \n"
+      },
+      {
+        "path": "docs/SETUP.md",
+        "content": "[a link](https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)\n"
+      }
+    ]
+  }
+}

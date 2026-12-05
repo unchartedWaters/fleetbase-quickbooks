@@ -1,0 +1,32 @@
+{
+  "format": "rerail.policy/v1",
+  "id": "local:qb-translate-http-text",
+  "revision": 1,
+  "mode": "steer",
+  "title": "Controller text is a translation key",
+  "description": "User-facing text from controllers is a key in translations/en-us.yaml. The webhook receiver answers Intuit in English by design.",
+  "scope": {
+    "include": [
+      "server/src/Http/**/*.php"
+    ],
+    "exclude": [
+      "server/src/Http/Controllers/WebhookController.php"
+    ]
+  },
+  "clauses": [
+    {
+      "id": "qb-translate-http-text",
+      "forbid": {
+        "regex": {
+          "source": "file.content",
+          "pattern": "'(?:message|error)'\\s*=>\\s*'[A-Z][a-z]+ "
+        }
+      },
+      "violation": {
+        "code": "TRANSLATE_HTTP_TEXT",
+        "anchor": "witness.span",
+        "message": "Use a translation key (quickbooks.messages.* or quickbooks.validation.*) through Support\\Translation instead of English text."
+      }
+    }
+  ]
+}

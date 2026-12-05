@@ -17,6 +17,7 @@
 /.github/
 /.gitignore
 /.prettierignore
+/.rerail/
 /.stylelintignore
 /.stylelintrc.js
 /.template-lintrc.js

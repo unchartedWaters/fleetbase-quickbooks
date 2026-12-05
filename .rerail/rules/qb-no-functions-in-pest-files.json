@@ -1,0 +1,33 @@
+{
+  "format": "rerail.policy/v1",
+  "id": "local:qb-no-functions-in-pest-files",
+  "revision": 1,
+  "mode": "steer",
+  "title": "Pest test files declare no functions",
+  "description": "Shared test helpers live in server/tests/Support, never as functions in a Pest file (PHPCS flags them).",
+  "scope": {
+    "include": [
+      "server/tests/**/*.php"
+    ],
+    "exclude": [
+      "server/tests/Support/**",
+      "server/tests/Pest.php"
+    ]
+  },
+  "clauses": [
+    {
+      "id": "qb-no-functions-in-pest-files",
+      "forbid": {
+        "regex": {
+          "source": "file.content",
+          "pattern": "(?m)^function\\s+\\w+\\s*\\("
+        }
+      },
+      "violation": {
+        "code": "NO_PEST_FUNCTIONS",
+        "anchor": "witness.span",
+        "message": "Move this helper into a class under server/tests/Support and call it from the test."
+      }
+    }
+  ]
+}

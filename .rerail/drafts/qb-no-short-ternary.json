@@ -1,0 +1,48 @@
+{
+  "kind": "code",
+  "rule": {
+    "format": "rerail.policy/v1",
+    "id": "local:qb-no-short-ternary",
+    "revision": 1,
+    "mode": "steer",
+    "title": "No short ternary in PHP",
+    "description": "Squiz flags the short ternary. Write the condition out or use ??.",
+    "scope": {
+      "include": [
+        "server/**/*.php",
+        "scripts/**/*.php"
+      ],
+      "exclude": []
+    },
+    "clauses": [
+      {
+        "id": "qb-no-short-ternary",
+        "forbid": {
+          "regex": {
+            "source": "file.content",
+            "pattern": "\\s\\?:\\s"
+          }
+        },
+        "violation": {
+          "code": "NO_SHORT_TERNARY",
+          "anchor": "witness.span",
+          "message": "Replace ?: with an explicit comparison (for example $a !== null ? $a : $b) or ??."
+        }
+      }
+    ]
+  },
+  "cases": {
+    "caught": [
+      {
+        "path": "server/src/Foo.php",
+        "content": "<?php\n\n$x = $a ?: $b;\n"
+      }
+    ],
+    "passed": [
+      {
+        "path": "server/src/Foo.php",
+        "content": "<?php\n\nfunction f(?string $a): ?string\n{\n    return $a ?? 'x';\n}\n"
+      }
+    ]
+  }
+}

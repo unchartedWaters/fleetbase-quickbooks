@@ -1,0 +1,36 @@
+{
+  "format": "rerail.policy/v1",
+  "id": "local:qb-renamed-package-names",
+  "revision": 1,
+  "mode": "steer",
+  "title": "Use the renamed engine package name",
+  "description": "The Ember engine is @unchartedwaters/fleetbase-quickbooks. The old quickbooks-engine name must not return.",
+  "scope": {
+    "include": [
+      "**/*"
+    ],
+    "exclude": [
+      "**/*.lock",
+      "**/package-lock.json",
+      "**/pnpm-lock.yaml",
+      "CHANGELOG.md",
+      ".rerail/**"
+    ]
+  },
+  "clauses": [
+    {
+      "id": "qb-renamed-package-names",
+      "forbid": {
+        "regex": {
+          "source": "file.content",
+          "pattern": "\\bquickbooks-engine\\b"
+        }
+      },
+      "violation": {
+        "code": "OLD_ENGINE_NAME",
+        "anchor": "witness.span",
+        "message": "The engine package was renamed to @unchartedwaters/fleetbase-quickbooks. Use the new name."
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "format": "rerail.policy/v1",
+  "id": "local:qb-no-unsafe-php-functions",
+  "revision": 1,
+  "mode": "steer",
+  "title": "No code or command execution functions",
+  "description": "The server package never evaluates code, runs shell commands or unserializes data.",
+  "scope": {
+    "include": [
+      "server/src/**/*.php"
+    ],
+    "exclude": []
+  },
+  "clauses": [
+    {
+      "id": "qb-no-unsafe-php-functions",
+      "forbid": {
+        "regex": {
+          "source": "file.content",
+          "pattern": "(?m)(?:^|[^>:\\w$])(?:eval|shell_exec|passthru|proc_open|popen|system|unserialize|exec)\\s*\\("
+        }
+      },
+      "violation": {
+        "code": "NO_UNSAFE_FUNCTIONS",
+        "anchor": "witness.span",
+        "message": "Remove this call. Evaluating code, running commands and unserialize() on stored or request data are not allowed here."
+      }
+    }
+  ]
+}
