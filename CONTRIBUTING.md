@@ -166,6 +166,14 @@ once a day and the old one then stops working. When a run fails with
 
 Front end: run `pnpm install --frozen-lockfile`, then `pnpm lint` and `pnpm test:ember`. Ember tests need Chrome. Skip them when Chrome is not installed.
 
+## Rerail rules
+
+`.rerail/` holds rules for [Rerail](https://neralabs.github.io/rerail/), which
+steers a coding agent back when it breaks a convention in this guide, such as
+the QuickBooks spelling, 120-column PHP, or a skipped test. Each rule has a
+draft with the cases that prove it. See [`.rerail/README.md`](.rerail/README.md)
+for how to test, add or change one.
+
 ## Third-party licenses
 
 `THIRD-PARTY-LICENSES.md` lists every package in `composer.lock` with its

@@ -144,6 +144,9 @@
   and `server/migrations/` (`check-registry-manifest.py`).
 - Schema changes go in a new migration with idempotent `up()` and a `down()`; do
   not change the schema effect of an existing one.
+- `.rerail/rules/*.json` and `.rerail/drafts/*.json` change together: a draft
+  holds the same rule plus its caught and passed cases, and `RerailRulesTest`
+  fails when they differ. A new rule starts as a draft.
 - Permission changes in `Auth/Schemas` need
   `php artisan fleetbase:create-permissions` on existing installs; the PR must
   say so.

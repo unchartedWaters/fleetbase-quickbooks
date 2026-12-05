@@ -1,0 +1,62 @@
+{
+  "kind": "code",
+  "rule": {
+    "format": "rerail.policy/v1",
+    "id": "local:qb-no-unconditional-test-skip",
+    "revision": 1,
+    "mode": "steer",
+    "title": "Do not skip tests to get green",
+    "description": "A test is fixed or removed with its code, never skipped. Conditional skips that carry a condition and a reason are fine.",
+    "scope": {
+      "include": [
+        "server/tests/**/*.php",
+        "tests/**/*.js"
+      ],
+      "exclude": [
+        "server/tests/SandboxLiveTest.php"
+      ]
+    },
+    "clauses": [
+      {
+        "id": "qb-no-unconditional-test-skip",
+        "forbid": {
+          "regex": {
+            "source": "file.content",
+            "pattern": "(?:->skip\\(\\s*(?:\\)|'[^']*'\\s*\\)|\"[^\"]*\"\\s*\\))|\\bmarkTestSkipped\\(|\\bmarkTestIncomplete\\(|->todo\\(|\\b(?:it|test|describe)\\.skip\\(|\\bx(?:it|describe|test)\\(|\\bQUnit\\.skip\\()"
+          }
+        },
+        "violation": {
+          "code": "NO_TEST_SKIP",
+          "anchor": "witness.span",
+          "message": "Fix the test or the code. Skipping a test hides a failure. Only a skip with a condition and a reason is allowed."
+        }
+      }
+    ]
+  },
+  "cases": {
+    "caught": [
+      {
+        "path": "server/tests/FooTest.php",
+        "content": "it('syncs', function () {\n    expect(true)->toBeTrue();\n})->skip();\n"
+      },
+      {
+        "path": "server/tests/FooTest.php",
+        "content": "it('syncs', function () {\n    expect(true)->toBeTrue();\n})->skip('later');\n"
+      },
+      {
+        "path": "tests/unit/foo-test.js",
+        "content": "test.skip('syncs', function (assert) {\n  assert.ok(true);\n});\n"
+      }
+    ],
+    "passed": [
+      {
+        "path": "server/tests/FooTest.php",
+        "content": "it('syncs', function () {\n    expect(true)->toBeTrue();\n})->skip(in_array('sqlite', PDO::getAvailableDrivers(), true) === false, 'PDO SQLite is unavailable.');\n"
+      },
+      {
+        "path": "server/tests/SandboxLiveTest.php",
+        "content": "test()->markTestSkipped('The sandbox company does not use US sales tax.');\n"
+      }
+    ]
+  }
+}

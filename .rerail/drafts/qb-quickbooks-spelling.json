@@ -1,0 +1,65 @@
+{
+  "kind": "code",
+  "rule": {
+    "format": "rerail.policy/v1",
+    "id": "local:qb-quickbooks-spelling",
+    "revision": 1,
+    "mode": "steer",
+    "title": "Write QuickBooks in readable text",
+    "description": "Readable text spells the brand QuickBooks. Code identifiers such as Fleetbase\\Quickbooks keep their spelling.",
+    "scope": {
+      "include": [
+        "**/*.md",
+        "translations/**/*.yaml",
+        "addon/**/*.hbs"
+      ],
+      "exclude": [
+        "CHANGELOG.md",
+        "THIRD-PARTY-LICENSES.md",
+        ".rerail/**"
+      ]
+    },
+    "clauses": [
+      {
+        "id": "qb-quickbooks-spelling",
+        "forbid": {
+          "regex": {
+            "source": "file.content",
+            "pattern": "(?m)(?:^|[^\\\\A-Za-z0-9_/@.-])Quickbooks(?:[^A-Za-z0-9_\\\\(:-]|$)"
+          }
+        },
+        "violation": {
+          "code": "QB_BRAND_SPELLING",
+          "anchor": "witness.span",
+          "message": "Write QuickBooks (capital B) in text people read. Only code identifiers keep the old spelling."
+        }
+      }
+    ]
+  },
+  "cases": {
+    "caught": [
+      {
+        "path": "docs/SETUP.md",
+        "content": "Connect Quickbooks from the Setup page.\n"
+      },
+      {
+        "path": "translations/en-us.yaml",
+        "content": "quickbooks:\n  title: Quickbooks Setup\n"
+      }
+    ],
+    "passed": [
+      {
+        "path": "docs/SETUP.md",
+        "content": "Connect QuickBooks from the Setup page.\n"
+      },
+      {
+        "path": "docs/SETUP.md",
+        "content": "The namespace is `Fleetbase\\Quickbooks\\Support` and the class is `QuickbooksServiceProvider`.\n"
+      },
+      {
+        "path": "docs/SETUP.md",
+        "content": "Install @unchartedwaters/fleetbase-quickbooks with fleetbase-quickbooks tooling.\n"
+      }
+    ]
+  }
+}

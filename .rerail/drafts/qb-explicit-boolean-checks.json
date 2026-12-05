@@ -1,0 +1,55 @@
+{
+  "kind": "code",
+  "rule": {
+    "format": "rerail.policy/v1",
+    "id": "local:qb-explicit-boolean-checks",
+    "revision": 1,
+    "mode": "steer",
+    "title": "Write boolean checks as === true or === false",
+    "description": "The PHP style is $x === false, not !$x.",
+    "scope": {
+      "include": [
+        "server/src/**/*.php"
+      ],
+      "exclude": []
+    },
+    "clauses": [
+      {
+        "id": "qb-explicit-boolean-checks",
+        "forbid": {
+          "regex": {
+            "source": "file.content",
+            "pattern": "(?m)(?:^|[^=!<>\\w$'\"])!\\s*[$\\w(\\\\]"
+          }
+        },
+        "violation": {
+          "code": "EXPLICIT_BOOLEAN",
+          "anchor": "witness.span",
+          "message": "Write the check as === false (or === true) instead of using !."
+        }
+      }
+    ]
+  },
+  "cases": {
+    "caught": [
+      {
+        "path": "server/src/Foo.php",
+        "content": "<?php\n\nif (!$ready) {\n    return;\n}\n"
+      },
+      {
+        "path": "server/src/Foo.php",
+        "content": "<?php\n\nreturn $a && !is_null($b);\n"
+      }
+    ],
+    "passed": [
+      {
+        "path": "server/src/Foo.php",
+        "content": "<?php\n\nif ($ready === false) {\n    return;\n}\n"
+      },
+      {
+        "path": "server/src/Foo.php",
+        "content": "<?php\n\nreturn $a !== $b && 'Done!' !== $c;\n"
+      }
+    ]
+  }
+}
