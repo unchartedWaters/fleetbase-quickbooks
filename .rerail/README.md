@@ -10,6 +10,8 @@ lines the agent changed, so existing code that predates a rule is not reported.
 - `drafts/` holds the same rule with the `caught` and `passed` cases it was
   proven with. `server/tests/RerailRulesTest.php` fails when a draft and its
   rule differ, when one has no partner, or when a rule is set to block.
+- `packs.json` lists the rule packs Rerail runs here, each at one exact
+  version, so every computer and CI run the same packs for the same commit.
 - `.npmignore` keeps this folder out of the published package.
 
 ## Rules
@@ -52,8 +54,23 @@ A rule with many matches in the existing code is still fine when the new code
 should follow it, because only changed lines are reported. A rule that steers
 over and over on code that must stay as it is should become `"mode": "log"`.
 
+## Packs
+
+`packs.json` holds what was set up on a computer for this repository: `php`,
+`javascript` and `complexity` for the whole repository, and `python-practice`
+and `python-security` for `.github/workflows`. That is 52 rules on by default.
+Rerail's set-up also turned on three `php` rules that match `phpstan.neon.dist`
+(`phpstan-if-always-false`, `phpstan-missing-function-return-type`,
+`phpstan-random-int-parameters`). An on/off choice is a setting in Rerail's own
+database, not a file, so a new computer gets them by running
+`rerail packs calibrate` in the repository.
+
+To change a pack, edit `packs.json` (exact versions only), then run
+`rerail scan --repo . --scope git-diff --base origin/main` to check it loads.
+While the file exists, `rerail packs add` and the dashboard refuse to change
+the repository's packs.
+
 ## Per computer
 
 Rerail is installed under `~/.rerail`. Run `rerail start` in the repository
-once. Rule packs and rules kept only on one computer live in Rerail's own
-database, not here; `rerail packs recommend` lists packs that fit.
+once.
