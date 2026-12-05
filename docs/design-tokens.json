@@ -1,0 +1,457 @@
+{
+  "name": "Fleetbase QuickBooks",
+  "version": 1,
+  "meta": {
+    "source": "github",
+    "repo": "unchartedWaters/fleetbase-quickbooks",
+    "ref": "gen/upbeat-darwin-dsx679@507d46a",
+    "paths": {
+      "tokens": [
+        "addon/styles/quickbooks-engine.css",
+        "addon/components/**/*.hbs",
+        "@fleetbase/ember-ui@0.4.7: tailwind.config.js, addon/styles/components/button.css, addon/styles/layout/next.css, addon/styles/layout/legacy.css"
+      ],
+      "assets": [
+        "docs/images/*.png"
+      ],
+      "docs": [
+        "README.md",
+        "translations/en-us.yaml"
+      ]
+    },
+    "synced": "2026-12-05"
+  },
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Light"
+      },
+      {
+        "id": "dark",
+        "name": "Dark"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "surface",
+        "value": {
+          "light": "#ffffff",
+          "dark": "#1f2937"
+        },
+        "usage": "Widget card and page background (bg-white / dark:bg-gray-800, .quickbooks-widget)."
+      },
+      {
+        "name": "surface-panel-header",
+        "value": {
+          "light": "#f9fafb",
+          "dark": "#111827"
+        },
+        "usage": "ContentPanel header bar (bordered-classic: bg-gray-50 / dark:bg-gray-900)."
+      },
+      {
+        "name": "surface-panel",
+        "value": {
+          "light": "#f3f4f6",
+          "dark": "#1f2937"
+        },
+        "usage": "ContentPanel body (bordered-classic: bg-gray-100 / dark:bg-gray-800). Every setup and activity card sits on this."
+      },
+      {
+        "name": "border",
+        "value": {
+          "light": "#e5e7eb",
+          "dark": "#374151"
+        },
+        "usage": "Card borders, the widget header rule and list dividers (gray-200 / gray-700). Not the activity table rows: see border-table."
+      },
+      {
+        "name": "border-table",
+        "value": "#e5e7eb",
+        "usage": "Activity table row rules: a bare border-b with no colour or dark class, so Tailwind's default gray-200 in both themes (quickbooks-activity.hbs lines 17, 27)."
+      },
+      {
+        "name": "border-input",
+        "value": {
+          "light": "#d1d5db",
+          "dark": "#111827"
+        },
+        "usage": "Default button and form-input border (gray-300; dark gray-900 for both)."
+      },
+      {
+        "name": "ink",
+        "value": {
+          "light": "#111827",
+          "dark": "#f3f4f6"
+        },
+        "usage": "Strong text: values in definition lists, customer names, choice titles (text-gray-900 / dark:text-gray-100)."
+      },
+      {
+        "name": "ink-title",
+        "value": {
+          "light": "#111827",
+          "dark": "#f9fafb"
+        },
+        "usage": "Widget title (.quickbooks-widget-title)."
+      },
+      {
+        "name": "ink-body",
+        "value": {
+          "light": "#374151",
+          "dark": "#e5e7eb"
+        },
+        "usage": "Option labels and prompts in the data choice (text-gray-700 / dark:text-gray-200)."
+      },
+      {
+        "name": "ink-muted",
+        "value": {
+          "light": "#6b7280",
+          "dark": "#9ca3af"
+        },
+        "usage": "The default text of this extension: help text, status lines, hints, captions, table heads (text-gray-500 / dark:text-gray-400; 43 uses). 4.83:1 on surface, but only 4.39:1 on surface-panel in light, below 4.5:1, a pair kept as the source has it. 9 of the 43 uses have no dark: class and stay #6b7280 in dark, 3.04:1 on surface-panel: quickbooks-connection.hbs lines 5, 7, 48, 58, 63; quickbooks-settings.hbs:30; quickbooks-activity.hbs lines 17, 43, 45."
+      },
+      {
+        "name": "ink-faint",
+        "value": {
+          "light": "#9ca3af",
+          "dark": "#9ca3af"
+        },
+        "usage": "Widget empty, loading and no-access text (.quickbooks-widget-empty). 2.54:1 on surface in light (5.78:1 in dark), kept as the source has it; do not use for anything a person must read."
+      },
+      {
+        "name": "icon",
+        "value": {
+          "light": "#64748b",
+          "dark": "#64748b"
+        },
+        "usage": "Icon button glyph at rest (.quickbooks-icon-button, slate-500). 4.76:1 on surface in light, 3.08:1 in dark (passes 3:1 for icons)."
+      },
+      {
+        "name": "icon-hover",
+        "value": {
+          "light": "#334155",
+          "dark": "#e5e7eb"
+        },
+        "usage": "Icon button glyph on hover."
+      },
+      {
+        "name": "icon-hover-bg",
+        "value": {
+          "light": "#f1f5f9",
+          "dark": "#374151"
+        },
+        "usage": "Icon button background on hover."
+      },
+      {
+        "name": "primary",
+        "value": "#3485e2",
+        "usage": "Primary button fill and border (console sky-500, overridden in @fleetbase/ember-ui). White text on it is 3.75:1, below 4.5:1 for 14px labels: the console's own pair, kept."
+      },
+      {
+        "name": "primary-hover",
+        "value": "#61a0e8",
+        "usage": "Primary button hover (sky-400)."
+      },
+      {
+        "name": "primary-active",
+        "value": "#1c6cc7",
+        "usage": "Primary button pressed fill and focus border (sky-600)."
+      },
+      {
+        "name": "on-primary",
+        "value": "#ffffff",
+        "usage": "Label and icon on primary."
+      },
+      {
+        "name": "button-default",
+        "value": {
+          "light": "#ffffff",
+          "dark": "#374151"
+        },
+        "usage": "Default (secondary) button fill: Disconnect, Connect a different company, Cancel, Sync with QuickBooks / Keep out of QuickBooks, the show/hide secret toggles."
+      },
+      {
+        "name": "button-default-ink",
+        "value": {
+          "light": "#111827",
+          "dark": "#d1d5db"
+        },
+        "usage": "Default button label. Light sets no colour, so it inherits the page text (text-gray-900, ember-ui legacy.css); dark gray-300 (button.css)."
+      },
+      {
+        "name": "button-default-hover",
+        "value": {
+          "light": "#ffffff",
+          "dark": "#4b5563"
+        },
+        "usage": "Default button fill on hover (light unchanged; dark bg-gray-600)."
+      },
+      {
+        "name": "button-default-hover-ink",
+        "value": {
+          "light": "#6b7280",
+          "dark": "#e5e7eb"
+        },
+        "usage": "Default button label on hover (light text-gray-500; dark text-gray-200)."
+      },
+      {
+        "name": "button-default-active",
+        "value": {
+          "light": "#f9fafb",
+          "dark": "#4b5563"
+        },
+        "usage": "Default button fill while pressed (light bg-gray-50; dark bg-gray-600)."
+      },
+      {
+        "name": "button-default-active-ink",
+        "value": {
+          "light": "#1f2937",
+          "dark": "#d1d5db"
+        },
+        "usage": "Default button label while pressed (light text-gray-800; dark text-gray-300)."
+      },
+      {
+        "name": "input-ink",
+        "value": {
+          "light": "#1f2937",
+          "dark": "#ffffff"
+        },
+        "usage": "Text in form inputs and selects (light text-gray-800, light-theme.css; dark text-white on bg-gray-700, input.css)."
+      },
+      {
+        "name": "danger",
+        "value": {
+          "light": "#dc2626",
+          "dark": "#f87171"
+        },
+        "usage": "Errors: field errors, failed record counts, reconnect-needed status, activity row errors (text-red-600 / dark:text-red-400). 4.83:1 on surface; 4.39:1 on surface-panel in light, below 4.5:1, kept as the source has it."
+      },
+      {
+        "name": "danger-border",
+        "value": "#dc2626",
+        "usage": "Border of an invalid input, both themes. The templates add border-red-500 / dark:border-red-400, but every invalid field also sets style=\"border-color:#dc2626\" inline (quickbooks-settings-fields.hbs, 8 places), which wins."
+      },
+      {
+        "name": "success",
+        "value": {
+          "light": "#15803d",
+          "dark": "#4ade80"
+        },
+        "usage": "The one success line: Connected to QuickBooks (text-green-700 / dark:text-green-400)."
+      },
+      {
+        "name": "caution",
+        "value": {
+          "light": "#b45309",
+          "dark": "#fbbf24"
+        },
+        "usage": "The Kept out of QuickBooks badge on a customer row (text-amber-700 / dark:text-amber-400)."
+      },
+      {
+        "name": "info-bg",
+        "value": "#1e40af",
+        "usage": "InfoBlock type=info fill (blue-800), the same in both themes."
+      },
+      {
+        "name": "info-border",
+        "value": "#2563eb",
+        "usage": "InfoBlock type=info border (blue-600)."
+      },
+      {
+        "name": "info-ink",
+        "value": "#dbeafe",
+        "usage": "Text and links in an info block (blue-100). Links inherit it and stay underlined (.quickbooks-guidance-link)."
+      },
+      {
+        "name": "warning-bg",
+        "value": "#854d0e",
+        "usage": "InfoBlock type=warning fill (yellow-800): currency mismatch, URLs not public."
+      },
+      {
+        "name": "warning-border",
+        "value": "#ca8a04",
+        "usage": "InfoBlock type=warning border (yellow-600)."
+      },
+      {
+        "name": "warning-ink",
+        "value": "#fef9c3",
+        "usage": "Text in a warning block (yellow-100)."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "\"Inter UI\", Arial, Helvetica, sans-serif",
+      "mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
+    },
+    "groups": [
+      {
+        "name": "Widget",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "widget-title",
+            "fontSize": "0.82rem",
+            "lineHeight": 1.2,
+            "fontWeight": 800,
+            "sample": "QuickBooks Sync",
+            "usage": "Dashboard widget title, one line, ellipsis."
+          },
+          {
+            "name": "widget-subtitle",
+            "fontSize": "0.69rem",
+            "lineHeight": 1.25,
+            "fontWeight": 400,
+            "sample": "Connected",
+            "usage": "Status under the widget title, ink-muted."
+          },
+          {
+            "name": "widget-empty",
+            "fontSize": "0.8rem",
+            "lineHeight": 1.5,
+            "fontWeight": 400,
+            "sample": "Loading QuickBooks status.",
+            "usage": "Centred empty, loading and no-access text."
+          }
+        ]
+      },
+      {
+        "name": "Console",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "body",
+            "fontSize": "16px",
+            "lineHeight": 1.5,
+            "fontWeight": 400,
+            "sample": "Sync Fleetbase customers, invoices, payments, wallets, and products with QuickBooks Online.",
+            "usage": "Console base size."
+          },
+          {
+            "name": "panel-title",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": 600,
+            "sample": "CONNECTION",
+            "usage": "ContentPanel header, uppercase."
+          },
+          {
+            "name": "text-sm",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": 400,
+            "sample": "Not connected. Choose Connect to QuickBooks.",
+            "usage": "Almost every sentence the extension shows (38 uses)."
+          },
+          {
+            "name": "label",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": 500,
+            "sample": "Records waiting",
+            "usage": "Values, dt labels, table heads, option titles (font-medium)."
+          },
+          {
+            "name": "button",
+            "fontSize": "14px",
+            "lineHeight": "16px",
+            "fontWeight": 500,
+            "sample": "Sync now",
+            "usage": "Button labels (btn-sm: leading-4)."
+          },
+          {
+            "name": "caption",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": 400,
+            "sample": "Last sync",
+            "usage": "Field help, field errors, widget labels, customer email."
+          },
+          {
+            "name": "code",
+            "family": "mono",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": 700,
+            "letterSpacing": "0.1em",
+            "sample": "K7QX",
+            "usage": "The confirmation code a person types to disconnect (font-mono tracking-widest)."
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-1",
+        "value": "0.25rem",
+        "usage": "mt-1: help text under a field; space-y-1 list items."
+      },
+      {
+        "name": "space-2",
+        "value": "0.5rem",
+        "usage": "gap-2 between buttons; py-2 table cells and list rows."
+      },
+      {
+        "name": "space-3",
+        "value": "0.75rem",
+        "usage": "gap-3 in the widget action row; widget header padding; space-y-3 in the data choice."
+      },
+      {
+        "name": "space-widget",
+        "value": "0.9rem",
+        "usage": "Widget body padding."
+      },
+      {
+        "name": "space-4",
+        "value": "1rem",
+        "usage": "mb-4 between blocks inside a panel; pr-4 table cells; space-y-4."
+      },
+      {
+        "name": "space-5",
+        "value": "1.25rem",
+        "usage": "pl-5 list indent."
+      },
+      {
+        "name": "space-6",
+        "value": "1.5rem",
+        "usage": "space-y-6 between panels on a settings page."
+      },
+      {
+        "name": "space-8",
+        "value": "2rem",
+        "usage": "gap-x-8 between dt and dd."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {
+        "name": "radius-sm",
+        "value": "0.25rem",
+        "usage": "Focus outline on guidance summaries."
+      },
+      {
+        "name": "radius-md",
+        "value": "0.375rem",
+        "usage": "Buttons, cards, panels, info blocks, icon buttons, inputs."
+      }
+    ]
+  },
+  "shadow": {
+    "tokens": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+        "usage": "Widget card and light form inputs (dark inputs add shadow-gray-900). The console's Button also wraps every button except secondary ones in a shadow-sm wrapper."
+      },
+      {
+        "name": "shadow",
+        "value": "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1)",
+        "usage": "Primary buttons, and default buttons in dark (button.css)."
+      }
+    ]
+  }
+}

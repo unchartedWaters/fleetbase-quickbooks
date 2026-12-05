@@ -112,6 +112,14 @@ accounts), and products with QuickBooks Online.
   payment re-reads the invoice balance for its amount paid. See
   [docs/SETUP.md](docs/SETUP.md#webhooks).
 
+## Design
+
+UI changes follow [docs/DESIGN.md](docs/DESIGN.md): voice, colours, type,
+spacing and the components the extension builds from. Colours used in
+`addon/styles/quickbooks-engine.css` must be tokens in
+[docs/design-tokens.json](docs/design-tokens.json);
+`python3 .github/workflows/check-design-tokens.py` checks this in CI.
+
 ## Tests
 
 PHP 8.2 is the supported and CI version, matching Fleetbase.
