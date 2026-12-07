@@ -35,9 +35,9 @@ updates:
     # @fortawesome/fontawesome-svg-core and free-solid-svg-icons 6.4.0,
     # ember-math-helpers ^4 (ember-ui) and concurrently ^8.2.2. A second copy of
     # any of them next to Fleetbase's breaks icons or helpers, so hold the lines
-    # below. ember-core 0.4.0 belongs to Fleetbase v0.9.0 (release/v0.9.0, not
-    # yet tagged); ember-ui 0.4.7 still needs ember-core ^0.3.24. Remove an
-    # entry when a Fleetbase release moves to the new line.
+    # below. ember-core 0.4.0 belongs to Fleetbase v0.9.0; ember-ui 0.4.7 still
+    # needs ember-core ^0.3.24. Remove an entry when a Fleetbase release moves to
+    # the new line.
     #
     # Shared with Fleetbase 0.8.3, which ships ember-resolver ^11 (13 breaks
     # ember-can), ember-intl 6.3.2, ember-data 4.12, ember-engines ^0.9.0 (our

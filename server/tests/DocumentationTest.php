@@ -88,7 +88,7 @@ test('the docs give the package names and the versions the host needs', function
         }
     }
 
-    // Fleetbase 0.9.0 is the oldest release this branch supports.
+    // Fleetbase 0.9.0 is the oldest release this package supports.
     $oldest = ['Fleetbase 0.9.0 or later'];
 
     expect(DocsSource::missing('docs/SETUP.md', $needed))->toBe([])

@@ -1089,16 +1089,15 @@ A company with no QuickBooks connection is looked up at most once per 30 seconds
 
 ## Requirements and install
 
-This branch works only with **Fleetbase 0.9.0 or later**, the release with the
+This package works only with **Fleetbase 0.9.0 or later**, the release with the
 new Extensions registry. It needs PHP
 `>=8.2 <8.5`, `fleetbase/core-api` `^2.0.1`, `fleetbase/fleetops-api` `^0.7.1`,
 and `fleetbase/ledger-api` `^0.1.0`. Fleetbase 0.8.x and earlier, including 0.7
-and `core-api` 1.x, are not supported (Laravel 12 is required); the `main`
-branch is the line for 0.8. Fleetbase 0.9.0 ships `core-api` 2.0.5. The ranges
-accept later patch releases of the same series on purpose: Fleetbase raises its
-own requirements with each release, and a narrower range would stop
-`composer require` (and the Docker start-up script) from installing this
-package next to it.
+and `core-api` 1.x, are not supported (Laravel 12 is required). Fleetbase
+0.9.0 ships `core-api` 2.0.5. The ranges accept later patch releases of the
+same series on purpose: Fleetbase raises its own requirements with each
+release, and a narrower range would stop `composer require` (and the Docker
+start-up script) from installing this package next to it.
 The Ember engine needs Node `>= 22`.
 
 Before you install, have:
@@ -1145,7 +1144,7 @@ The installer only adds the packages. Continue with
 
 `.github/workflows/deploy.yml` publishes this package to the Fleetbase registry
 with `flb publish --prebuilt` (Fleetbase CLI 2) when a `v*` tag is pushed. It
-builds the console of Fleetbase `release/v0.9.0` with the engine in it, then
+builds the console of Fleetbase `v0.9.0` with the engine in it, then
 uploads the engine tarball, the Composer api archive and the prebuilt engine
 release that a 0.9 console mounts at boot, so an install needs no console
 rebuild. It uses trusted publishing, so it needs no stored token: in the
@@ -1155,7 +1154,7 @@ for this repository with workflow `deploy.yml`, environment `release` and refs
 `flb publish` once by hand), and `extension.json` carries the `compat` ranges
 the registry matches against an instance.
 
-It publishes only when the tagged commit is on `fleetbase-0.9` and the PHP and
+It publishes only when the tagged commit is on `main` and the PHP and
 Ember test workflows it calls (`server.yml`, `ember.yml`) pass. A prebuilt
 release is mounted only by a console with the same ember-ui and ember-core
 minor it was built against, so a new Fleetbase minor needs a new release.
