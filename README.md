@@ -14,7 +14,7 @@ customers, invoices, payments, wallets, and products with QuickBooks Online.
 
 ## Requirements
 
-This branch works only with **Fleetbase 0.9.0 or later**, the release that
+This package works only with **Fleetbase 0.9.0 or later**, the release that
 brings the new Extensions registry. Fleetbase 0.8.x and earlier, including
 0.7.x and `core-api` 1.x, are not supported.
 

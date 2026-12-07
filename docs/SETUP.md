@@ -1089,7 +1089,7 @@ A company with no QuickBooks connection is looked up at most once per 30 seconds
 
 ## Requirements and install
 
-This branch works only with **Fleetbase 0.9.0 or later**, the release with the
+This package works only with **Fleetbase 0.9.0 or later**, the release with the
 new Extensions registry. It needs PHP
 `>=8.2 <8.5`, `fleetbase/core-api` `^2.0.1`, `fleetbase/fleetops-api` `^0.7.1`,
 and `fleetbase/ledger-api` `^0.1.0`. Fleetbase 0.8.x and earlier, including 0.7

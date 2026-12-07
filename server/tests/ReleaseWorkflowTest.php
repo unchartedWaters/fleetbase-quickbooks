@@ -83,24 +83,24 @@ test('every workflow declares token permissions', function () {
 });
 
 test('no workflow, config or doc names the merged fleetbase-0.9 branch, an untagged release branch or main as the 0.8 line', function () {
-    $workflows = array_map(
-        static fn (string $file): string => '.github/workflows/' . basename($file),
-        DocsSource::files('.github/workflows/*.yml'),
-    );
-    $files = array_merge($workflows, [
-        '.github/dependabot.yml', '.codacy/instructions/review.md',
-        'README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'docs/SETUP.md',
-    ]);
-    $stale = [];
-    foreach ($files as $file) {
-        $text = DocsSource::text($file);
-        // main became the 0.9 line, so docs must not call it the 0.8 line either.
-        foreach (['fleetbase-0.9', 'release/v0.9.0', 'release/v2.0.0', 'line for 0.8', 'the 0.8 line', '0.8 stays on'] as $ref) {
-            if (str_contains($text, $ref) === true) {
-                $stale[] = $file . ': ' . $ref;
-            }
+    $files = [];
+    foreach (['*.md', 'docs/*.md', '.codacy/instructions/*.md', '.github/*.yml', '.github/workflows/*.yml'] as $pattern) {
+        foreach (DocsSource::files($pattern) as $path) {
+            $files[] = dirname($pattern) === '.' ? basename($path) : dirname($pattern) . '/' . basename($path);
         }
     }
+    // main became the 0.9 line, so docs must not call it the 0.8 line either.
+    $refs  = ['fleetbase-0.9', 'release/v0.9.0', 'release/v2.0.0', 'line for 0.8', 'the 0.8 line', '0.8 stays on'];
+    $stale = [];
+    foreach ($files as $file) {
+        // absentFrom collapses whitespace, so a phrase broken by a line wrap still counts.
+        $found = array_diff($refs, DocsSource::absentFrom(DocsSource::text($file), $refs));
+        foreach ($found as $ref) {
+            $stale[] = $file . ': ' . $ref;
+        }
+    }
+
+    expect(count($files))->toBeGreaterThan(10);
 
     expect($stale)->toBe([]);
 });
