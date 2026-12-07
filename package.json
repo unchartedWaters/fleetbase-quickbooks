@@ -42,7 +42,7 @@
     "publish:registry": "flb publish"
   },
   "dependencies": {
-    "@babel/core": "^7.29.16",
+    "@babel/core": "^7.29.17",
     "@embroider/test-setup": "^4.0.0",
     "@fleetbase/ember-core": "^0.4.0",
     "@fleetbase/ember-ui": "^0.4.7",
