@@ -18,7 +18,7 @@ name: Release deployment
 # `flb publish`); trusted publishing cannot create one.
 #
 # Both publish jobs wait for `check`, which fails unless the tagged commit is
-# on fleetbase-0.9, and for the PHP and Ember test workflows (server.yml, ember.yml),
+# on main, and for the PHP and Ember test workflows (server.yml, ember.yml),
 # which this workflow calls.
 
 on:
@@ -33,9 +33,9 @@ env:
   NODE_VERSION: 24
   PNPM_VERSION: 12.4.2
   # The Fleetbase release whose console the prebuilt engine is built against. A release
-  # is only mounted by a console with the same ember-ui and ember-core minor. Use the
-  # v0.9.0 tag once Fleetbase has made it.
-  FLEETBASE_REF: release/v0.9.0
+  # is only mounted by a console with the same ember-ui and ember-core minor. v0.9.0 is
+  # the oldest release this line supports (extension.json compat).
+  FLEETBASE_REF: v0.9.0
 
 jobs:
   check:
@@ -45,11 +45,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check the tagged commit is on fleetbase-0.9
+      - name: Check the tagged commit is on main
         run: |
-          git fetch --no-tags origin +refs/heads/fleetbase-0.9:refs/remotes/origin/fleetbase-0.9
-          if ! git merge-base --is-ancestor HEAD origin/fleetbase-0.9; then
-            echo "Tag ${GITHUB_REF_NAME} is not on fleetbase-0.9. Release from a commit on that branch."
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "Tag ${GITHUB_REF_NAME} is not on main. Release from a commit on that branch."
             exit 1
           fi
 
@@ -173,10 +173,10 @@ jobs:
         run: pnpm build --environment production
 
       # flb builds the engine tarball, the api archive and the prebuilt release, then uploads them
-      # and follows the registry checks. The CLI is built from this commit of its repository
-      # (release/v2.0.0) until @fleetbase/cli 2 is on npm.
+      # and follows the registry checks. The CLI is built from the pinned commit of its
+      # repository (tag v2.0.1).
       - name: Publish to the Fleetbase registry
-        uses: fleetbase/fleetbase-cli/action@95e7132b7759cfb24d7e0cd7be45128fc0c70e7d # release/v2.0.0
+        uses: fleetbase/fleetbase-cli/action@20a65937e5a790bd924af506ccdcd9ecde0e395b # v2.0.1
         with:
           cli-version: source
           node-version: ''

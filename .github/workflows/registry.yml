@@ -7,11 +7,11 @@ name: Fleetbase Extension Registry Publish
 
 on:
   push:
-    branches: [ main, fleetbase-0.9 ]
+    branches: [ main ]
     tags:
       - 'v*'
   pull_request:
-    branches: [ main, fleetbase-0.9 ]
+    branches: [ main ]
 
 permissions:
   contents: read

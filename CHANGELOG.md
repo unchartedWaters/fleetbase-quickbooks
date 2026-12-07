@@ -2,9 +2,9 @@
 
 ## 0.1.0 (Fleetbase 0.9 line)
 
-This branch targets Fleetbase 0.9.0 and its Extensions registry, where an
-extension installs without rebuilding the console. Fleetbase 0.8 stays on
-`main`.
+This release targets Fleetbase 0.9.0 and its Extensions registry, where an
+extension installs without rebuilding the console. Fleetbase 0.8 is no longer
+supported.
 
 - `@fleetbase/ember-core` moves to `^0.4.0`, the version Fleetbase 0.9.0 ships.
 - The engine no longer imports `ember-lifeline`. A console loads a prebuilt

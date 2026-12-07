@@ -11,7 +11,7 @@ name: Runtime engine
 
 on:
   pull_request:
-    branches: [ fleetbase-0.9 ]
+    branches: [ main ]
     paths:
       - 'addon/**'
       - 'app/**'
@@ -27,15 +27,15 @@ on:
       fleetbase_ref:
         description: 'Fleetbase tag or branch whose console the engine is built against.'
         required: false
-        default: 'release/v0.9.0'
+        default: 'v0.9.0'
 
 permissions:
   contents: read
 
 env:
   ENGINE: '@unchartedwaters/fleetbase-quickbooks'
-  # Use the v0.9.0 tag once Fleetbase has made it.
-  FLEETBASE_REF: ${{ inputs.fleetbase_ref || 'release/v0.9.0' }}
+  # v0.9.0 is the oldest Fleetbase release this line supports.
+  FLEETBASE_REF: ${{ inputs.fleetbase_ref || 'v0.9.0' }}
 
 jobs:
   mount:

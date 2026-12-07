@@ -198,7 +198,7 @@ A test fails when the file is out of date.
 Fleetbase 0.9 mounts an installed extension's prebuilt engine release in a
 console that was built without it, and refuses a release that imports a module
 the console does not define. `.github/workflows/runtime-engine.yml` guards
-that: it builds the console of Fleetbase `release/v0.9.0` without and with the
+that: it builds the console of Fleetbase `v0.9.0` without and with the
 engine, extracts the release with `@fleetbase/ember-core`'s
 `fleetbase-build-engine-release`, checks it with `fleetbase-check-engine-compat`
 and mounts it in headless Chrome (`scripts/runtime-engine/mount-check.mjs`). It
