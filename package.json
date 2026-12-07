@@ -64,7 +64,7 @@
   },
   "devDependencies": {
     "@babel/eslint-parser": "^7.29.13",
-    "@babel/plugin-proposal-decorators": "^7.23.2",
+    "@babel/plugin-proposal-decorators": "^7.29.17",
     "@ember/legacy-built-in-components": "^0.4.2",
     "@ember/optional-features": "^3.0.0",
     "@ember/test-helpers": "^3.2.0",
