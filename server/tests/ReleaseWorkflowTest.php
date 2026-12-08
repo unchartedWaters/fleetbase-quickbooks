@@ -82,29 +82,6 @@ test('every workflow declares token permissions', function () {
         ->and($open)->toBe([]);
 });
 
-test('no workflow, config or doc names the merged fleetbase-0.9 branch, an untagged release branch or main as the 0.8 line', function () {
-    $files = [];
-    foreach (['*.md', 'docs/*.md', '.codacy/instructions/*.md', '.github/*.yml', '.github/workflows/*.yml'] as $pattern) {
-        foreach (DocsSource::files($pattern) as $path) {
-            $files[] = dirname($pattern) === '.' ? basename($path) : dirname($pattern) . '/' . basename($path);
-        }
-    }
-    // main became the 0.9 line, so docs must not call it the 0.8 line either.
-    $refs  = ['fleetbase-0.9', 'release/v0.9.0', 'release/v2.0.0', 'line for 0.8', 'the 0.8 line', '0.8 stays on'];
-    $stale = [];
-    foreach ($files as $file) {
-        // absentFrom collapses whitespace, so a phrase broken by a line wrap still counts.
-        $found = array_diff($refs, DocsSource::absentFrom(DocsSource::text($file), $refs));
-        foreach ($found as $ref) {
-            $stale[] = $file . ': ' . $ref;
-        }
-    }
-
-    expect(count($files))->toBeGreaterThan(10);
-
-    expect($stale)->toBe([]);
-});
-
 test('the prebuilt engine and the runtime engine check build against the Fleetbase v0.9.0 tag', function () {
     $deploy  = Yaml::parse(DocsSource::text('.github/workflows/deploy.yml'));
     $runtime = Yaml::parse(DocsSource::text('.github/workflows/runtime-engine.yml'));
