@@ -2,12 +2,16 @@ name: Runtime engine
 
 # Fleetbase 0.9 mounts an installed extension's prebuilt engine release in a console that was
 # built without it. The console refuses a release that imports a module it does not define
-# (ember-lifeline was one), and nothing else in CI would notice. This builds the console of the
-# Fleetbase release this line targets twice, once without the engine and once with it, extracts
+# (ember-lifeline was one), and nothing else in CI would notice. This builds two consoles, the
+# oldest supported release without the engine and the newest with it, extracts
 # the release from the second build, checks it against the first with ember-core's
 # fleetbase-check-engine-compat, and mounts it in the first in headless Chrome
 # (scripts/runtime-engine/mount-check.mjs). Two console builds take about 15 minutes, so a pull
-# request runs it only when it touches the engine; run it by hand for another Fleetbase ref.
+# request runs it only when it touches the engine; run it by hand to build on another Fleetbase ref.
+#
+# The engine is built in the console of FLEETBASE_REF, the release deploy.yml builds the
+# published engine on, and mounted in the console of HOST_REF, the oldest release this line
+# supports. deploy.yml calls this workflow so a tag release is checked the same way.
 
 on:
   pull_request:
@@ -27,15 +31,18 @@ on:
       fleetbase_ref:
         description: 'Fleetbase tag or branch whose console the engine is built against.'
         required: false
-        default: 'v0.9.0'
+        default: 'v0.9.4'
+  workflow_call:
 
 permissions:
   contents: read
 
 env:
   ENGINE: '@unchartedwaters/fleetbase-quickbooks'
-  # v0.9.0 is the oldest Fleetbase release this line supports.
-  FLEETBASE_REF: ${{ inputs.fleetbase_ref || 'v0.9.0' }}
+  # The Fleetbase release the engine is built against (deploy.yml FLEETBASE_REF).
+  FLEETBASE_REF: ${{ inputs.fleetbase_ref || 'v0.9.4' }}
+  # The console the release is mounted in: v0.9.0, the oldest release this line supports.
+  HOST_REF: v0.9.0
 
 jobs:
   mount:
@@ -48,7 +55,15 @@ jobs:
           path: quickbooks
           persist-credentials: false
 
-      - name: Check out Fleetbase ${{ env.FLEETBASE_REF }}
+      - name: Check out Fleetbase ${{ env.HOST_REF }} (the host console)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: fleetbase/fleetbase
+          ref: ${{ env.HOST_REF }}
+          path: host
+          persist-credentials: false
+
+      - name: Check out Fleetbase ${{ env.FLEETBASE_REF }} (the build console)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: fleetbase/fleetbase
@@ -67,13 +82,17 @@ jobs:
         with:
           package_json_file: fleetbase/console/package.json
 
-      - name: Install the console
+      - name: Install the host console
+        working-directory: host/console
+        run: pnpm install --frozen-lockfile
+
+      - name: Install the build console
         working-directory: fleetbase/console
         run: pnpm install --frozen-lockfile
 
       # The console the engine is mounted in. The stub API of mount-check.mjs listens on 8000.
-      - name: Build the console without the engine
-        working-directory: fleetbase/console
+      - name: Build the host console without the engine
+        working-directory: host/console
         timeout-minutes: 20
         env:
           NODE_OPTIONS: --max-old-space-size=6144
@@ -112,9 +131,9 @@ jobs:
           node node_modules/@fleetbase/ember-core/bin/build-engine-release.js
           --console . --engine "$ENGINE" --dist dist --out "$RUNNER_TEMP/release"
 
-      # The check the installer runs before it accepts a release.
-      - name: Check the release against the console
-        working-directory: fleetbase/console
+      # The check the installer runs before it accepts a release, with the host's ember-core.
+      - name: Check the release against the host console
+        working-directory: host/console
         run: >-
           node node_modules/@fleetbase/ember-core/bin/check-engine-compat.js
           --manifest "$RUNNER_TEMP/release/$ENGINE/manifest.json"

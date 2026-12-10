@@ -6,11 +6,11 @@ name: PHP CI
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main ]
     tags:
       - 'v*'
   pull_request:
-    branches: [ main, develop ]
+    branches: [ main ]
   workflow_call:
 
 permissions:
