@@ -85,8 +85,8 @@ importers:
         version: 0.6.1(supports-color@8.1.1)
     devDependencies:
       '@babel/eslint-parser':
-        specifier: ^7.29.13
-        version: 7.29.13(@babel/core@7.29.16(supports-color@8.1.1))(eslint@8.57.1(supports-color@8.1.1))
+        specifier: ^7.29.17
+        version: 7.29.17(@babel/core@7.29.16(supports-color@8.1.1))(eslint@8.57.1(supports-color@8.1.1))
       '@babel/plugin-proposal-decorators':
         specifier: ^7.23.2
         version: 7.29.7(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1)
@@ -208,8 +208,8 @@ packages:
     resolution: {integrity: sha512-qK40pOeReBJY7B0JX6CCIfauMLAa0IlvuVYJ+aZBYLVJwmNUTvsQcEu0En9hVMmNjeSUSQYwvpi1JgXn5imIQw==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/eslint-parser@7.29.13':
-    resolution: {integrity: sha512-MURiSTWPmb5VXh3DQYXSgaZSO6+/Cx9ump7lIiVS7iawLGKhsFQScjDuUvVNA4QuPudQeF453Coxrb67wJboSQ==}
+  '@babel/eslint-parser@7.29.17':
+    resolution: {integrity: sha512-sJGKbE6JM6uJ89ISu/CElYDl1p1Ix3AMkH22iMlLhsPINmVIBxNLgTjQvGahCB0rTuzuH07M2LbHklVxFet9Qw==}
     engines: {node: ^10.13.0 || ^12.13.0 || >=14.0.0}
     peerDependencies:
       '@babel/core': ^7.11.0
@@ -8560,7 +8560,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/eslint-parser@7.29.13(@babel/core@7.29.16(supports-color@8.1.1))(eslint@8.57.1(supports-color@8.1.1))':
+  '@babel/eslint-parser@7.29.17(@babel/core@7.29.16(supports-color@8.1.1))(eslint@8.57.1(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 7.29.16(supports-color@8.1.1)
       '@nicolo-ribaudo/eslint-scope-5-internals': 5.1.1-v1
@@ -14443,7 +14443,7 @@ snapshots:
 
   ember-simple-auth@6.1.0(@babel/core@7.29.16(supports-color@8.1.1))(@ember/test-helpers@3.3.1(@babel/core@7.29.16(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.16(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(ember-source@5.4.1(@babel/core@7.29.16(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(eslint@8.57.1(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
-      '@babel/eslint-parser': 7.29.13(@babel/core@7.29.16(supports-color@8.1.1))(eslint@8.57.1(supports-color@8.1.1))
+      '@babel/eslint-parser': 7.29.17(@babel/core@7.29.16(supports-color@8.1.1))(eslint@8.57.1(supports-color@8.1.1))
       '@ember/test-waiters': 3.1.0(supports-color@8.1.1)
       '@embroider/addon-shim': 1.10.3(supports-color@8.1.1)
       '@embroider/macros': 1.20.5(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1)
