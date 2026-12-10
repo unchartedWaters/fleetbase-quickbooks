@@ -43,11 +43,11 @@ declares to Composer. `webit/eval-math` declares none. Refresh them after every
 | ezyang/htmlpurifier | 4.19.1 | LGPL-2.1-or-later |
 | fig/http-message-util | 1.1.5 | MIT |
 | firebase/php-jwt | 7.2.2 | BSD-3-Clause |
-| fleetbase/core-api | 2.0.5 | AGPL-3.0-or-later |
+| fleetbase/core-api | 2.0.6 | AGPL-3.0-or-later |
 | fleetbase/countries | 0.9.0 | BSD-3-Clause |
-| fleetbase/fleetops-api | 0.7.3 | AGPL-3.0-or-later |
+| fleetbase/fleetops-api | 0.7.4 | AGPL-3.0-or-later |
 | fleetbase/laravel-mysql-spatial | 2.0.0 | MIT |
-| fleetbase/ledger-api | 0.1.0 | AGPL-3.0-or-later |
+| fleetbase/ledger-api | 0.1.1 | AGPL-3.0-or-later |
 | fleetbase/twilio | 6.0.0 | MIT |
 | fruitcake/php-cors | 1.4.0 | MIT |
 | geo-io/interface | 1.0.1 | MIT |
@@ -80,25 +80,25 @@ declares to Composer. `webit/eval-math` declares none. Refresh them after every
 | illuminate/broadcasting | 12.74.0 | MIT |
 | illuminate/bus | 12.74.0 | MIT |
 | illuminate/cache | 12.74.0 | MIT |
-| illuminate/collections | 12.75.0 | MIT |
-| illuminate/conditionable | 12.75.0 | MIT |
+| illuminate/collections | 12.76.0 | MIT |
+| illuminate/conditionable | 12.76.0 | MIT |
 | illuminate/config | 12.74.0 | MIT |
 | illuminate/console | 12.74.0 | MIT |
 | illuminate/container | 12.74.0 | MIT |
-| illuminate/contracts | 12.75.0 | MIT |
+| illuminate/contracts | 12.76.0 | MIT |
 | illuminate/database | 12.74.0 | MIT |
 | illuminate/events | 12.74.0 | MIT |
 | illuminate/filesystem | 12.74.0 | MIT |
 | illuminate/http | 12.74.0 | MIT |
-| illuminate/macroable | 12.75.0 | MIT |
+| illuminate/macroable | 12.76.0 | MIT |
 | illuminate/mail | 12.74.0 | MIT |
 | illuminate/notifications | 12.74.0 | MIT |
 | illuminate/pipeline | 12.74.0 | MIT |
 | illuminate/queue | 12.74.0 | MIT |
-| illuminate/reflection | 12.75.0 | MIT |
+| illuminate/reflection | 12.76.0 | MIT |
 | illuminate/routing | 12.74.0 | MIT |
 | illuminate/session | 12.74.0 | MIT |
-| illuminate/support | 12.75.0 | MIT |
+| illuminate/support | 12.76.0 | MIT |
 | illuminate/view | 12.74.0 | MIT |
 | inkrot/php-compress-json | 0.1.3 | BSD-2-Clause |
 | innoge/laravel-msgraph-mail | 2.0.0 | MIT |
@@ -142,7 +142,7 @@ declares to Composer. `webit/eval-math` declares none. Refresh them after every
 | monolog/monolog | 3.13.0 | MIT |
 | mossadal/math-parser | 1.3.16 | LGPL-3.0 |
 | mtdowling/jmespath.php | 2.10.0 | MIT |
-| nesbot/carbon | 3.15.1 | MIT |
+| nesbot/carbon | 3.15.2 | MIT |
 | nette/caching | 3.4.3 | BSD-3-Clause, GPL-2.0-only, GPL-3.0-only |
 | nette/schema | 1.4.0 | BSD-3-Clause, GPL-2.0-only, GPL-3.0-only |
 | nette/utils | 4.1.6 | BSD-3-Clause, GPL-2.0-only, GPL-3.0-only |
@@ -219,10 +219,10 @@ declares to Composer. `webit/eval-math` declares none. Refresh them after every
 | symfony/polyfill-intl-grapheme | 1.43.3 | MIT |
 | symfony/polyfill-intl-idn | 1.43.0 | MIT |
 | symfony/polyfill-intl-normalizer | 1.43.0 | MIT |
-| symfony/polyfill-mbstring | 1.43.3 | MIT |
+| symfony/polyfill-mbstring | 1.44.1 | MIT |
 | symfony/polyfill-php80 | 1.43.0 | MIT |
 | symfony/polyfill-php82 | 1.43.0 | MIT |
-| symfony/polyfill-php83 | 1.43.0 | MIT |
+| symfony/polyfill-php83 | 1.44.1 | MIT |
 | symfony/polyfill-php84 | 1.43.0 | MIT |
 | symfony/polyfill-php85 | 1.44.0 | MIT |
 | symfony/polyfill-time | 1.42.0 | MIT |
@@ -264,7 +264,7 @@ These only run tests and linters. Fleetbase does not ship them.
 | fidry/cpu-core-counter | 1.4.1 | MIT |
 | filp/whoops | 2.19.3 | MIT |
 | friendsofphp/php-cs-fixer | 3.95.32 | MIT |
-| illuminate/encryption | 12.75.0 | MIT |
+| illuminate/encryption | 12.76.0 | MIT |
 | myclabs/deep-copy | 1.14.0 | MIT |
 | nikic/php-parser | 5.9.0 | BSD-3-Clause |
 | nunomaduro/collision | 8.9.6 | MIT |

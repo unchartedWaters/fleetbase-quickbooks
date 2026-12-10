@@ -1144,7 +1144,9 @@ The installer only adds the packages. Continue with
 
 `.github/workflows/deploy.yml` publishes this package to the Fleetbase registry
 with `flb publish --prebuilt` (Fleetbase CLI 2) when a `v*` tag is pushed. It
-builds the console of Fleetbase `v0.9.0` with the engine in it, then
+builds the console of Fleetbase `v0.9.4`, the newest release, with the engine
+in it. Its ember-core 0.4.3 leaves the console's translations out of the
+release, so the engine files are several megabytes smaller. The job then
 uploads the engine tarball, the Composer api archive and the prebuilt engine
 release that a 0.9 console mounts at boot, so an install needs no console
 rebuild. It uses trusted publishing, so it needs no stored token: in the
@@ -1155,7 +1157,9 @@ for this repository with workflow `deploy.yml`, environment `release` and refs
 the registry matches against an instance.
 
 It publishes only when the tagged commit is on `main` and the PHP and
-Ember test workflows it calls (`server.yml`, `ember.yml`) pass. A prebuilt
+Ember test workflows it calls (`server.yml`, `ember.yml`) pass. The registry
+publish also waits for `runtime-engine.yml`, which mounts the release in the
+console of Fleetbase `v0.9.0`, the oldest supported release. A prebuilt
 release is mounted only by a console with the same ember-ui and ember-core
 minor it was built against, so a new Fleetbase minor needs a new release.
 
