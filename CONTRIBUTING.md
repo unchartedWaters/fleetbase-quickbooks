@@ -124,18 +124,19 @@ spacing and the components the extension builds from. Colours used in
 
 PHP 8.2 is the supported and CI version, matching Fleetbase.
 
-Back end versions follow Fleetbase. Its API requires PHP `>=8.2 <8.5` and the
-v0.8.3 image runs PHP 8.2.35, so `composer.json` requires the same range and
-resolves the lock for PHP 8.2 (`config.platform.php`). `composer.lock` pins
-every package that Fleetbase's API also ships to the version in the
-`/fleetbase/api/composer.lock` of the `fleetbase/fleetbase-api` image for the
-newest supported release (v0.8.3 now). Fleetbase installs `laravel/framework`
-12.72.0, which replaces the `illuminate/*` packages, so those are locked at
-v12.72.0. `composer/pcre` 3.4.0, which Fleetbase ships, conflicts with
-PHPStan before 2.2.2, so the dev dependency is PHPStan 2. When Fleetbase
-moves a shared package, take its lock file from the new image and run a
-partial `composer update` of only the packages that image does not lock. A
-plain `composer update` drifts from Fleetbase.
+Back end versions follow Fleetbase. Its API requires PHP `>=8.2 <8.5`, so
+`composer.json` requires the same range and resolves the lock for PHP 8.2
+(`config.platform.php`). `composer.lock` pins the `fleetbase/*` packages to
+the versions the newest supported release requires (v0.9.4 now: `core-api`
+2.0.6, `fleetops-api` 0.7.4, `ledger-api` 0.1.1). Other packages, the
+`illuminate/*` ones included, follow Dependabot's patch and minor updates, so
+they can be newer than the ones Fleetbase's image installs. `composer/pcre`
+3.4.0, which Fleetbase ships, conflicts with PHPStan before 2.2.2, so the dev
+dependency is PHPStan 2. When a Fleetbase release moves a `fleetbase/*`
+package, run a partial update of only those packages, for example
+`composer update fleetbase/core-api --with fleetbase/core-api:2.0.6`, then
+refresh the license list below. A plain `composer update` drifts from
+Fleetbase.
 
 PHPStan 2 no longer accepts a bare `array` (for example a decoded JSON body)
 where `array<string, mixed>` is declared. About 160 of those sites are in
@@ -198,11 +199,15 @@ A test fails when the file is out of date.
 Fleetbase 0.9 mounts an installed extension's prebuilt engine release in a
 console that was built without it, and refuses a release that imports a module
 the console does not define. `.github/workflows/runtime-engine.yml` guards
-that: it builds the console of Fleetbase `v0.9.0` without and with the
-engine, extracts the release with `@fleetbase/ember-core`'s
-`fleetbase-build-engine-release`, checks it with `fleetbase-check-engine-compat`
-and mounts it in headless Chrome (`scripts/runtime-engine/mount-check.mjs`). It
-runs on pull requests that touch the engine and by hand. If it reports a
+that: it builds the console of Fleetbase `v0.9.0`, the oldest supported
+release, without the engine, and the console of `v0.9.4`, the release the
+published engine is built on (`FLEETBASE_REF` in `deploy.yml`), with it. It
+extracts the release from the second with `@fleetbase/ember-core`'s
+`fleetbase-build-engine-release`, checks it against the first with
+`fleetbase-check-engine-compat` and mounts it there in headless Chrome
+(`scripts/runtime-engine/mount-check.mjs`). It runs on pull requests that
+touch the engine, by hand, and before a tag release publishes to the registry.
+If it reports a
 missing module, the engine imports something the console does not ship: use
 `@ember/*`, `@fleetbase/*` or another package the console defines, not a new
 dependency of this package.
@@ -219,7 +224,7 @@ Otherwise the run stops after the lookup. The rules are in
 
 Each run that checks a release keeps its screenshots and logs for 90 days as
 the `fleetbase-<version>-results` artifact, such as
-`fleetbase-v0.8.3-results`, passed or failed. A release with that artifact
+`fleetbase-v0.9.4-results`, passed or failed. A release with that artifact
 counts as checked, so the schedule does not retry a failed release: run the
 workflow by hand from the Actions tab after a fix. A run by hand always
 checks; to check an older release, give its tag, such as `v0.8.1`, as

@@ -19,7 +19,8 @@ name: Release deployment
 #
 # Both publish jobs wait for `check`, which fails unless the tagged commit is
 # on main, and for the PHP and Ember test workflows (server.yml, ember.yml),
-# which this workflow calls.
+# which this workflow calls. registry_publish also waits for runtime-engine.yml,
+# which mounts the prebuilt engine in the oldest supported console.
 
 on:
   push:
@@ -32,10 +33,12 @@ permissions:
 env:
   NODE_VERSION: 24
   PNPM_VERSION: 12.4.2
-  # The Fleetbase release whose console the prebuilt engine is built against. A release
-  # is only mounted by a console with the same ember-ui and ember-core minor. v0.9.0 is
-  # the oldest release this line supports (extension.json compat).
-  FLEETBASE_REF: v0.9.0
+  # The Fleetbase release whose console the prebuilt engine is built against: the newest,
+  # whose ember-core (0.4.3) leaves the console's translations out of the release. A
+  # release is only mounted by a console with the same ember-ui and ember-core minor, so
+  # it also mounts in v0.9.0, the oldest release this line supports (extension.json
+  # compat). runtime_engine checks that before registry_publish runs.
+  FLEETBASE_REF: v0.9.4
 
 jobs:
   check:
@@ -86,6 +89,9 @@ jobs:
       contents: read
       packages: write
 
+  runtime_engine:
+    uses: ./.github/workflows/runtime-engine.yml
+
   npmjs:
     needs: [check, php_tests, ember_tests]
     runs-on: ubuntu-latest
@@ -118,7 +124,7 @@ jobs:
         run: npm publish --access public --registry https://registry.npmjs.org/
 
   registry_publish:
-    needs: [check, php_tests, ember_tests]
+    needs: [check, php_tests, ember_tests, runtime_engine]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     environment: release
