@@ -512,7 +512,7 @@ module('Integration | Component | quickbooks-company-settings', function (hooks)
         assert.dom('[data-test-differs-summary]').doesNotExist();
     });
 
-    test('editing a field away from the admin default marks it, and editing it back clears the mark', async function (assert) {
+    test('editing a field away from the admin default marks it, and editing it back clears the mark', async (assert) => {
         await render(hbs`<QuickbooksCompanySettings @title="Connection" />`);
         assert.dom('[data-test-differs]').doesNotExist();
 

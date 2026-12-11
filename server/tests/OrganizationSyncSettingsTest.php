@@ -14,7 +14,11 @@ use Fleetbase\Quickbooks\Tests\Support\MemorySettingsStore;
 function orgSyncStore(): MemorySettingsStore
 {
     $store                                  = new MemorySettingsStore();
-    $store->rows[SettingsKeys::adminAuth()] = ['client_id' => 'global-client-id', 'client_secret' => (new SecretCipher())->encrypt('global-secret-value'), 'environment' => 'sandbox'];
+    $store->rows[SettingsKeys::adminAuth()] = [
+        'client_id'     => 'global-client-id',
+        'client_secret' => (new SecretCipher())->encrypt('global-secret-value'),
+        'environment'   => 'sandbox',
+    ];
     $store->rows[SettingsKeys::adminSync()] = qbSettings(['interval_minutes' => 15, 'wallet_enabled' => false]);
 
     return $store;
@@ -144,7 +148,15 @@ test('the organization view has exactly the contract keys and sync fields only',
     $sync->save('org-a', ['interval_minutes' => 45]);
     $view = $sync->view('org-a', true);
 
-    expect(array_keys($view))->toBe(['can_edit', 'sync', 'has_copy', 'credentials_configured', 'defaults', 'environment', 'client_id_hint'])
+    expect(array_keys($view))->toBe([
+        'can_edit',
+        'sync',
+        'has_copy',
+        'credentials_configured',
+        'defaults',
+        'environment',
+        'client_id_hint',
+    ])
         ->and($without['has_copy'])->toBeFalse()
         ->and($without['can_edit'])->toBeFalse()
         ->and($view['has_copy'])->toBeTrue()
@@ -154,7 +166,7 @@ test('the organization view has exactly the contract keys and sync fields only',
         ->and(array_diff(array_keys($view['sync']), SettingsKeys::SYNC_FIELDS))->toBe([]);
 });
 
-test('the view shows the last four of the Client ID, the environment, and the admin defaults, and nothing else global', function () {
+test('the view shows the Client ID end, the environment and the admin defaults, and nothing else global', function () {
     $store = orgSyncStore();
     $sync  = orgSyncSettings($store);
     $sync->save('org-a', ['interval_minutes' => 45]);

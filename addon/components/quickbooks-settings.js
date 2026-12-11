@@ -185,15 +185,13 @@ export default class QuickbooksSettingsComponent extends Component {
     // Marks only on the organization screen, once it has the admin defaults to compare with.
     // Each entry is keyed by field: { key, label, fieldLabel }, where label is the admin's value in words.
     get differences() {
-        const defaults = this.args.defaults;
-        if (!this.syncOnly || !defaults || this.args.settingsLoaded !== true || this.args.settingsLoadFailed === true) {
-            return {};
-        }
-
         const differences = {};
-        COMPARED_FIELDS.filter((key) => Object.hasOwn(defaults, key) && this.shownValue(key) !== this.adminValue(key)).forEach((key) => {
-            differences[key] = { key, label: this.adminLabel(key), fieldLabel: this.fieldLabel(key) };
-        });
+        const defaults = this.args.defaults;
+        if (this.syncOnly && defaults && this.args.settingsLoaded === true && this.args.settingsLoadFailed !== true) {
+            COMPARED_FIELDS.filter((key) => Object.hasOwn(defaults, key) && this.shownValue(key) !== this.adminValue(key)).forEach((key) => {
+                differences[key] = { key, label: this.adminLabel(key), fieldLabel: this.fieldLabel(key) };
+            });
+        }
 
         return differences;
     }
