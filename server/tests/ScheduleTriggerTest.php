@@ -99,9 +99,8 @@ function scheduleTriggerRun(
     int $lastBatchAt,
     int $pending,
     string $trigger = 'scheduled',
-    ?int $queueSize = null
-): array
-{
+    ?int $queueSize = null,
+): array {
     $client = new class extends FakeQuickBooks {
         public bool $heldLock = false;
 
