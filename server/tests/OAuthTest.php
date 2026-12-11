@@ -1291,7 +1291,10 @@ test('a failed token exchange and an unreachable probe do not return transport t
 
     expect($unreachable['ok'])->toBeFalse()
         ->and($unreachable['message'])->toBe('QuickBooks could not be reached. Try again in a few minutes.')
-        ->and($composed['message'])->toBe("QuickBooks refused Fleetbase's sign-in. Connect to QuickBooks again from QuickBooks Setup.")
+        ->and($composed['message'])->toBe(
+            "QuickBooks refused Fleetbase's sign-in. Connect to QuickBooks again "
+            . 'from QuickBooks Setup.'
+        )
         ->and($curlStatus['message'])->toBe('QuickBooks could not be reached. Try again in a few minutes.');
 });
 

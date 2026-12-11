@@ -1164,10 +1164,12 @@ test('sec batch item results map faults queries entity bodies and missing items'
         'missing', 'query-list', 'query-single', 'query-empty',
     ])
         ->and($results['entity'])->toBe(array_merge($ok, ['body' => ['Id' => '1', 'SyncToken' => '0', 'DisplayName' => 'Ada']]))
-        ->and($results['fault-message'])->toBe(array_merge($fail, ['error' => IntuitFaults::encode(400, 'Only a message')]))
+        ->and($results['fault-message'])
+        ->toBe(array_merge($fail, ['error' => IntuitFaults::encode(400, 'Only a message')]))
         ->and($results['fault-empty'])->toBe(array_merge($fail, ['error' => 'quickbooks.messages.item-rejected']))
         ->and($results['fault-coded'])
-        ->toBe(array_merge($fail, ['error' => IntuitFaults::encode(400, 'Duplicate Name Exists Error', '6240'), 'code' => '6240']))
+        ->toBe(array_merge($fail, ['error' => IntuitFaults::encode(400, 'Duplicate Name Exists Error', '6240'),
+            'code'                         => '6240']))
         ->and($results['no-entity'])->toBe(array_merge($fail, ['error' => 'quickbooks.messages.batch-item-no-entity']))
         ->and($results['missing'])->toBe(array_merge($fail, ['error' => 'quickbooks.messages.batch-item-missing']))
         ->and($results['query-list'])->toBe(array_merge($ok, ['rows' => [['Id' => 'a'], ['Id' => 'b']]]))

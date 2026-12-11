@@ -4,7 +4,11 @@ use Fleetbase\Quickbooks\Support\Translation;
 
 test('server text is read from the frontend translations file', function () {
     expect(Translation::get('quickbooks.connection.title', [], 'en-us'))->toBe('QuickBooks Setup')
-        ->and(Translation::get('quickbooks.messages.sync-failed', [], 'en-us'))->toBe('Fleetbase could not sync this record. It tries again on the next sync. If this keeps happening, ask an installation administrator to check the Fleetbase logs.');
+        ->and(Translation::get('quickbooks.messages.sync-failed', [], 'en-us'))->toBe(
+            'Fleetbase could not sync this record. It tries again on the next '
+            . 'sync. If this keeps happening, ask an installation administrator to '
+            . 'check the Fleetbase logs.'
+        );
 });
 
 test('placeholders are filled the way ember-intl fills them', function () {
@@ -45,7 +49,11 @@ test('stored keys render in the reader locale and other text is left alone', fun
     $legacy  = 'Sync failed because of an older English row.';
 
     expect(Translation::encode('quickbooks.messages.sync-failed'))->toBe('quickbooks.messages.sync-failed')
-        ->and(Translation::render('quickbooks.messages.sync-failed', 'en-us'))->toBe('Fleetbase could not sync this record. It tries again on the next sync. If this keeps happening, ask an installation administrator to check the Fleetbase logs.')
+        ->and(Translation::render('quickbooks.messages.sync-failed', 'en-us'))->toBe(
+            'Fleetbase could not sync this record. It tries again on the next '
+            . 'sync. If this keeps happening, ask an installation administrator to '
+            . 'check the Fleetbase logs.'
+        )
         ->and(Translation::render($stored, 'en-us'))
         ->toBe('Wallet currency EUR does not match the QuickBooks home currency USD.')
         ->and(Translation::render($intuit, 'en-us'))
@@ -83,8 +91,10 @@ test('appended text renders as one message', function () {
     $note   = Translation::encode('quickbooks.messages.invoice-number-taken', ['number' => '1001']);
     $joined = Translation::append(Translation::append('Raw Intuit detail.', $note), 'quickbooks.messages.sync-failed');
 
-    expect(Translation::render($joined, 'en-us'))->toBe('Raw Intuit detail. QuickBooks invoice number 1001 was not '
-        . 'copied because another Fleetbase invoice already uses it. Fleetbase could not sync this record. It tries again on the next sync. If this keeps happening, ask an installation administrator to check the Fleetbase logs.');
+    expect(Translation::render($joined, 'en-us'))->toBe(
+        'Raw Intuit detail. QuickBooks invoice number 1001 was not copied because another Fleetbase invoice '
+        . 'already uses it. ' . Translation::get('quickbooks.messages.sync-failed', [], 'en-us')
+    );
 });
 
 test('every translation parses as an ICU message', function () {

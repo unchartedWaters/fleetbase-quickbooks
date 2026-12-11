@@ -992,8 +992,9 @@ Other packages can listen for `Fleetbase\Quickbooks\Events\QuickBooksEntityChang
   another currency fails when it has no QuickBooks account yet, or when sending
   it would change the currency of its account, and Fleetbase is Primary,
   whether or not multi-currency is on. A wallet's currency is set in Ledger →
-  Wallets → the wallet → Currency; Ledger gives wallets it creates USD. With multi-currency on,
-  QuickBooks applies its own exchange rate because no `ExchangeRate` is sent.
+  Wallets → the wallet → Currency; Ledger gives wallets it creates USD. With
+  multi-currency on, QuickBooks applies its own exchange rate because no
+  `ExchangeRate` is sent.
   A QuickBooks customer has one currency, fixed when it is created. A customer
   that Fleetbase creates takes the currency of the first invoice that creates
   it. An invoice in another currency than its QuickBooks customer fails with a

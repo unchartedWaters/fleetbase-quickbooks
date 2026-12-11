@@ -253,6 +253,7 @@ test('two records with identical batch bodies'
 
 test('a batch fault row without a bId keeps Intuit\'s message', function () use ($requestIdConnection) {
     $detail = 'Business Validation Error: You cannot enter more than 50 characters in the request_id field.';
+    $said   = 'QuickBooks did not accept this change. QuickBooks said: ' . $detail;
     Http::fake(function (Request $request) use ($detail) {
         $rows = [];
         foreach ($request->data()['BatchItemRequest'] as $item) {
@@ -272,8 +273,8 @@ test('a batch fault row without a bId keeps Intuit\'s message', function () use 
     ]);
 
     expect($results['a']['ok'])->toBeFalse()
-        ->and(qbText($results['a']['error']))->toBe('QuickBooks did not accept this change. QuickBooks said: ' . $detail)
-        ->and(qbText($results['b']['error']))->toBe('QuickBooks did not accept this change. QuickBooks said: ' . $detail)
+        ->and(qbText($results['a']['error']))->toBe($said)
+        ->and(qbText($results['b']['error']))->toBe($said)
         ->and($results['a']['code'] ?? null)->toBe('6000');
 });
 
