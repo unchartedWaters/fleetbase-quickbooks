@@ -14,7 +14,7 @@ use Fleetbase\Quickbooks\Tests\Support\MemorySettingsStore;
 function orgSyncStore(): MemorySettingsStore
 {
     $store                                  = new MemorySettingsStore();
-    $store->rows[SettingsKeys::adminAuth()] = ['client_id' => 'global-client-id-ABCD', 'client_secret' => (new SecretCipher())->encrypt('global-secret-value'), 'environment' => 'sandbox'];
+    $store->rows[SettingsKeys::adminAuth()] = ['client_id' => 'global-client-id', 'client_secret' => (new SecretCipher())->encrypt('global-secret-value'), 'environment' => 'sandbox'];
     $store->rows[SettingsKeys::adminSync()] = qbSettings(['interval_minutes' => 15, 'wallet_enabled' => false]);
 
     return $store;
@@ -163,7 +163,7 @@ test('the view shows the last four of the Client ID, the environment, and the ad
     $view = $sync->view('org-a', true);
     $json = (string) json_encode($view);
 
-    expect($view['client_id_hint'])->toBe('ABCD')
+    expect($view['client_id_hint'])->toBe('t-id')
         ->and($view['environment'])->toBe('sandbox')
         ->and($view['sync']['interval_minutes'])->toBe(45)
         ->and($view['defaults']['interval_minutes'])->toBe(20)

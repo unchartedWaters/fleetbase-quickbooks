@@ -429,7 +429,9 @@ test('the admin view shows only the last four characters of a long saved secret'
     $operator = orgApiController($store, orgApiAuthorizer('QuickbooksAdministrator'));
     $company  = $operator->show(orgApiGet())->getContent();
 
-    expect($company)->not->toContain('_hint');
+    // The organization view carries only the Client ID's hint, never a secret's or a verifier's.
+    expect($company)->not->toContain('client_secret_hint')
+        ->and($company)->not->toContain('webhook_verifier_hint');
 });
 
 test('the admin scope saves the global rows and never an organization row', function () {
