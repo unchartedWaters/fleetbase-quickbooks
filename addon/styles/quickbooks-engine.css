@@ -116,3 +116,20 @@ body[data-theme] a.quickbooks-guidance-link:hover {
     outline: 2px solid currentcolor;
     outline-offset: 2px;
 }
+
+/*
+ * The console sets user-select: none on html and body, so nothing on a page can
+ * be selected unless it opts back in. Every QuickBooks screen (Activity, the
+ * settings and connection card, and the dashboard widget) carries this class on
+ * its root (the widget on its body, so dragging its header still moves it), so
+ * errors, IDs and URLs can be copied. Buttons and links keep the
+ * console's own rule and stay unselectable.
+ */
+.quickbooks-selectable {
+    /* Safari reads only the prefixed property, and the console's rule on body is prefixed too. */
+    /* stylelint-disable property-no-vendor-prefix */
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    /* stylelint-enable property-no-vendor-prefix */
+    user-select: text;
+}

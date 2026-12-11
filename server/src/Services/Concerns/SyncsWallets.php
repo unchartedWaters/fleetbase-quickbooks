@@ -231,6 +231,9 @@ trait SyncsWallets
             return 'skipped';
         }
         $payload = $this->newAccountName($wallet, $payload, $nameTaken);
+        if ($plan['primary'] === true) {
+            $payload = $this->withoutForeignCurrency($ledger, $connection, $payload);
+        }
         if ($this->writeBuffer !== null) {
             $this->writeBuffer[] = [
                 'bId'       => 'wallet:' . $uuid,
@@ -311,6 +314,18 @@ trait SyncsWallets
             return $this->walletSynced($ledger, $connection, $uuid, $remote, $plan, $changed);
         }
 
+        if ($plan['primary'] === false && $this->walletCurrencyChanges($wallet, $remote) === true) {
+            $this->lastError = $this->currencyError(
+                $ledger,
+                $connection,
+                (string) ($wallet['currency'] ?? ''),
+                'quickbooks.messages.wallet-currency-mismatch'
+            );
+            if ($this->lastError !== null) {
+                return 'failed';
+            }
+        }
+
         $pushClears = $plan['pushClears'] === true || $leads === true;
         $payload    = $this->walletUpdatePayload(
             $ledger,
@@ -322,7 +337,47 @@ trait SyncsWallets
             $active
         );
 
+        if ($plan['primary'] === true) {
+            $payload = $this->withoutForeignCurrency($ledger, $connection, $payload);
+        }
+
         return $this->writeWalletUpdate($ledger, $connection, $uuid, $payload, $remote);
+    }
+
+    /**
+     * QuickBooks Primary: the account's currency wins, and the wallet takes it after the account is made.
+     * A foreign currency is not sent while QuickBooks Multicurrency is off, since QuickBooks refuses it.
+     *
+     * @param array<string, mixed> $connection
+     * @param array<string, mixed> $payload
+     *
+     * @return array<string, mixed>
+     */
+    private function withoutForeignCurrency(SyncLedger $ledger, array $connection, array $payload): array
+    {
+        $currency = strtoupper(trim((string) ($payload['CurrencyRef']['value'] ?? '')));
+        $home     = $this->homeCurrency($ledger, $connection);
+        $foreign  = $currency !== '' && $home !== '' && $currency !== $home;
+        if ($foreign === false || $this->client->multiCurrencyEnabled($connection) === true) {
+            return $payload;
+        }
+        unset($payload['CurrencyRef']);
+
+        return $payload;
+    }
+
+    /**
+     * Whether sending the wallet would give its QuickBooks account another currency than it has.
+     * An account already in the wallet's currency is sent as it is, whatever the home currency.
+     *
+     * @param array<string, mixed> $wallet
+     * @param array<string, mixed> $remote
+     */
+    private function walletCurrencyChanges(array $wallet, array $remote): bool
+    {
+        $local = strtoupper(trim((string) ($wallet['currency'] ?? '')));
+
+        return $local !== '' && $local !== strtoupper(trim((string) ($remote['CurrencyRef']['value'] ?? '')));
     }
 
     /**

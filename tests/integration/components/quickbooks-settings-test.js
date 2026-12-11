@@ -267,7 +267,7 @@ module('Integration | Component | quickbooks-settings', function (hooks) {
         assert.dom(this.element.querySelector("[data-test-field='client_id']").closest('.input-group').querySelector('label')).hasClass('required');
         assert.dom(this.element.querySelector("[data-test-field='client_secret']").closest('.input-group').querySelector('label')).hasClass('required');
         assert.dom("[data-test-sync-field='interval_minutes'] label").hasText('Sync frequency (minutes)');
-        const syncFrequencyHelp = 'Minutes between scheduled syncs of waiting changes. 20 or more waiting changes start one sooner.';
+        const syncFrequencyHelp = 'Minutes between scheduled syncs of waiting changes.';
         assert.dom("[data-test-sync-field='interval_minutes'] [data-test-field-help='interval_minutes']").hasText(syncFrequencyHelp);
         assert.strictEqual(bodyTextOutsideScripts().split(syncFrequencyHelp).length - 1, 1);
         assert.dom("[data-test-sync-field='interval_minutes'] .fa-circle-info").doesNotExist();
@@ -280,6 +280,19 @@ module('Integration | Component | quickbooks-settings', function (hooks) {
         assert.dom("[data-test-field-help='periodic_interval_hours']").hasText('Hours between full passes over the customer catalog. Waiting changes use the minutes setting above.');
         assert.dom("[data-test-sync='periodic_interval_hours']").hasValue('24');
         assert.dom("[data-test-sync-field='retry_limit'] label").hasText('Retry attempts');
+        assert.dom("[data-test-sync-field='queue_threshold'] label").hasText('Queue size (changes)');
+        assert.dom("[data-test-sync='queue_threshold']").hasValue('20');
+        assert.dom("[data-test-field-help='queue_threshold']").hasText('Waiting changes that start a sync before the next scheduled one. Fewer are sent when the next scheduled sync runs.');
+        // Schedule, Queue and Retries are separate panels.
+        const groups = [...this.element.querySelectorAll('[data-test-sync-group]')].map((group) => [
+            group.dataset.testSyncGroup,
+            [...group.querySelectorAll('[data-test-sync-field]')].map((field) => field.dataset.testSyncField),
+        ]);
+        assert.deepEqual(groups, [
+            ['schedule', ['interval_minutes', 'periodic_interval_hours']],
+            ['queue', ['queue_threshold']],
+            ['retries', ['retry_limit', 'default_backoff_seconds']],
+        ]);
         assert.dom("[data-test-sync-field='default_backoff_seconds'] label").hasText('Retry delay (seconds)');
         assert.dom("[data-test-sync-field='environment'] label").hasText('Environment');
         assert

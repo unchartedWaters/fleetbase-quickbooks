@@ -6,7 +6,7 @@
         <Button @type="primary" @size="sm" @icon="save" @text={{t "quickbooks.settings.save"}} @disabled={{this.saveDisabled}} @isLoading={{this.saving}} @onClick={{this.save}} data-test-save />
     </div>
 </EmberWormhole>
-<div data-test-settings-scope="admin" class="space-y-6">
+<div data-test-settings-scope="admin" class="quickbooks-selectable space-y-6">
     {{! The connection card comes first; the notes below describe the sync settings under them. }}
     {{#unless @hideConnection}}
         <QuickbooksConnection
@@ -20,6 +20,7 @@
             @onDisconnect={{@onDisconnect}}
             @onSync={{@onSync}}
             @linked={{@linked}}
+            @app={{@app}}
             @choice={{@choice}}
             @onRequestCode={{@onRequestCode}}
             @onChoose={{@onChoose}}
@@ -42,13 +43,20 @@
             <InfoBlock @type="info" @icon="circle-info" data-test-template-note>{{t "quickbooks.settings.template-note"}}</InfoBlock>
         {{/if}}
     {{/if}}
+    {{#if this.differenceCount}}
+        <p class="flex items-center gap-2 text-sm text-blue-600 dark:text-blue-400" data-test-differs-summary>
+            <FaIcon @icon="circle-info" />{{t "quickbooks.settings.differs.summary" count=this.differenceCount}}
+        </p>
+    {{/if}}
     <QuickbooksSettingsFields
         @syncOnly={{this.syncOnly}}
         @readOnly={{this.readOnly}}
         @errors={{this.errors}}
         @authFields={{this.authFields}}
-        @syncFields={{this.syncFields}}
+        @syncGroups={{this.syncGroups}}
         @policies={{this.policies}}
+        @differences={{this.differences}}
+        @onUseAdminValue={{this.onUseAdminValue}}
         @taxSource={{this.taxSource}}
         @secret={{this.secret}}
         @displayedUrls={{this.displayedUrls}}

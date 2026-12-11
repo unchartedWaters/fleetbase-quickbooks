@@ -2,6 +2,7 @@
 
 namespace Fleetbase\Quickbooks\Services;
 
+use Fleetbase\Quickbooks\Support\SecretHint;
 use Fleetbase\Quickbooks\Support\SettingsValidator;
 
 /**
@@ -78,7 +79,9 @@ class OrganizationSyncSettings
     }
 
     /**
-     * The organization view: sync options only. No credential, secret flag, environment or URL.
+     * The organization view: this organization's sync options, the admin defaults they started from, and the two
+     * facts an organization needs to recognize the app it connects through: the environment and the last four
+     * characters of the Client ID. Never the full Client ID, the secret, the verifier or a URL.
      *
      * @return array<string, mixed>
      */
@@ -87,12 +90,16 @@ class OrganizationSyncSettings
         $auth     = $this->settings->resolveAuth([], $this->store->adminAuth(), $this->store->envAuth());
         $secret   = $auth['client_secret'] ?? null;
         $clientId = trim((string) ($auth['client_id'] ?? ''));
+        $env      = $auth['environment'] ?? null;
 
         return [
             'can_edit'               => $canEdit,
             'sync'                   => SettingsStore::onlySyncFields($this->effective($companyUuid)),
             'has_copy'               => $this->store->hasCompanyCopy($companyUuid),
             'credentials_configured' => $clientId !== '' && is_string($secret) === true && trim($secret) !== '',
+            'defaults'               => $this->template(),
+            'environment'            => in_array($env, ['sandbox', 'production'], true) === true ? $env : null,
+            'client_id_hint'         => SecretHint::tail($clientId),
         ];
     }
 

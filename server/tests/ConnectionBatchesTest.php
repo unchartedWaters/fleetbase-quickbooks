@@ -310,7 +310,8 @@ test('activity errors read as sentences and name the record each one is about', 
         // Another organization's invoice with that uuid is not named.
         expect($errors['batch-1'])->toBe(
             'Invoice INV-7: Invoice customer could not be synced to QuickBooks.'
-            . ' Customer "Ada": QuickBooks batch response did not include this item.'
+            . ' Customer "Ada": QuickBooks did not answer for this record.'
+            . ' Fleetbase tries again on the next sync.'
             . ' Intuit text without a stop.'
         )
             ->and($errors['batch-2'])->toBe(

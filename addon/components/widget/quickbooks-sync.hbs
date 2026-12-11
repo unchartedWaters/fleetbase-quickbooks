@@ -17,7 +17,7 @@
         {{/unless}}
     </div>
 
-    <div class="quickbooks-widget-body space-y-4">
+    <div class="quickbooks-widget-body quickbooks-selectable space-y-4">
         {{#if this.noAccess}}
             <div class="quickbooks-widget-empty" data-test-widget-no-access>{{t "quickbooks.widget.no-access"}}</div>
         {{else if this.isLoading}}

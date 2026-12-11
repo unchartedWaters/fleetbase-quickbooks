@@ -6,7 +6,12 @@ This release targets Fleetbase 0.9.0 and its Extensions registry, where an
 extension installs without rebuilding the console. Fleetbase 0.8 is no longer
 supported.
 
-- `@fleetbase/ember-core` moves to `^0.4.0`, the version Fleetbase 0.9.0 ships.
+- `@fleetbase/ember-core` moves to `^0.4.3`, the version Fleetbase 0.9.4 ships.
+  Fleetbase 0.9.0 to 0.9.3 (ember-core 0.4.0 to 0.4.2) are still supported.
+- The prebuilt engine the registry serves is built on Fleetbase 0.9.4. Its
+  ember-core leaves out the copy of the console's translations that each
+  engine used to carry (about 7.7 MB), and the release is checked by mounting
+  it in a Fleetbase 0.9.0 console.
 - The engine no longer imports `ember-lifeline`. A console loads a prebuilt
   engine only when it defines every module the engine imports, and 0.9.0's
   console does not define that one.
