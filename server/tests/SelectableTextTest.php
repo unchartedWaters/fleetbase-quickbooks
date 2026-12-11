@@ -10,7 +10,8 @@ test('every QuickBooks screen allows text selection', function () {
     expect($css)->toMatch('/\.quickbooks-selectable\s*\{[^}]*\buser-select:\s*text;/');
 
     // The Activity table, the settings and connection card, the excluded customers block and the widget body.
-    foreach (['quickbooks-activity', 'quickbooks-settings', 'quickbooks-company-settings', 'widget/quickbooks-sync'] as $view) {
+    $views = ['quickbooks-activity', 'quickbooks-settings', 'quickbooks-company-settings', 'widget/quickbooks-sync'];
+    foreach ($views as $view) {
         expect(file_get_contents($root . '/addon/components/' . $view . '.hbs'))
             ->toContain('quickbooks-selectable');
     }
