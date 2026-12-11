@@ -193,12 +193,6 @@ parameters:
 			path: server/src/Services/FleetbaseDirectory.php
 
 		-
-			message: '#^Parameter \#1 \$meta of static method Fleetbase\\Quickbooks\\Services\\FleetbaseDirectory\:\:storedLine\(\) expects array\<string, mixed\>\|null, array\<mixed, mixed\>\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: server/src/Services/FleetbaseDirectory.php
-
-		-
 			message: '#^Parameter \#1 \$query of method Fleetbase\\Quickbooks\\Services\\FleetbaseDirectory\:\:excludeClaimed\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Query\\Builder, Illuminate\\Database\\Eloquent\\Builder\<Fleetbase\\Quickbooks\\Models\\PendingSync\> given\.$#'
 			identifier: argument.type
 			count: 2
@@ -268,12 +262,6 @@ parameters:
 			message: '#^Possibly invalid array key type mixed\.$#'
 			identifier: offsetAccess.invalidOffset
 			count: 3
-			path: server/src/Services/FleetbaseDirectory.php
-
-		-
-			message: '#^Property Fleetbase\\Quickbooks\\Services\\FleetbaseDirectory\:\:\$lineMeta \(array\<string, array\{live\: array\<string, array\<string, mixed\>\|null\>, trashed\: array\<string, array\<string, mixed\>\|null\>\}\>\) does not accept non\-empty\-array\<string, array\{live\: array\<string, array\<mixed, mixed\>\|null\>, trashed\: non\-empty\-array\<string, array\<mixed\>\|null\>\}\|array\{live\: array\<string, array\<string, mixed\>\|null\>, trashed\: array\<string, array\<string, mixed\>\|null\>\}\|array\{live\: non\-empty\-array\<string, array\<mixed\>\|null\>, trashed\: array\<string, array\<mixed, mixed\>\|null\>\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
 			path: server/src/Services/FleetbaseDirectory.php
 
 		-
