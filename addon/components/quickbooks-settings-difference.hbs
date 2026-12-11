@@ -1,0 +1,15 @@
+{{! A quiet note, not an error: this organization's value differs from the admin default. Without @onUse (read-only) it has no button. }}
+{{#if @difference}}
+    <p class="mt-1 text-xs text-blue-600 dark:text-blue-400" data-test-differs={{@difference.key}}>
+        {{t "quickbooks.settings.differs.admin-default" value=@difference.label}}
+        {{#if @onUse}}
+            <button
+                type="button"
+                class="ml-2 cursor-pointer bg-transparent p-0 text-xs underline"
+                aria-label={{t "quickbooks.settings.differs.use-admin-label" field=@difference.fieldLabel}}
+                data-test-use-admin={{@difference.key}}
+                {{on "click" (fn @onUse @difference.key)}}
+            >{{t "quickbooks.settings.differs.use-admin"}}</button>
+        {{/if}}
+    </p>
+{{/if}}

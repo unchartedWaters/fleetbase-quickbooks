@@ -51,21 +51,9 @@ class SettingsValidator
     public function syncErrors(array $sync): array
     {
         $errors = [];
-        $this->requireInt($errors, $sync, 'interval_minutes', 1, 'quickbooks.validation.interval-minutes');
-        $hours = 'quickbooks.validation.periodic-interval-hours';
-        $this->requireInt($errors, $sync, 'periodic_interval_hours', 1, $hours);
-        // A missing batch_size stays stored. A sent value is the query limit, from 1 to 100.
-        if (array_key_exists('batch_size', $sync) === true) {
-            $this->requireBoundedInt($errors, $sync, 'batch_size', 1, 100, 'quickbooks.validation.batch-size');
-        }
-        $this->requireInt($errors, $sync, 'retry_limit', 1, 'quickbooks.validation.retry-limit');
-        $this->requireInt(
-            $errors,
-            $sync,
-            'default_backoff_seconds',
-            5,
-            'quickbooks.validation.retry-delay'
-        );
+        $this->scheduleErrors($errors, $sync);
+        $this->queueErrors($errors, $sync);
+        $this->retryErrors($errors, $sync);
 
         // Each message is a translation key; the controller renders it in the reader's locale.
         $entities = [
@@ -85,6 +73,40 @@ class SettingsValidator
         $this->requireTaxSource($errors, $sync);
 
         return $errors;
+    }
+
+    /**
+     * @param array<string, string> $errors
+     * @param array<string, mixed>  $sync
+     */
+    private function scheduleErrors(array &$errors, array $sync): void
+    {
+        $this->requireInt($errors, $sync, 'interval_minutes', 1, 'quickbooks.validation.interval-minutes');
+        $hours = 'quickbooks.validation.periodic-interval-hours';
+        $this->requireInt($errors, $sync, 'periodic_interval_hours', 1, $hours);
+    }
+
+    /**
+     * @param array<string, string> $errors
+     * @param array<string, mixed>  $sync
+     */
+    private function queueErrors(array &$errors, array $sync): void
+    {
+        // A missing batch_size stays stored. A sent value is the query limit, from 1 to 100.
+        if (array_key_exists('batch_size', $sync) === true) {
+            $this->requireBoundedInt($errors, $sync, 'batch_size', 1, 100, 'quickbooks.validation.batch-size');
+        }
+        $this->requireInt($errors, $sync, 'queue_threshold', 1, 'quickbooks.validation.queue-threshold');
+    }
+
+    /**
+     * @param array<string, string> $errors
+     * @param array<string, mixed>  $sync
+     */
+    private function retryErrors(array &$errors, array $sync): void
+    {
+        $this->requireInt($errors, $sync, 'retry_limit', 1, 'quickbooks.validation.retry-limit');
+        $this->requireInt($errors, $sync, 'default_backoff_seconds', 5, 'quickbooks.validation.retry-delay');
     }
 
     /**

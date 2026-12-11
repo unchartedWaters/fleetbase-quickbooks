@@ -197,6 +197,7 @@
                         <p id={{concat field.key "-sync-error"}} class="text-xs text-red-600 dark:text-red-400 mt-1" data-test-error={{field.key}} tabindex="-1">{{get @errors field.key}}</p>
                     {{/if}}
                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-1" data-test-field-help={{field.key}}>{{field.hint}}</p>
+                    <QuickbooksSettingsDifference @difference={{get @differences field.key}} @onUse={{@onUseAdminValue}} />
                 </InputGroup>
             </div>
         {{/each}}
@@ -226,6 +227,7 @@
                                 data-test-sync={{policy.enabledKey}}
                                 {{on "keydown" @onToggleKey}}
                             />
+                            <QuickbooksSettingsDifference @difference={{get @differences policy.enabledKey}} @onUse={{@onUseAdminValue}} />
                         </div>
                         <InputGroup @name={{t "quickbooks.settings.primary"}} @required={{policy.enabled}} as |id|>
                             <select
@@ -256,6 +258,7 @@
                                 <p id={{concat id "-reference"}} class="text-xs text-red-600 dark:text-red-400 mt-1" data-test-error={{policy.referenceKey}} tabindex="-1">{{get @errors policy.referenceKey}}</p>
                             {{/if}}
                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1" data-test-field-help="primary">{{t "quickbooks.settings.primary-help"}}</p>
+                            <QuickbooksSettingsDifference @difference={{get @differences policy.conflictKey}} @onUse={{@onUseAdminValue}} />
                         </InputGroup>
                         <div data-test-sync-field={{policy.directionKey}}>
                             <InputGroup @name={{t "quickbooks.settings.sync-direction"}} @required={{policy.enabled}} as |id|>
@@ -278,6 +281,7 @@
                                     <p id={{concat policy.directionKey "-error"}} class="text-xs text-red-600 dark:text-red-400 mt-1" data-test-error={{policy.directionKey}} tabindex="-1">{{get @errors policy.directionKey}}</p>
                                 {{/if}}
                                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1" data-test-field-help="sync_direction">{{t "quickbooks.settings.sync-direction-help"}}</p>
+                                <QuickbooksSettingsDifference @difference={{get @differences policy.directionKey}} @onUse={{@onUseAdminValue}} />
                             </InputGroup>
                         </div>
                     </div>
@@ -308,6 +312,7 @@
                         <p id="tax_source-sync-error" class="text-xs text-red-600 dark:text-red-400 mt-1" data-test-error="tax_source" tabindex="-1">{{get @errors "tax_source"}}</p>
                     {{/if}}
                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-1" data-test-field-help="tax_source">{{t "quickbooks.settings.tax-source-help"}}</p>
+                    <QuickbooksSettingsDifference @difference={{get @differences "tax_source"}} @onUse={{@onUseAdminValue}} />
                 </InputGroup>
             </div>
         </ContentPanel>

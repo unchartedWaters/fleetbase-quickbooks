@@ -3,6 +3,7 @@
 namespace Fleetbase\Quickbooks\Services;
 
 use Fleetbase\Quickbooks\Support\FleetbaseTax;
+use Fleetbase\Quickbooks\Support\IntuitFaults;
 use Fleetbase\Quickbooks\Support\InvoiceTax;
 use Fleetbase\Quickbooks\Support\NextDocNumber;
 use Fleetbase\Quickbooks\Support\QuickBooksException;
@@ -1563,13 +1564,16 @@ class QuickBooksClient
     {
         $detail = trim((string) ($fault['Detail'] ?? $fault['Message'] ?? ''));
         $code   = trim((string) ($fault['code'] ?? ''));
+        $status = self::batchFaultStatus($type, $code);
 
         $result = [
             'ok'     => false,
             'body'   => [],
             'rows'   => [],
-            'error'  => $detail !== '' ? $detail : 'quickbooks.messages.item-rejected',
-            'status' => self::batchFaultStatus($type, $code),
+            'error'  => $detail !== ''
+                ? IntuitFaults::encode($status, $detail, $code)
+                : 'quickbooks.messages.item-rejected',
+            'status' => $status,
             'halt'   => false,
         ];
         // Intuit's fault code (for example 6240, duplicate name) lets the engine explain the fault.
@@ -1762,32 +1766,25 @@ class QuickBooksClient
             return;
         }
 
-        $details   = [];
-        $fault     = $response->json('Fault.Error.0');
-        $faultCode = null;
+        $fault       = $response->json('Fault.Error.0');
+        $faultCode   = null;
+        $faultDetail = '';
         if (is_array($fault) === true) {
-            $details[] = trim((string) ($fault['Detail'] ?? $fault['Message'] ?? ''));
-            $faultCode = isset($fault['code']) === true ? (string) $fault['code'] : null;
+            $faultDetail = trim((string) ($fault['Detail'] ?? $fault['Message'] ?? ''));
+            $faultCode   = isset($fault['code']) === true ? (string) $fault['code'] : null;
         }
 
         // The OAuth token endpoint answers {"error":"invalid_grant"} with no Fault block. Keep only the short code, never error_description.
         $oauthError = $response->json('error');
+        $message    = IntuitFaults::encode($status, $faultDetail, $faultCode);
         if (is_string($oauthError) === true && preg_match('/^[a-z_]{1,40}$/', $oauthError) === 1) {
-            $details[] = $oauthError;
-        }
-
-        // Intuit's detail is its own English text, so it is a param and is shown as given.
-        $detail  = implode(': ', array_filter($details, static fn (string $part): bool => $part !== ''));
-        $message = $detail === ''
-            ? Translation::encode('quickbooks.messages.request-failed', ['status' => (string) $status])
-            : Translation::encode(
+            // The sign-in endpoint is not Activity, and the refresh reads this short code: its own wording.
+            $parts   = array_filter([$faultDetail, $oauthError], static fn (string $part): bool => $part !== '');
+            $detail  = implode(': ', $parts);
+            $message = Translation::encode(
                 'quickbooks.messages.request-failed-detail',
                 ['status' => (string) $status, 'detail' => $detail]
             );
-        // A 400 with Intuit's own explanation is a refusal of what was sent, not a failed call.
-        $faultDetail = is_array($fault) === true ? trim((string) ($fault['Detail'] ?? $fault['Message'] ?? '')) : '';
-        if ($status === 400 && $faultDetail !== '' && is_string($oauthError) === false) {
-            $message = Translation::encode('quickbooks.messages.request-rejected', ['detail' => $faultDetail]);
         }
 
         // A stale SyncToken only means the record changed in QuickBooks meanwhile: temporary,

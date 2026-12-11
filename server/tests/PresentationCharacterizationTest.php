@@ -60,6 +60,7 @@ function pctSync(array $overrides = []): array
         'interval_minutes'        => 5,
         'periodic_interval_hours' => 24,
         'batch_size'              => 100,
+        'queue_threshold'         => 20,
         'retry_limit'             => 5,
         'default_backoff_seconds' => 30,
         'customer_conflict'       => 'fleetbase',
@@ -228,6 +229,7 @@ test('save validates the merged auth so a blank secret uses the stored one and n
                 'client_secret',
                 'interval_minutes',
                 'periodic_interval_hours',
+                'queue_threshold',
                 'retry_limit',
                 'default_backoff_seconds',
                 'customer_conflict',
@@ -520,8 +522,11 @@ test('sync activity renders stored message keys for the reader and keeps older e
         );
         $body = $controller->batches(Request::create('/batches', 'GET'))->getData(true);
 
-        expect($body['batches'][0]['error'])->toBe('Sync failed. Wallet currency EUR does not match the QuickBooks '
-            . 'home currency USD. Duplicate Name Exists Error.');
+        expect($body['batches'][0]['error'])->toBe(
+            'Fleetbase could not sync this record. It tries again on the next sync. If this keeps '
+            . 'happening, ask an installation administrator to check the Fleetbase logs. Sync failed. '
+            . 'Wallet currency EUR does not match the QuickBooks home currency USD.'
+        );
     });
 })->skip(in_array('sqlite', PDO::getAvailableDrivers(), true) === false, 'PDO SQLite is unavailable.');
 

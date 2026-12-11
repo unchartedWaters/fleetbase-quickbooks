@@ -97,6 +97,9 @@ export function validateSettings({ auth, sync, secretSet, verifierSet = false, s
     if (!wholeNumber(sync?.periodic_interval_hours, 1)) {
         errors.periodic_interval_hours = 'quickbooks.validation.periodic-interval-hours';
     }
+    if (!wholeNumber(sync?.queue_threshold, 1)) {
+        errors.queue_threshold = 'quickbooks.validation.queue-threshold';
+    }
     if (!wholeNumber(sync?.retry_limit, 1)) {
         errors.retry_limit = 'quickbooks.validation.retry-limit';
     }

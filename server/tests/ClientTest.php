@@ -147,7 +147,8 @@ test('two writes use one batch request and a failed item does not replay the suc
     expect($results['a']['ok'])->toBeTrue()
         ->and($results['a']['body']['Id'])->toBe('1')
         ->and($results['b']['ok'])->toBeFalse()
-        ->and($results['b']['error'])->toBe('The name supplied already exists.');
+        ->and(qbText($results['b']['error']))->toContain('QuickBooks already has another record with this name')
+        ->and(json_decode($results['b']['error'], true)['params']['detail'])->toBe('The name supplied already exists.');
     Http::assertSentCount(1);
     Http::assertSent(fn (Request $request) => str_contains($request->url(), '/v3/company/realm-1/batch') === true
         && str_contains($request->url(), '/customer') === false);
@@ -232,7 +233,7 @@ test('a failed request includes the quickbooks fault detail', function () {
     } catch (QuickBooksException $exception) {
         expect($exception->status)->toBe(400)
             ->and(qbText($exception->getMessage()))
-            ->toBe('QuickBooks rejected the request: The name supplied already exists.');
+            ->toContain('QuickBooks already has another record with this name');
     }
 });
 
