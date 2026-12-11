@@ -522,8 +522,11 @@ test('sync activity renders stored message keys for the reader and keeps older e
         );
         $body = $controller->batches(Request::create('/batches', 'GET'))->getData(true);
 
-        expect($body['batches'][0]['error'])->toBe('Sync failed. Wallet currency EUR does not match the QuickBooks '
-            . 'home currency USD. Duplicate Name Exists Error.');
+        expect($body['batches'][0]['error'])->toBe(
+            'Fleetbase could not sync this record. It tries again on the next sync. If this keeps '
+            . 'happening, ask an installation administrator to check the Fleetbase logs. Sync failed. '
+            . 'Wallet currency EUR does not match the QuickBooks home currency USD.'
+        );
     });
 })->skip(in_array('sqlite', PDO::getAvailableDrivers(), true) === false, 'PDO SQLite is unavailable.');
 
