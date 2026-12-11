@@ -174,6 +174,8 @@ quickbooks:
     credentials-step-webhook-verifier: Then copy that tab's Verifier Token into Webhook verifier token below.
     credentials-step-save: Choose Save Changes. Each organization then connects from its own QuickBooks Setup page.
     schedule: Schedule
+    queue: Queue
+    retries: Retries
     data-resolution: Data Resolution
     data-resolution-description: Which records sync, which system wins when they differ, and which way changes move.
     primary: Primary
@@ -199,13 +201,15 @@ quickbooks:
       environment: Environment
       interval-minutes: Sync frequency (minutes)
       periodic-interval-hours: Full sync frequency (hours)
+      queue-threshold: Queue size (changes)
       retry-limit: Retry attempts
       retry-delay: Retry delay (seconds)
     hints:
       client-id: "On Keys & credentials. Use the Development Client ID with Sandbox, and the Production Client ID with your live company."
       environment: Sandbox uses the Development keys and a QuickBooks sandbox company. Production uses the Production keys and your live QuickBooks Online company.
-      interval-minutes: Minutes between scheduled syncs of waiting changes. 20 or more waiting changes start one sooner.
+      interval-minutes: Minutes between scheduled syncs of waiting changes.
       periodic-interval-hours: Hours between full passes over the customer catalog. Waiting changes use the minutes setting above.
+      queue-threshold: Waiting changes that start a sync before the next scheduled one. Fewer are sent when the next scheduled sync runs.
       retry-limit: Retries after a failure. Later tries wait longer.
       retry-delay: Seconds before the first retry. Later tries wait longer, up to 15 minutes.
     urls:
@@ -236,6 +240,7 @@ quickbooks:
     webhook-verifier: "Enter the Verifier Token from developer.intuit.com → your app → Webhooks. A new Client ID needs its own token."
     interval-minutes: Enter a whole number of minutes, at least 1.
     periodic-interval-hours: Enter a whole number of hours, at least 1.
+    queue-threshold: Enter a whole number of waiting changes, at least 1.
     retry-limit: Enter a whole number of retry attempts, at least 1.
     retry-delay: Enter a whole number of seconds for Retry delay, at least 5.
     choice: Choose one of the listed options.
@@ -280,27 +285,41 @@ quickbooks:
     lock-unavailable: This run was skipped because the Fleetbase server's cache does not support locks. Ask an installation administrator to check the cache settings.
     sync-running: Another QuickBooks sync is already running.
     rate-limited: QuickBooks asked Fleetbase to wait (rate limit). Try again in a few minutes.
-    sync-failed: Sync failed.
+    sync-failed: Fleetbase could not sync this record. It tries again on the next sync. If this keeps happening, ask an installation administrator to check the Fleetbase logs.
     save-failed: Fleetbase could not save the results of this sync. The records in it are tried again later.
     webhook-read-failed: Fleetbase could not read a change from QuickBooks after several tries, so it was not applied. Save the record in QuickBooks again to send it again.
     failed-count: "{count} failed."
     transport: QuickBooks could not be reached. Try again in a few minutes.
     request-failed: "QuickBooks request failed with status {status}"
     request-failed-detail: "QuickBooks request failed with status {status}: {detail}"
-    request-rejected: "QuickBooks rejected the request: {detail}"
+    fault:
+      multi-currency: "QuickBooks turned this down because it is in a different currency than the company's home currency, and Multicurrency is turned off in QuickBooks. Either change the currency in Fleetbase to the home currency (for a wallet: Ledger → Wallets → the wallet → Currency), or turn on Multicurrency in QuickBooks (gear menu → Account and settings → Advanced → Currency). QuickBooks does not let you turn it off again."
+      duplicate-name: QuickBooks already has another record with this name. Rename one of them, then sync again.
+      duplicate-number: QuickBooks already has an invoice with this number. Use a different invoice number in Fleetbase, then sync again.
+      open-balance: QuickBooks will not make this record inactive because it still has an open balance. Settle the balance in QuickBooks, then sync again.
+      too-long: A value on this record, such as a name, number or note, is longer than QuickBooks accepts. Shorten it in Fleetbase, then sync again.
+      invalid-property: QuickBooks did not accept one of the values Fleetbase sent for this record. Check its name, dates and amounts, then sync again.
+      invalid-reference: This record points to a QuickBooks customer, product, account or tax code that no longer exists or is inactive. Make it active again in QuickBooks, or fix the record in Fleetbase, then sync again.
+      not-found: Something this record uses is inactive or gone in QuickBooks. Check it in QuickBooks and make it active again, then sync again.
+      changed-meanwhile: The record changed in QuickBooks while Fleetbase was sending it. Fleetbase tries again on the next sync.
+      closed-books: "QuickBooks has closed the books for the date on this record, so it cannot be changed there. Change the date, or have the closing date moved in QuickBooks (gear menu → Account and settings → Advanced → Accounting)."
+      forbidden: QuickBooks does not allow this. The QuickBooks user who connected may lack permission for it. Connect again from QuickBooks Setup as a user with full access.
+      server: QuickBooks had a problem on its side. Fleetbase tries again on the next sync.
+      unprocessed: QuickBooks could not process this request. Fleetbase tries again on the next sync. If it keeps failing, ask an installation administrator to check the Fleetbase logs.
+      unknown: "QuickBooks did not accept this change. QuickBooks said: {detail}"
     payment-method-note: "Fleetbase payment method: {method}"
     fleetbase-primary-replaced: Fleetbase is Primary here, so the change made in QuickBooks was replaced with the Fleetbase values. Choose QuickBooks as Primary to keep changes made in QuickBooks.
     quickbooks-primary-replaced: QuickBooks, as Primary, replaced a change made in Fleetbase because the record was also changed in QuickBooks.
-    access-token-refused: "QuickBooks request failed with status 401: the access token was refused."
-    query-failed: QuickBooks query failed.
-    invoice-lookup-failed: QuickBooks invoice lookup failed.
-    payment-lookup-failed: QuickBooks payment lookup failed.
-    batch-item-missing: QuickBooks batch response did not include this item.
-    batch-item-no-entity: QuickBooks batch item had no entity.
-    batch-item-unsupported: Unsupported batch item.
-    item-rejected: QuickBooks rejected this item.
+    access-token-refused: QuickBooks refused Fleetbase's sign-in. Connect to QuickBooks again from QuickBooks Setup.
+    query-failed: Fleetbase could not look up records in QuickBooks. It tries again on the next sync.
+    invoice-lookup-failed: Fleetbase could not look up this invoice in QuickBooks. It tries again on the next sync.
+    payment-lookup-failed: Fleetbase could not look up this payment in QuickBooks. It tries again on the next sync.
+    batch-item-missing: QuickBooks did not answer for this record. Fleetbase tries again on the next sync.
+    batch-item-no-entity: QuickBooks answered without the saved record. Fleetbase tries again on the next sync.
+    batch-item-unsupported: Fleetbase asked QuickBooks for something it does not support. Ask an installation administrator to check the Fleetbase logs.
+    item-rejected: QuickBooks did not accept this change and gave no reason. Fleetbase tries again on the next sync.
     import-customers-off: Customers are turned off in Data Resolution, so they are not imported.
-    import-failed: Customer import failed.
+    import-failed: Fleetbase could not import this customer from QuickBooks. Try the import again.
     customer-missing: Customer no longer exists in Fleetbase.
     customer-not-found: This customer was not found in your organization.
     customer-preference-invalid: Send the customer and whether to keep it out of QuickBooks.

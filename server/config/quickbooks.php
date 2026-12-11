@@ -25,9 +25,13 @@ return [
         'stale_replay_seconds' => 604800,
     ],
     'sync'          => [
+        // Schedule: when syncs start.
         'interval_minutes'        => 5,
         'periodic_interval_hours' => 24,
+        // Queue: rows one run takes, and how many waiting changes start a run before the next scheduled one.
         'batch_size'              => 100,
+        'queue_threshold'         => 20,
+        // Retries: what happens after a change could not be sent.
         'retry_limit'             => 5,
         'default_backoff_seconds' => 30,
         'customer_conflict'       => 'quickbooks',

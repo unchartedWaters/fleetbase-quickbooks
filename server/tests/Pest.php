@@ -3,6 +3,7 @@
 use Fleetbase\Quickbooks\Services\SyncEngine;
 use Fleetbase\Quickbooks\Support\BackoffPolicy;
 use Fleetbase\Quickbooks\Support\CustomerMapper;
+use Fleetbase\Quickbooks\Support\IntuitFaults;
 use Fleetbase\Quickbooks\Support\InvoiceMapper;
 use Fleetbase\Quickbooks\Support\Translation;
 use Fleetbase\Quickbooks\Support\WalletMapper;
@@ -29,6 +30,7 @@ function qbSettings(array $overrides = []): array
         'interval_minutes'        => 5,
         'periodic_interval_hours' => 24,
         'batch_size'              => 100,
+        'queue_threshold'         => 20,
         'retry_limit'             => 5,
         'default_backoff_seconds' => 30,
         'customer_conflict'       => 'fleetbase',
@@ -98,18 +100,9 @@ function qbTexts(array $errors): array
 /**
  * The message QuickBooksClient throws for a failed request.
  */
-function qbRequestFailed(int $status, string $detail = ''): string
+function qbRequestFailed(int $status, string $detail = '', ?string $code = null): string
 {
-    if ($status === 400 && $detail !== '') {
-        return Translation::encode('quickbooks.messages.request-rejected', ['detail' => $detail]);
-    }
-
-    return $detail === ''
-        ? Translation::encode('quickbooks.messages.request-failed', ['status' => (string) $status])
-        : Translation::encode(
-            'quickbooks.messages.request-failed-detail',
-            ['status' => (string) $status, 'detail' => $detail]
-        );
+    return IntuitFaults::encode($status, $detail, $code);
 }
 
 function qbTranslationKeys(): array

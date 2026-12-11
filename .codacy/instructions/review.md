@@ -43,6 +43,9 @@
   companies.
 - User-visible server text is a translation key in `translations/en-us.yaml`.
   Activity errors are rendered and named per record by `ActivityErrors`;
+  what Intuit answered is mapped to a plain, actionable key by `IntuitFaults`
+  (never show Intuit's text or an HTTP status; unknown faults keep Intuit's
+  words after a plain sentence);
   a note not about its record goes in `ActivityErrors::GENERAL_NOTES`.
 - Authorization: controllers extend `QuickbooksController` and call
   `authorizeQuickbooks('quickbooks <action> <resource>')` or
