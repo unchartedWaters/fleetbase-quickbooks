@@ -127,7 +127,9 @@ body[data-theme] a.quickbooks-guidance-link:hover {
  */
 .quickbooks-selectable {
     /* Safari reads only the prefixed property, and the console's rule on body is prefixed too. */
-    /* stylelint-disable-next-line property-no-vendor-prefix */
+    /* stylelint-disable property-no-vendor-prefix */
     -webkit-user-select: text;
+    -moz-user-select: text;
+    /* stylelint-enable property-no-vendor-prefix */
     user-select: text;
 }
