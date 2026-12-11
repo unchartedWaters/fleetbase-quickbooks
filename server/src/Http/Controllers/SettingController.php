@@ -9,6 +9,7 @@ use Fleetbase\Quickbooks\Services\SettingsStore;
 use Fleetbase\Quickbooks\Support\Authorizer;
 use Fleetbase\Quickbooks\Support\ConsoleHost;
 use Fleetbase\Quickbooks\Support\PublicHttps;
+use Fleetbase\Quickbooks\Support\SecretHint;
 use Fleetbase\Quickbooks\Support\SettingsKeys;
 use Fleetbase\Quickbooks\Support\SettingsValidator;
 use Fleetbase\Quickbooks\Support\Translation;
@@ -249,8 +250,8 @@ class SettingController extends QuickbooksController
         );
         $browser                                  = $this->settings->forBrowser($resolved);
         $browser['client_secret_set']             = $this->secretIsSet($resolved);
-        $browser['client_secret_hint']            = self::secretHint($resolved['client_secret'] ?? null);
-        $browser['webhook_verifier_hint']         = self::secretHint($resolved['webhook_verifier'] ?? null);
+        $browser['client_secret_hint']            = SecretHint::tail($resolved['client_secret'] ?? null);
+        $browser['webhook_verifier_hint']         = SecretHint::tail($resolved['webhook_verifier'] ?? null);
         $browser['sources']                       = is_array($resolved['sources'] ?? null) === true ? $resolved['sources'] : [];
         $webhook                                  = self::internalWebhookReceiverUrl();
         $oauth                                    = ConsoleHost::oauthRedirectUrl();
@@ -508,19 +509,6 @@ class SettingController extends QuickbooksController
         }
 
         return 'https://' . $url;
-    }
-
-    /**
-     * The last four characters of a saved secret, so an admin can tell which one is saved.
-     * A short value would give away too much of itself, so it gets no hint.
-     */
-    private static function secretHint(mixed $secret): ?string
-    {
-        if (is_string($secret) === false || strlen($secret) < 16) {
-            return null;
-        }
-
-        return substr($secret, -4);
     }
 
     /**

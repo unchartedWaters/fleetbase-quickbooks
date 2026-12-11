@@ -16,6 +16,10 @@ export default class QuickbooksCompanySettingsComponent extends Component {
     @tracked hasCopy = false;
     // Whether an installation administrator saved the Client ID and Client secret. Nothing else about them reaches this screen.
     @tracked credentialsConfigured = false;
+    // The admin's sync defaults this organization's copy started from, for marking what differs. Null until loaded.
+    @tracked defaults = null;
+    // What the administrator chose for the app: the environment, and only the end of the Client ID.
+    @tracked app = null;
     // Undefined until the connection request finishes. Null means disconnected.
     @tracked connection = undefined;
     @tracked connectionLoadFailed = false;
@@ -59,6 +63,8 @@ export default class QuickbooksCompanySettingsComponent extends Component {
         this.hasCopy = result.has_copy === true;
         this.sync = result.sync ?? this.sync;
         this.credentialsConfigured = result.credentials_configured === true;
+        this.defaults = result.defaults ?? null;
+        this.app = { environment: result.environment ?? null, clientIdHint: result.client_id_hint ?? null };
     }
 
     async loadConnection() {

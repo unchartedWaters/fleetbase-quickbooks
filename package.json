@@ -44,7 +44,7 @@
   "dependencies": {
     "@babel/core": "^7.29.16",
     "@embroider/test-setup": "^4.0.0",
-    "@fleetbase/ember-core": "^0.4.0",
+    "@fleetbase/ember-core": "^0.4.3",
     "@fleetbase/ember-ui": "^0.4.7",
     "@fortawesome/ember-fontawesome": "^2.0.0",
     "@fortawesome/fontawesome-svg-core": "6.4.0",
@@ -63,7 +63,7 @@
     "ember-wormhole": "^0.6.0"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "^7.29.13",
+    "@babel/eslint-parser": "^7.29.17",
     "@babel/plugin-proposal-decorators": "^7.23.2",
     "@ember/legacy-built-in-components": "^0.4.2",
     "@ember/optional-features": "^3.0.0",
@@ -91,7 +91,7 @@
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-qunit": "^8.0.1",
     "loader.js": "^4.7.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "qunit": "^2.20.0",
     "qunit-dom": "^3.6.0",
     "stylelint": "^15.11.0",
