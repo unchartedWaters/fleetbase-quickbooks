@@ -116,3 +116,13 @@ body[data-theme] a.quickbooks-guidance-link:hover {
     outline: 2px solid currentcolor;
     outline-offset: 2px;
 }
+
+/*
+ * The console sets user-select: none on html and body, so nothing on a page can
+ * be selected unless it opts back in. The Activity table carries the run errors
+ * people need to copy into support requests.
+ */
+.quickbooks-activity {
+    -webkit-user-select: text;
+    user-select: text;
+}
