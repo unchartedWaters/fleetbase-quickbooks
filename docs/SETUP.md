@@ -512,6 +512,22 @@ The `quickbooks_connections.environment` column is a different thing. Its migrat
 - Production uses the Production keys, your live QuickBooks company, and
   `https://quickbooks.api.intuit.com`.
 
+### Queue size
+
+**Queue size** (`queue_threshold`, default 20, at least 1) is how many due
+pending rows start a sync before Sync frequency has elapsed. Lower it to send
+changes sooner, or raise it to hold back small bursts until the next scheduled
+sync. It never makes an empty queue sync, and a first sync still starts from one
+due row. Like Sync frequency, it is a sync option: the global value in Admin is
+the template each organization copies, and an organization can change its own
+copy.
+
+The settings screen groups these options in three panels: **Schedule** (Sync
+frequency and Full sync frequency), **Queue** (Queue size) and **Retries**
+(Retry attempts and Retry delay). The same grouping is in the server
+(`SettingsKeys::SCHEDULE_FIELDS`, `QUEUE_FIELDS` and `RETRY_FIELDS`). Stored
+settings keep the same flat keys.
+
 ### Retry
 
 **Retry attempts** (`retry_limit`, default 5) is how many failures leave the row pending. The next failure after that marks it failed.
@@ -705,14 +721,15 @@ cron invokes every minute. There is no Enable schedule control. The command
 does not start when no connection can be synced, or while a schedule hold is
 still in the future. It queues an organization when the connection does not need
 reconnect, QuickBooks is not rate limited, and either Sync frequency has elapsed
-with at least one due pending row, or at least 20 pending rows are already due.
+with at least one due pending row, or at least Queue size (`queue_threshold`,
+default 20) pending rows are already due.
 The customer catalog is the other reason a minute can start work. It is skipped
 when Customers is off.
 
 One flagged row does not start the next minute. Flagging clears a stored
 schedule hold, so the next `schedule:run` may start the command, but the command
 still waits until Sync frequency (`interval_minutes`, default 5) has elapsed
-after `last_batch_at`, unless 20 or more rows are already due. A first sync,
+after `last_batch_at`, unless Queue size or more rows are already due. A first sync,
 with no `last_batch_at`, can start from one due row. After a run that queues
 work, the command holds the next start for 60 seconds.
 The scheduler's overlap lock on `quickbooks:sync` expires after 10 minutes

@@ -24,6 +24,7 @@ class NotificationsStubService extends Service {
 const GLOBAL_SYNC = {
     interval_minutes: 5,
     periodic_interval_hours: 24,
+    queue_threshold: 20,
     retry_limit: 5,
     default_backoff_seconds: 30,
     customer_conflict: 'fleetbase',

@@ -646,7 +646,7 @@ class BatchRunner
     /**
      * Cheap checks for the every-minute schedule, made before the full ledger is loaded.
      * The interval is the usual trigger: any due pending row is sent once it arrives.
-     * Due rows that fill an update batch may start a sync before that.
+     * Due rows that reach the queue size setting (queue_threshold) start a sync before that.
      * A stored batch_size is not read. A company with nothing due does not sync.
      *
      * @param array<string, mixed> $settings
@@ -679,7 +679,7 @@ class BatchRunner
             return true;
         }
 
-        return $due >= QuickBooksClient::UPDATE_BATCH_SIZE;
+        return $due >= max(1, (int) ($settings['queue_threshold'] ?? 20));
     }
 
     /**
