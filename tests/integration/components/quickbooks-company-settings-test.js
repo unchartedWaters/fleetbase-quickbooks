@@ -53,6 +53,9 @@ class FetchStubService extends Service {
     credentialsConfigured = true;
     canEdit = true;
     hasCopy = false;
+    // What this organization's own copy changes from the admin defaults.
+    copyOverrides = { interval_minutes: 15 };
+    clientIdHint = 'ABCD';
 
     async get(path) {
         if (path === 'settings') {
@@ -60,7 +63,10 @@ class FetchStubService extends Service {
                 can_edit: this.canEdit,
                 has_copy: this.hasCopy,
                 credentials_configured: this.credentialsConfigured,
-                sync: this.hasCopy ? { ...GLOBAL_SYNC, interval_minutes: 15 } : GLOBAL_SYNC,
+                sync: this.hasCopy ? { ...GLOBAL_SYNC, ...this.copyOverrides } : GLOBAL_SYNC,
+                defaults: GLOBAL_SYNC,
+                environment: 'sandbox',
+                client_id_hint: this.clientIdHint,
             };
         }
         if (path === 'connection') {
@@ -79,6 +85,9 @@ class FetchStubService extends Service {
                 has_copy: true,
                 credentials_configured: true,
                 sync: body?.reset === true ? GLOBAL_SYNC : { ...GLOBAL_SYNC, ...body?.sync },
+                defaults: GLOBAL_SYNC,
+                environment: 'sandbox',
+                client_id_hint: this.clientIdHint,
             };
         }
 
@@ -407,6 +416,137 @@ module('Integration | Component | quickbooks-company-settings', function (hooks)
         assert.dom('[data-test-template-note]').doesNotExist();
         assert.dom('[data-test-sync="interval_minutes"]').hasValue('15');
         assert.dom('[data-test-sync="interval_minutes"]').isNotDisabled();
+    });
+
+    test('the connection card names the app: environment and the end of the Client ID, never more', async function (assert) {
+        this.owner.register('service:fetch', DisconnectedFetchStubService);
+
+        await render(hbs`<QuickbooksCompanySettings @title="Connection" />`);
+
+        assert.dom('[data-test-app-client-id]').hasText('••••••••ABCD');
+        assert.dom('[data-test-app-environment]').hasText('Sandbox');
+        assert.dom('[data-test-app-settings]').hasTextContaining('Set by your administrator');
+        assert.dom('[data-test-field="client_id"]').doesNotExist();
+    });
+
+    test('a Client ID too short for a hint shows no Client ID row', async function (assert) {
+        this.owner.lookup('service:fetch').clientIdHint = null;
+
+        await render(hbs`<QuickbooksCompanySettings @title="Connection" />`);
+
+        assert.dom('[data-test-app-client-id]').doesNotExist();
+        assert.dom('[data-test-environment]').hasText('Sandbox', 'the connected card still shows its own environment');
+        assert.dom('[data-test-app-settings]').doesNotExist('the same environment is not shown twice');
+    });
+
+    test('nothing is marked while the settings equal the admin defaults', async function (assert) {
+        this.owner.lookup('service:fetch').hasCopy = true;
+        this.owner.lookup('service:fetch').copyOverrides = {};
+
+        await render(hbs`<QuickbooksCompanySettings @title="Connection" />`);
+
+        assert.dom('[data-test-differs-summary]').doesNotExist();
+        assert.dom('[data-test-differs]').doesNotExist();
+        assert.dom('[data-test-use-admin]').doesNotExist();
+    });
+
+    test('a setting that differs from the admin default shows the admin value, a count at the top and a way back', async function (assert) {
+        const fetch = this.owner.lookup('service:fetch');
+        fetch.hasCopy = true;
+        fetch.copyOverrides = {
+            interval_minutes: 15,
+            customer_enabled: false,
+            customer_conflict: 'quickbooks',
+            customer_reference: 'quickbooks',
+            invoice_direction: 'outbound',
+            tax_source: 'fleetbase',
+        };
+
+        await render(hbs`<QuickbooksCompanySettings @title="Connection" />`);
+
+        assert.dom('[data-test-differs-summary]').hasText('5 settings differ from the admin defaults.');
+        assert.dom('[data-test-differs="interval_minutes"]').hasTextContaining('Admin default: 5');
+        assert.dom('[data-test-differs="customer_enabled"]').hasTextContaining('Admin default: On');
+        assert.dom('[data-test-differs="customer_conflict"]').hasTextContaining('Admin default: Fleetbase');
+        assert.dom('[data-test-differs="invoice_direction"]').hasTextContaining('Admin default: Both');
+        assert.dom('[data-test-differs="tax_source"]').hasTextContaining('Admin default: QuickBooks');
+        assert.dom('[data-test-differs="retry_limit"]').doesNotExist('a field at its default is not marked');
+        assert.dom('[data-test-differs-summary]').doesNotHaveClass('text-red-600');
+    });
+
+    test('Use admin value resets one field in the form and leaves the rest and the server alone', async function (assert) {
+        const fetch = this.owner.lookup('service:fetch');
+        fetch.hasCopy = true;
+        fetch.copyOverrides = { interval_minutes: 15, retry_limit: 9 };
+
+        await render(hbs`<QuickbooksCompanySettings @title="Connection" />`);
+        assert.dom('[data-test-differs-summary]').hasText('2 settings differ from the admin defaults.');
+        await click('[data-test-use-admin="interval_minutes"]');
+
+        assert.dom('[data-test-sync="interval_minutes"]').hasValue('5');
+        assert.dom('[data-test-sync="retry_limit"]').hasValue('9');
+        assert.dom('[data-test-differs="interval_minutes"]').doesNotExist();
+        assert.dom('[data-test-differs-summary]').hasText('1 setting differs from the admin defaults.');
+        assert.deepEqual(fetch.postCalls, [], 'nothing is saved until Save Changes');
+
+        await click(document.querySelector('#next-view-section-subheader-actions [data-test-save]'));
+        const sync = fetch.posts.at(-1).body.sync;
+        assert.strictEqual(sync.interval_minutes, 5);
+        assert.strictEqual(sync.retry_limit, 9);
+    });
+
+    test('Use admin value works for a Primary, a direction, an on switch and the tax source', async function (assert) {
+        const fetch = this.owner.lookup('service:fetch');
+        fetch.hasCopy = true;
+        fetch.copyOverrides = { customer_conflict: 'quickbooks', customer_reference: 'quickbooks', customer_direction: 'inbound', invoice_enabled: false, tax_source: 'fleetbase' };
+
+        await render(hbs`<QuickbooksCompanySettings @title="Connection" />`);
+        await click('[data-test-use-admin="customer_conflict"]');
+        await click('[data-test-use-admin="customer_direction"]');
+        await click('[data-test-use-admin="invoice_enabled"]');
+        await click('[data-test-use-admin="tax_source"]');
+
+        assert.dom('[data-test-sync="customer_conflict"]').hasValue('fleetbase');
+        assert.dom('[data-test-sync="customer_direction"]').hasValue('both');
+        assert.dom('[data-test-sync="invoice_enabled"]').hasAttribute('aria-checked', 'true');
+        assert.dom('[data-test-sync="tax_source"]').hasValue('quickbooks');
+        assert.dom('[data-test-differs-summary]').doesNotExist();
+    });
+
+    test('editing a field away from the admin default marks it, and editing it back clears the mark', async (assert) => {
+        await render(hbs`<QuickbooksCompanySettings @title="Connection" />`);
+        assert.dom('[data-test-differs]').doesNotExist();
+
+        await fillIn('[data-test-sync="retry_limit"]', '9');
+        assert.dom('[data-test-differs="retry_limit"]').hasTextContaining('Admin default: 5');
+        assert.dom('[data-test-differs-summary]').hasText('1 setting differs from the admin defaults.');
+
+        await fillIn('[data-test-sync="retry_limit"]', '5');
+        assert.dom('[data-test-differs]').doesNotExist();
+    });
+
+    test('a person who cannot edit sees the differences but no way to change them', async function (assert) {
+        const fetch = this.owner.lookup('service:fetch');
+        fetch.hasCopy = true;
+        fetch.canEdit = false;
+
+        await render(hbs`<QuickbooksCompanySettings @title="Connection" />`);
+
+        assert.dom('[data-test-differs="interval_minutes"]').exists();
+        assert.dom('[data-test-differs-summary]').exists();
+        assert.dom('[data-test-use-admin]').doesNotExist();
+    });
+
+    test('resetting to the global defaults clears every mark', async function (assert) {
+        const fetch = this.owner.lookup('service:fetch');
+        fetch.hasCopy = true;
+
+        await render(hbs`<QuickbooksCompanySettings @title="Connection" />`);
+        assert.dom('[data-test-differs-summary]').exists();
+        await click(document.querySelector('#next-view-section-subheader-actions [data-test-reset]'));
+
+        assert.dom('[data-test-differs-summary]').doesNotExist();
+        assert.dom('[data-test-differs]').doesNotExist();
     });
 
     test('the notes stay hidden while settings load and after a failed load', async function (assert) {

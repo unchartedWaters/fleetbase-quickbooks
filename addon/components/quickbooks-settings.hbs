@@ -20,6 +20,7 @@
             @onDisconnect={{@onDisconnect}}
             @onSync={{@onSync}}
             @linked={{@linked}}
+            @app={{@app}}
             @choice={{@choice}}
             @onRequestCode={{@onRequestCode}}
             @onChoose={{@onChoose}}
@@ -42,6 +43,11 @@
             <InfoBlock @type="info" @icon="circle-info" data-test-template-note>{{t "quickbooks.settings.template-note"}}</InfoBlock>
         {{/if}}
     {{/if}}
+    {{#if this.differenceCount}}
+        <p class="flex items-center gap-2 text-sm text-blue-600 dark:text-blue-400" data-test-differs-summary>
+            <FaIcon @icon="circle-info" />{{t "quickbooks.settings.differs.summary" count=this.differenceCount}}
+        </p>
+    {{/if}}
     <QuickbooksSettingsFields
         @syncOnly={{this.syncOnly}}
         @readOnly={{this.readOnly}}
@@ -49,6 +55,8 @@
         @authFields={{this.authFields}}
         @syncGroups={{this.syncGroups}}
         @policies={{this.policies}}
+        @differences={{this.differences}}
+        @onUseAdminValue={{this.onUseAdminValue}}
         @taxSource={{this.taxSource}}
         @secret={{this.secret}}
         @displayedUrls={{this.displayedUrls}}

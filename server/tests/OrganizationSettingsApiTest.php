@@ -106,14 +106,36 @@ test('the company view carries sync options only and never a global setting', fu
         $data     = $response->getData(true);
 
         expect($response->getStatusCode())->toBe(200)
-            ->and(array_keys($data))->toBe(['can_edit', 'sync', 'has_copy', 'credentials_configured'])
+            ->and(array_keys($data))->toBe([
+                'can_edit',
+                'sync',
+                'has_copy',
+                'credentials_configured',
+                'defaults',
+                'environment',
+                'client_id_hint',
+            ])
+            ->and($data['client_id_hint'])->toBe('t-id')
+            ->and($data['environment'])->toBe('production')
+            ->and($data['defaults']['interval_minutes'])->toBe(15)
             ->and($data['can_edit'])->toBeFalse()
             ->and($data['has_copy'])->toBeTrue()
             ->and($data['credentials_configured'])->toBeTrue()
             ->and($data['sync']['interval_minutes'])->toBe(30)
             ->and(array_diff(array_keys($data['sync']), SettingsKeys::SYNC_FIELDS))->toBe([]);
 
-        foreach (['client_id', 'client_secret', 'webhook_verifier', 'environment', 'redirect_uri', 'auth', 'sources', 'override', 'global_sync', 'company_sync'] as $key) {
+        $forbidden = [
+            'client_id"',
+            'client_secret',
+            'webhook_verifier',
+            'redirect_uri',
+            'auth',
+            'sources',
+            'override',
+            'global_sync',
+            'company_sync',
+        ];
+        foreach ($forbidden as $key) {
             expect($json)->not->toContain('"' . $key)
                 ->and($data['sync'])->not->toHaveKey($key);
         }
@@ -291,7 +313,15 @@ test('reset copies the current template into the organization and keeps it separ
     $later                                  = $controller->show(orgApiGet())->getData(true);
 
     expect($response->getStatusCode())->toBe(200)
-        ->and(array_keys($data))->toBe(['can_edit', 'sync', 'has_copy', 'credentials_configured'])
+        ->and(array_keys($data))->toBe([
+            'can_edit',
+            'sync',
+            'has_copy',
+            'credentials_configured',
+            'defaults',
+            'environment',
+            'client_id_hint',
+        ])
         ->and($data['has_copy'])->toBeTrue()
         ->and($data['sync']['interval_minutes'])->toBe(15)
         ->and($later['sync']['interval_minutes'])->toBe(15)
@@ -426,7 +456,9 @@ test('the admin view shows only the last four characters of a long saved secret'
     $operator = orgApiController($store, orgApiAuthorizer('QuickbooksAdministrator'));
     $company  = $operator->show(orgApiGet())->getContent();
 
-    expect($company)->not->toContain('_hint');
+    // The organization view carries only the Client ID's hint, never a secret's or a verifier's.
+    expect($company)->not->toContain('client_secret_hint')
+        ->and($company)->not->toContain('webhook_verifier_hint');
 });
 
 test('the admin scope saves the global rows and never an organization row', function () {

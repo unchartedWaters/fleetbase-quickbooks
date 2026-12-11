@@ -75,6 +75,23 @@
                 </p>
             {{/if}}
 
+            {{#if this.showApp}}
+                {{! What the administrator chose for the whole installation: shown so an organization knows which app it connects through. }}
+                <div class="mb-4" data-test-app-settings>
+                    <dl class="grid grid-cols-1 sm:grid-cols-[max-content_1fr] gap-x-8 gap-y-2 text-sm">
+                        {{#if this.appEnvironmentLabel}}
+                            <dt class="font-medium text-gray-500 dark:text-gray-400">{{t "quickbooks.connection.app-environment"}}</dt>
+                            <dd class="text-gray-900 dark:text-gray-100" data-test-app-environment>{{this.appEnvironmentLabel}}</dd>
+                        {{/if}}
+                        {{#if @app.clientIdHint}}
+                            <dt class="font-medium text-gray-500 dark:text-gray-400">{{t "quickbooks.connection.app-client-id"}}</dt>
+                            <dd class="text-gray-900 dark:text-gray-100" data-test-app-client-id>{{t "quickbooks.settings.secret-mask" hint=@app.clientIdHint}}</dd>
+                        {{/if}}
+                    </dl>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{t "quickbooks.connection.app-note"}}</p>
+                </div>
+            {{/if}}
+
             {{#unless this.isLoading}}
                 {{#unless this.loadFailed}}
                     {{#if @choice}}

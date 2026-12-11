@@ -237,16 +237,25 @@ verifier][admin-settings]
 
 Organization settings → QuickBooks Setup uses `scope=company` (the default). It
 shows the connection controls and the organization's own sync options. An
-organization can change only sync options. It never sees or saves credentials,
-the webhook verifier, environment, or URLs. The organization's settings are
-stored on `company.{uuid}.quickbooks.sync` with a `scope: organization` marker;
-organization rows written by older builds (no marker) are ignored.
-`GET settings` at company scope returns only `can_edit`, `sync`, `has_copy`, and
-`credentials_configured`. `POST settings` at company scope accepts only `scope`,
-`sync`, `reset`, and the caller's own `company_uuid`; an `auth` key or any other
-key returns HTTP 422. A save applies the submitted sync fields to the current
-settings and stores the whole result as the organization's copy. The sync
-summary used by the widget returns `credentials_configured`, not the Client ID.
+organization can change only sync options. It never saves credentials, the
+webhook verifier, environment, or URLs. It does see, read-only, which app it
+connects through: the environment (Sandbox or Production) and the last four
+characters of the Client ID (`••••••••ABCD`, nothing for a Client ID shorter
+than 16 characters), so two installs or two environments are not confused. The
+organization's settings are stored on `company.{uuid}.quickbooks.sync` with a
+`scope: organization` marker; organization rows written by older builds (no
+marker) are ignored.
+`GET settings` at company scope returns only `can_edit`, `sync`, `has_copy`,
+`credentials_configured`, `defaults` (the admin's current sync template, sync
+fields only), `environment`, and `client_id_hint`. The screen marks each sync
+option that differs from `defaults` with a quiet "Admin default: …" note and a
+count at the top, and "Use admin value" puts that one field's admin value into
+the form; nothing is saved until Save Changes. `POST settings` at company scope
+accepts only `scope`, `sync`, `reset`, and the caller's own `company_uuid`; an
+`auth` key or any other key returns HTTP 422. A save applies the submitted sync
+fields to the current settings and stores the whole result as the
+organization's copy. The sync summary used by the widget returns
+`credentials_configured`, not the Client ID.
 
 Saving organization settings, or resetting them, needs
 `quickbooks update settings`, which the QuickBooks Administrator policy grants.

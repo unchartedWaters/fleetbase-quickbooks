@@ -168,7 +168,10 @@
   from server config (`CONSOLE_HOST`, `APP_URL`), shown read-only and never
   stored; flag any input, payload key or stored field that sets them. Flag any
   org-level endpoint, payload or UI that reads, returns or writes these global
-  settings. Organization rows may hold only
+  settings. The one exception is the organization view's read-only
+  `environment`, `client_id_hint` (last four characters, `SecretHint::tail`)
+  and `defaults` (sync fields only, to mark differences); flag a full Client
+  ID, secret, verifier or URL there. Organization rows may hold only
   `SettingsKeys::SYNC_FIELDS`.
 - Secrets: OAuth tokens and secrets are encrypted at rest and never returned.
   Client secret and webhook verifier surface only as
