@@ -30,6 +30,8 @@ const POLICY_FIELDS = [
     'tax_source',
 ];
 const PRIMARY_ENTITIES = ['customer', 'invoice', 'payment', 'wallet'];
+// Every sync setting an organization can change, in screen order. Each can differ from the admin default.
+const COMPARED_FIELDS = [...SYNC_FIELDS, ...PRIMARY_ENTITIES.flatMap((entity) => [`${entity}_enabled`, `${entity}_conflict`, `${entity}_direction`]), 'tax_source'];
 const CHOICE_DEFAULTS = {
     customer_conflict: 'quickbooks',
     customer_reference: 'quickbooks',
@@ -178,6 +180,94 @@ export default class QuickbooksSettingsComponent extends Component {
 
     get hasCopy() {
         return this.args.hasCopy === true;
+    }
+
+    // Marks only on the organization screen, once it has the admin defaults to compare with.
+    // Each entry is keyed by field: { key, label, fieldLabel }, where label is the admin's value in words.
+    get differences() {
+        const defaults = this.args.defaults;
+        if (!this.syncOnly || !defaults || this.args.settingsLoaded !== true || this.args.settingsLoadFailed === true) {
+            return {};
+        }
+
+        const differences = {};
+        COMPARED_FIELDS.filter((key) => Object.hasOwn(defaults, key) && this.shownValue(key) !== this.adminValue(key)).forEach((key) => {
+            differences[key] = { key, label: this.adminLabel(key), fieldLabel: this.fieldLabel(key) };
+        });
+
+        return differences;
+    }
+
+    get differenceCount() {
+        return Object.keys(this.differences).length;
+    }
+
+    // The value the form shows for a key, as a string that can be compared with the admin's.
+    shownValue(key) {
+        if (key.endsWith('_enabled')) {
+            return String(this.entityEnabled(key.slice(0, -'_enabled'.length)));
+        }
+        if (key.endsWith('_direction')) {
+            return this.entityDirection(key.slice(0, -'_direction'.length)).direction;
+        }
+
+        return String(this.present(key).value);
+    }
+
+    adminValue(key) {
+        const stored = this.args.defaults[key];
+        if (key.endsWith('_enabled')) {
+            return String(isOn(stored));
+        }
+        if (key.endsWith('_direction')) {
+            return normalizeSyncDirection(stored);
+        }
+        const state = { value: stored };
+        this.applyPresentDefault(state, key);
+
+        return key.endsWith('_conflict') ? displayedPrimary(state.value) : String(state.value);
+    }
+
+    adminLabel(key) {
+        const value = this.adminValue(key);
+        if (key.endsWith('_enabled')) {
+            return this.intl.t(value === 'true' ? 'quickbooks.settings.differs.on' : 'quickbooks.settings.differs.off');
+        }
+
+        return NUMBER_FIELDS.includes(key) ? value : this.intl.t(`quickbooks.settings.options.${value}`);
+    }
+
+    fieldLabel(key) {
+        const entity = PRIMARY_ENTITIES.find((name) => key.startsWith(`${name}_`));
+        const entityLabel = entity ? this.intl.t(`quickbooks.settings.entities.${entity}`) : null;
+        if (key.endsWith('_enabled')) {
+            return entityLabel;
+        }
+        if (key.endsWith('_conflict')) {
+            return this.intl.t('quickbooks.settings.entity-primary', { entity: entityLabel });
+        }
+        if (key.endsWith('_direction')) {
+            return this.intl.t('quickbooks.settings.entity-sync-direction', { entity: entityLabel });
+        }
+
+        return this.intl.t(key === 'tax_source' ? 'quickbooks.settings.tax-source' : LABEL_KEYS[key]);
+    }
+
+    // Puts the admin's value for one field into the form. Nothing is saved until Save Changes, like any other edit.
+    @action
+    useAdminValue(key) {
+        const value = this.adminValue(key);
+        if (key.endsWith('_enabled')) {
+            this.setEntityEnabled(key.slice(0, -'_enabled'.length), value === 'true');
+        } else {
+            // A Primary is edited under its entity name, which sets its conflict and reference together.
+            this.update(key.endsWith('_conflict') ? key.slice(0, -'_conflict'.length) : key, { target: { value } });
+        }
+    }
+
+    // Only a person who can edit can reset a field.
+    get onUseAdminValue() {
+        return this.readOnly ? null : this.useAdminValue;
     }
 
     // Reset is for an organization that can edit its own copy of the sync settings.
