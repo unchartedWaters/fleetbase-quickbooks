@@ -92,11 +92,19 @@ module('Unit | QuickBooks views', function (hooks) {
         });
         assert.strictEqual(badRetry.retry_limit, 'quickbooks.validation.retry-limit');
 
+        const badQueue = validateSettings({
+            auth: { client_id: 'id', environment: 'sandbox', client_secret: 'secret' },
+            sync: { queue_threshold: 0 },
+            secretSet: true,
+        });
+        assert.strictEqual(badQueue.queue_threshold, 'quickbooks.validation.queue-threshold');
+
         const blankEnvironment = validateSettings({
             auth: { client_id: 'id', environment: '', client_secret: 'secret' },
             sync: {
                 interval_minutes: 5,
                 periodic_interval_hours: 24,
+                queue_threshold: 20,
                 retry_limit: 5,
                 default_backoff_seconds: 30,
                 customer_conflict: 'fleetbase',
@@ -124,6 +132,7 @@ module('Unit | QuickBooks views', function (hooks) {
             sync: {
                 interval_minutes: 5,
                 periodic_interval_hours: 24,
+                queue_threshold: 20,
                 retry_limit: 5,
                 default_backoff_seconds: 30,
                 customer_conflict: 'fleetbase',
@@ -151,6 +160,7 @@ module('Unit | QuickBooks views', function (hooks) {
             sync: {
                 interval_minutes: 5,
                 periodic_interval_hours: 24,
+                queue_threshold: 20,
                 retry_limit: 5,
                 default_backoff_seconds: 30,
                 customer_enabled: false,

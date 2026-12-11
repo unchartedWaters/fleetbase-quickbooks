@@ -164,6 +164,8 @@ quickbooks:
     credentials-step-webhook-verifier: Then copy that tab's Verifier Token into Webhook verifier token below.
     credentials-step-save: Choose Save Changes. Each organization then connects from its own QuickBooks Setup page.
     schedule: Schedule
+    queue: Queue
+    retries: Retries
     data-resolution: Data Resolution
     data-resolution-description: Which records sync, which system wins when they differ, and which way changes move.
     primary: Primary
@@ -189,13 +191,15 @@ quickbooks:
       environment: Environment
       interval-minutes: Sync frequency (minutes)
       periodic-interval-hours: Full sync frequency (hours)
+      queue-threshold: Queue size (changes)
       retry-limit: Retry attempts
       retry-delay: Retry delay (seconds)
     hints:
       client-id: "On Keys & credentials. Use the Development Client ID with Sandbox, and the Production Client ID with your live company."
       environment: Sandbox uses the Development keys and a QuickBooks sandbox company. Production uses the Production keys and your live QuickBooks Online company.
-      interval-minutes: Minutes between scheduled syncs of waiting changes. 20 or more waiting changes start one sooner.
+      interval-minutes: Minutes between scheduled syncs of waiting changes.
       periodic-interval-hours: Hours between full passes over the customer catalog. Waiting changes use the minutes setting above.
+      queue-threshold: Waiting changes that start a sync before the next scheduled one. Fewer are sent when the next scheduled sync runs.
       retry-limit: Retries after a failure. Later tries wait longer.
       retry-delay: Seconds before the first retry. Later tries wait longer, up to 15 minutes.
     urls:
@@ -226,6 +230,7 @@ quickbooks:
     webhook-verifier: "Enter the Verifier Token from developer.intuit.com → your app → Webhooks. A new Client ID needs its own token."
     interval-minutes: Enter a whole number of minutes, at least 1.
     periodic-interval-hours: Enter a whole number of hours, at least 1.
+    queue-threshold: Enter a whole number of waiting changes, at least 1.
     retry-limit: Enter a whole number of retry attempts, at least 1.
     retry-delay: Enter a whole number of seconds for Retry delay, at least 5.
     choice: Choose one of the listed options.

@@ -13,17 +13,37 @@ class SettingsKeys
     public const ORGANIZATION_MARKER_VALUE = 'organization';
 
     /**
+     * When syncs start.
+     *
+     * @var array<int, string>
+     */
+    public const SCHEDULE_FIELDS = ['interval_minutes', 'periodic_interval_hours'];
+
+    /**
+     * How much waiting work one run takes (batch_size) and how many waiting changes start a run
+     * before the next scheduled one (queue_threshold).
+     *
+     * @var array<int, string>
+     */
+    public const QUEUE_FIELDS = ['batch_size', 'queue_threshold'];
+
+    /**
+     * What happens after a change could not be sent.
+     *
+     * @var array<int, string>
+     */
+    public const RETRY_FIELDS = ['retry_limit', 'default_backoff_seconds'];
+
+    /**
      * Sync options an organization holds its own copy of. Credentials, the webhook verifier, the
      * environment and the public URLs are global and are never stored on an organization row.
      *
      * @var array<int, string>
      */
     public const SYNC_FIELDS = [
-        'interval_minutes',
-        'periodic_interval_hours',
-        'batch_size',
-        'retry_limit',
-        'default_backoff_seconds',
+        ...self::SCHEDULE_FIELDS,
+        ...self::QUEUE_FIELDS,
+        ...self::RETRY_FIELDS,
         'customer_conflict',
         'customer_reference',
         'customer_direction',

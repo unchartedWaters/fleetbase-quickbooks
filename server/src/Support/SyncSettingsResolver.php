@@ -32,6 +32,7 @@ class SyncSettingsResolver
         $interval = $this->pickInt('interval_minutes', $admin, (int) ($defaults['interval_minutes'] ?? 5), 1);
         $periodic = $this->pickInt('periodic_interval_hours', $admin, (int) ($defaults['periodic_interval_hours'] ?? 24), 1);
         $batch    = $this->pickInt('batch_size', $admin, (int) ($defaults['batch_size'] ?? 100), 1);
+        $queue    = $this->pickInt('queue_threshold', $admin, (int) ($defaults['queue_threshold'] ?? 20), 1);
         $retry    = $this->pickInt('retry_limit', $admin, (int) ($defaults['retry_limit'] ?? 5), 1);
         $backoff  = $this->pickInt('default_backoff_seconds', $admin, (int) ($defaults['default_backoff_seconds'] ?? 30), 5);
         $choices  = [
@@ -63,12 +64,14 @@ class SyncSettingsResolver
             'interval_minutes'        => $interval['value'],
             'periodic_interval_hours' => $periodic['value'],
             'batch_size'              => $batch['value'],
+            'queue_threshold'         => $queue['value'],
             'retry_limit'             => $retry['value'],
             'default_backoff_seconds' => $backoff['value'],
             'sources'                 => [
                 'interval_minutes'        => $interval['source'],
                 'periodic_interval_hours' => $periodic['source'],
                 'batch_size'              => $batch['source'],
+                'queue_threshold'         => $queue['source'],
                 'retry_limit'             => $retry['source'],
                 'default_backoff_seconds' => $backoff['source'],
             ],

@@ -54,7 +54,7 @@ class SyncQuickbooks extends Command
         }
 
         if ($queued > 0) {
-            // Keep the next minute open so due work, including a 20-due early start, can drain.
+            // Keep the next minute open so due work, including an early start at the queue size, can drain.
             SyncSchedule::defer($now, 60);
         } else {
             SyncSchedule::defer($now, $this->idleSeconds($intervals));

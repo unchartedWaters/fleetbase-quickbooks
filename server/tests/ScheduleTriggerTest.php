@@ -59,6 +59,26 @@ test('the sync interval sends any due rows and 20 due rows may start early', fun
         ->and($empty['client']->calls)->toBe([]);
 });
 
+test('the queue size setting decides how many waiting changes start a sync early', function () {
+    $now = time();
+
+    $below = scheduleTriggerRun($now, 2, 'scheduled', 3);
+    expect($below['due'])->toBeFalse()
+        ->and($below['batch']->status)->toBe('skipped');
+
+    $at = scheduleTriggerRun($now, 3, 'scheduled', 3);
+    expect($at['due'])->toBeTrue()
+        ->and($at['batch']->status)->toBe('finished');
+
+    // A smaller queue size does not shorten the interval: an empty queue never syncs.
+    $empty = scheduleTriggerRun($now, 0, 'scheduled', 1);
+    expect($empty['due'])->toBeFalse();
+
+    // A larger one holds 20 waiting changes back until the interval has elapsed.
+    $held = scheduleTriggerRun($now, 20, 'scheduled', 25);
+    expect($held['due'])->toBeFalse();
+});
+
 test('sync now and reconcile still run before the interval elapses', function () {
     $now  = time();
     $sync = scheduleTriggerRun($now, 1, 'now');
@@ -75,7 +95,12 @@ test('sync now and reconcile still run before the interval elapses', function ()
 /**
  * @return array{due: bool, batch: array<string, mixed>, client: FakeQuickBooks}
  */
-function scheduleTriggerRun(int $lastBatchAt, int $pending, string $trigger = 'scheduled'): array
+function scheduleTriggerRun(
+    int $lastBatchAt,
+    int $pending,
+    string $trigger = 'scheduled',
+    ?int $queueSize = null
+): array
 {
     $client = new class extends FakeQuickBooks {
         public bool $heldLock = false;
@@ -134,6 +159,9 @@ function scheduleTriggerRun(int $lastBatchAt, int $pending, string $trigger = 's
         'batch_size'              => 7,
         'periodic_interval_hours' => 24,
     ];
+    if ($queueSize !== null) {
+        $store->rows[SettingsKeys::adminSync()] = ['queue_threshold' => $queueSize];
+    }
     $settings = new SettingsService(new CredentialResolver(), new SyncSettingsResolver(), new SecretCipher());
     $tokens   = new ConnectionTokens(new TokenRefresher($client), $settings, $store, $directory);
     $engine   = new SyncEngine(
