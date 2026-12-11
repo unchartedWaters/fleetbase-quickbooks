@@ -1457,7 +1457,7 @@ test('a customer lookup failure does not create a customer', function () {
     expect($batch->failed)->toBe(1)
         ->and($client->calls)->toContain('findCustomerByEmail')
         ->and($client->calls)->not->toContain('createCustomer')
-        ->and(qbText($ledger->attempts[0]['error']))->toBe('QuickBooks request failed with status 500')
+        ->and(qbText($ledger->attempts[0]['error']))->toContain('QuickBooks had a problem on its side')
         ->and($ledger->pending[0]['status'])->toBe('pending')
         ->and($ledger->pending[0]['attempts'])->toBe(1);
 });
@@ -1491,7 +1491,7 @@ test('an unexpected error on one row is recorded and the rest of the batch still
 
     expect($batch->failed)->toBe(1)
         ->and($batch->created)->toBe(1)
-        ->and(qbText($ledger->attempts[0]['error']))->toBe('Sync failed.')
+        ->and(qbText($ledger->attempts[0]['error']))->toBe('Fleetbase could not sync this record. It tries again on the next sync. If this keeps happening, ask an installation administrator to check the Fleetbase logs.')
         ->and($ledger->pending[0]['status'])->toBe('pending')
         ->and($ledger->pending[0]['attempts'])->toBe(1);
 });
@@ -1866,7 +1866,7 @@ test('a failed payment flush is recorded on the invoice and a 401 leaves the res
         ->and($ledger->link('company-uuid', 'realm-1', 'payment', 'pay-1')['qbo_id'])->toBe('pay-1')
         ->and($rows['inv-bad']['status'])->toBe('pending')
         ->and($rows['inv-bad']['attempts'])->toBe(1)
-        ->and(qbText($errors['inv-bad']))->toBe('QuickBooks rejected the request: The payment amount is invalid.')
+        ->and(qbText($errors['inv-bad']))->toBe('QuickBooks did not accept this change. QuickBooks said: The payment amount is invalid.')
         ->and($ledger->link('company-uuid', 'realm-1', 'payment', 'inv-bad'))->toBeNull()
         ->and($ledger->connections['company-uuid']['needs_reauth'])->toBeFalse();
 
@@ -1903,7 +1903,7 @@ test('a failed payment flush is recorded on the invoice and a 401 leaves the res
         ->and($rows['inv-sent']['status'])->toBe('done')
         ->and($errors['inv-sent'])->toBeNull()
         ->and($rows['inv-bad']['status'])->toBe('pending')
-        ->and(qbText($errors['inv-bad']))->toBe('Sync failed.');
+        ->and(qbText($errors['inv-bad']))->toBe('Fleetbase could not sync this record. It tries again on the next sync. If this keeps happening, ask an installation administrator to check the Fleetbase logs.');
 
     $client = new class extends FakeQuickBooks {
         public int $paymentAttempts = 0;

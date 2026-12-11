@@ -272,8 +272,8 @@ test('a batch fault row without a bId keeps Intuit\'s message', function () use 
     ]);
 
     expect($results['a']['ok'])->toBeFalse()
-        ->and($results['a']['error'])->toBe($detail)
-        ->and($results['b']['error'])->toBe($detail)
+        ->and(qbText($results['a']['error']))->toBe('QuickBooks did not accept this change. QuickBooks said: ' . $detail)
+        ->and(qbText($results['b']['error']))->toBe('QuickBooks did not accept this change. QuickBooks said: ' . $detail)
         ->and($results['a']['code'] ?? null)->toBe('6000');
 });
 

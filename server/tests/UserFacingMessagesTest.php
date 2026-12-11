@@ -56,9 +56,9 @@ test('the operator role description matches what its policy grants', function ()
 test('client and oauth messages keep their wording', function () {
     expect(qbText('quickbooks.messages.oauth-invalid-link'))
         ->toBe('This QuickBooks authorization link is not valid. Connect again from QuickBooks Setup.')
-        ->and(qbText('quickbooks.messages.item-rejected'))->toBe('QuickBooks rejected this item.')
-        ->and(qbText('quickbooks.messages.batch-item-no-entity'))->toBe('QuickBooks batch item had no entity.')
+        ->and(qbText('quickbooks.messages.item-rejected'))->toBe('QuickBooks did not accept this change and gave no reason. Fleetbase tries again on the next sync.')
+        ->and(qbText('quickbooks.messages.batch-item-no-entity'))->toBe('QuickBooks answered without the saved record. Fleetbase tries again on the next sync.')
         ->and(qbText('quickbooks.messages.batch-item-missing'))
-        ->toBe('QuickBooks batch response did not include this item.')
-        ->and(qbText('quickbooks.messages.invoice-lookup-failed'))->toBe('QuickBooks invoice lookup failed.');
+        ->toBe('QuickBooks did not answer for this record. Fleetbase tries again on the next sync.')
+        ->and(qbText('quickbooks.messages.invoice-lookup-failed'))->toBe('Fleetbase could not look up this invoice in QuickBooks. It tries again on the next sync.');
 });

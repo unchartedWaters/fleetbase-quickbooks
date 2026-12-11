@@ -789,9 +789,15 @@ first, each as a sentence naming its customer, invoice or wallet. The note that
 Fleetbase, as Primary, replaced a change made in QuickBooks shows once per row,
 and so does the note that QuickBooks, as Primary, replaced a change made in
 Fleetbase.
-A request QuickBooks refused
-with its own explanation reads "QuickBooks rejected the request" followed by
-that explanation.
+An error is always plain words that say what to do, never Intuit's text or an
+HTTP status. `IntuitFaults` maps what Intuit answered (its fault code, or what
+its detail says, or the HTTP status when there is no detail) to a message under
+`quickbooks.messages.fault`: a record in another currency while Multicurrency is
+off, a duplicate name or invoice number, a value that is too long, a reference
+to something inactive, closed books, and others. A refusal it has no
+explanation for reads "QuickBooks did not accept this change. QuickBooks said:"
+followed by Intuit's own words. The original detail, code and status are kept
+in the stored error of the Activity row.
 
 ![QuickBooks Activity: one row per run with trigger, status, direction,
 and counts; a failed run shows its error under the row][activity]
@@ -983,8 +989,10 @@ Other packages can listen for `Fleetbase\Quickbooks\Events\QuickBooksEntityChang
   currency syncs only when QuickBooks multi-currency is enabled (Settings,
   Advanced, Currency). Otherwise the row fails with "Invoice currency EUR does
   not match the QuickBooks home currency USD." and nothing is sent. A wallet in
-  another currency fails when it has no QuickBooks account yet and Fleetbase is
-  Primary, whether or not multi-currency is on. With multi-currency on,
+  another currency fails when it has no QuickBooks account yet, or when sending
+  it would change the currency of its account, and Fleetbase is Primary,
+  whether or not multi-currency is on. A wallet's currency is set in Ledger →
+  Wallets → the wallet → Currency; Ledger gives wallets it creates USD. With multi-currency on,
   QuickBooks applies its own exchange rate because no `ExchangeRate` is sent.
   A QuickBooks customer has one currency, fixed when it is created. A customer
   that Fleetbase creates takes the currency of the first invoice that creates
