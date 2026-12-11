@@ -418,6 +418,7 @@ trait ReadsRecords
         $lines = $invoice->items;
         foreach ($lines as $item) {
             $uuid   = (string) $item->uuid;
+            /** @var array<string, mixed>|null $meta Item meta is JSON, so its keys are strings. */
             $meta   = is_array($item->meta) === true ? $item->meta : null;
             $stored = self::storedLine($meta);
             if (empty($item->deleted_at) === false) {

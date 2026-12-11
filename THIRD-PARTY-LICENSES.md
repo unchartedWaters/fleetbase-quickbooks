@@ -206,8 +206,8 @@ declares to Composer. `webit/eval-math` declares none. Refresh them after every
 | symfony/error-handler | 7.4.22 | MIT |
 | symfony/event-dispatcher | 7.4.17 | MIT |
 | symfony/event-dispatcher-contracts | 3.8.1 | MIT |
-| symfony/filesystem | 7.4.24 | MIT |
-| symfony/finder | 7.4.24 | MIT |
+| symfony/filesystem | 7.4.25 | MIT |
+| symfony/finder | 7.4.25 | MIT |
 | symfony/http-client | 7.4.24 | MIT |
 | symfony/http-client-contracts | 3.8.1 | MIT |
 | symfony/http-foundation | 7.4.24 | MIT |
@@ -216,7 +216,7 @@ declares to Composer. `webit/eval-math` declares none. Refresh them after every
 | symfony/mime | 7.4.24 | MIT |
 | symfony/options-resolver | 7.4.22 | MIT |
 | symfony/polyfill-ctype | 1.37.0 | MIT |
-| symfony/polyfill-intl-grapheme | 1.43.3 | MIT |
+| symfony/polyfill-intl-grapheme | 1.44.1 | MIT |
 | symfony/polyfill-intl-idn | 1.43.0 | MIT |
 | symfony/polyfill-intl-normalizer | 1.43.0 | MIT |
 | symfony/polyfill-mbstring | 1.44.1 | MIT |
@@ -233,7 +233,7 @@ declares to Composer. `webit/eval-math` declares none. Refresh them after every
 | symfony/routing | 7.4.24 | MIT |
 | symfony/serializer | 7.4.24 | MIT |
 | symfony/service-contracts | 3.8.1 | MIT |
-| symfony/string | 7.4.24 | MIT |
+| symfony/string | 7.4.25 | MIT |
 | symfony/translation | 7.4.24 | MIT |
 | symfony/translation-contracts | 3.8.1 | MIT |
 | symfony/type-info | 7.4.24 | MIT |
@@ -259,11 +259,11 @@ These only run tests and linters. Fleetbase does not ship them.
 | clue/ndjson-react | 1.3.0 | MIT |
 | composer/xdebug-handler | 3.1.0 | MIT |
 | doctrine/deprecations | 1.2.0 | MIT |
-| ergebnis/agent-detector | 2.1.0 | MIT |
+| ergebnis/agent-detector | 3.0.0 | MIT |
 | evenement/evenement | 3.0.2 | MIT |
-| fidry/cpu-core-counter | 1.4.1 | MIT |
+| fidry/cpu-core-counter | 1.5.0 | MIT |
 | filp/whoops | 2.19.3 | MIT |
-| friendsofphp/php-cs-fixer | 3.95.32 | MIT |
+| friendsofphp/php-cs-fixer | 3.95.33 | MIT |
 | illuminate/encryption | 12.76.0 | MIT |
 | myclabs/deep-copy | 1.14.0 | MIT |
 | nikic/php-parser | 5.9.0 | BSD-3-Clause |
@@ -278,7 +278,7 @@ These only run tests and linters. Fleetbase does not ship them.
 | phpdocumentor/reflection-docblock | 6.0.3 | MIT |
 | phpdocumentor/type-resolver | 2.1.0 | MIT |
 | phpstan/phpdoc-parser | 2.4.2 | MIT |
-| phpstan/phpstan | 2.3.7 | MIT |
+| phpstan/phpstan | 2.4.0 | MIT |
 | phpunit/php-code-coverage | 11.0.12 | BSD-3-Clause |
 | phpunit/php-file-iterator | 5.1.1 | BSD-3-Clause |
 | phpunit/php-invoker | 5.0.1 | BSD-3-Clause |
@@ -307,7 +307,7 @@ These only run tests and linters. Fleetbase does not ship them.
 | sebastian/version | 5.0.2 | BSD-3-Clause |
 | staabm/side-effects-detector | 1.0.5 | MIT |
 | symfony/polyfill-php81 | 1.38.1 | MIT |
-| symfony/stopwatch | 7.4.8 | MIT |
+| symfony/stopwatch | 7.4.25 | MIT |
 | ta-tikoma/phpunit-architecture-test | 0.8.7 | MIT |
 | theseer/tokenizer | 1.3.1 | BSD-3-Clause |
 | webmozart/assert | 2.5.1 | MIT |
