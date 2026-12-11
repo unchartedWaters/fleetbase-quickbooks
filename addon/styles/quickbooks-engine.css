@@ -119,10 +119,13 @@ body[data-theme] a.quickbooks-guidance-link:hover {
 
 /*
  * The console sets user-select: none on html and body, so nothing on a page can
- * be selected unless it opts back in. The Activity table carries the run errors
- * people need to copy into support requests.
+ * be selected unless it opts back in. Every QuickBooks screen (Activity, the
+ * settings and connection card, and the dashboard widget) carries this class on
+ * its root (the widget on its body, so dragging its header still moves it), so
+ * errors, IDs and URLs can be copied. Buttons and links keep the
+ * console's own rule and stay unselectable.
  */
-.quickbooks-activity {
+.quickbooks-selectable {
     -webkit-user-select: text;
     user-select: text;
 }
