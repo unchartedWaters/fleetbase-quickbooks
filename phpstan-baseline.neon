@@ -271,7 +271,7 @@ parameters:
 			path: server/src/Services/FleetbaseDirectory.php
 
 		-
-			message: '#^Property Fleetbase\\Quickbooks\\Services\\FleetbaseDirectory\:\:\$lineMeta \(array\<string, array\{live\: array\<string, array\<string, mixed\>\|null\>, trashed\: array\<string, array\<string, mixed\>\|null\>\}\>\) does not accept non\-empty\-array\<string, array\{live\: array\<string, array\<mixed\>\|null\>, trashed\: array\<string, array\<mixed\>\|null\>\}\>\.$#'
+			message: '#^Property Fleetbase\\Quickbooks\\Services\\FleetbaseDirectory\:\:\$lineMeta \(array\<string, array\{live\: array\<string, array\<string, mixed\>\|null\>, trashed\: array\<string, array\<string, mixed\>\|null\>\}\>\) does not accept non\-empty\-array\<string, array\{live\: array\<string, array\<mixed, mixed\>\|null\>, trashed\: non\-empty\-array\<string, array\<mixed\>\|null\>\}\|array\{live\: array\<string, array\<string, mixed\>\|null\>, trashed\: array\<string, array\<string, mixed\>\|null\>\}\|array\{live\: non\-empty\-array\<string, array\<mixed\>\|null\>, trashed\: array\<string, array\<mixed, mixed\>\|null\>\}\>\.$#'
 			identifier: assign.propertyType
 			count: 1
 			path: server/src/Services/FleetbaseDirectory.php
@@ -427,12 +427,6 @@ parameters:
 			path: server/src/Services/SyncEngine.php
 
 		-
-			message: '#^Call to function is_array\(\) with array\<int, array\<string, mixed\>\> will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 2
-			path: server/src/Services/SyncEngine.php
-
-		-
 			message: '#^Method Fleetbase\\Quickbooks\\Services\\SyncEngine\:\:reattachWallet\(\) should return array\<string, mixed\>\|null but returns array\<mixed\>\.$#'
 			identifier: return.type
 			count: 1
@@ -448,18 +442,6 @@ parameters:
 			message: '#^Method Fleetbase\\Quickbooks\\Services\\SyncEngine\:\:withoutRemoteMarkers\(\) should return array\<string, mixed\>\|null but returns array\<mixed\>\.$#'
 			identifier: return.type
 			count: 1
-			path: server/src/Services/SyncEngine.php
-
-		-
-			message: '#^Offset ''rows'' on array\{ok\: bool, body\: array\<string, mixed\>, rows\: array\<int, array\<string, mixed\>\>, error\: string\|null, status\: int, halt\: false\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 2
-			path: server/src/Services/SyncEngine.php
-
-		-
-			message: '#^Offset ''status'' on array\{ok\: bool, body\: array\<string, mixed\>, rows\: array\<int, array\<string, mixed\>\>, error\: string\|null, status\: int, halt\: false\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 2
 			path: server/src/Services/SyncEngine.php
 
 		-

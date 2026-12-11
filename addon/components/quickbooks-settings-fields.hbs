@@ -174,34 +174,38 @@
     </div>
     {{/unless}}
 
-    <ContentPanel @title={{t "quickbooks.settings.schedule"}} @open={{true}} @wrapperClass="bordered-classic">
-        {{#each @syncFields key="key" as |field|}}
-            <div data-test-sync-field={{field.key}}>
-                <InputGroup @name={{field.label}} @required={{true}} as |id|>
-                    <Input
-                        id={{id}}
-                        @type={{field.type}}
-                        @value={{field.value}}
-                        min={{field.min}}
-                        disabled={{@readOnly}}
-                        class="w-full form-input {{if (get @errors field.key) 'border-red-500 dark:border-red-400'}}"
-                        style={{if (get @errors field.key) "border-color:#dc2626"}}
-                        data-test-sync={{field.key}}
-                        data-test-sync-label={{field.key}}
-                        aria-label={{field.label}}
-                        aria-invalid={{if (get @errors field.key) "true"}}
-                        aria-describedby={{if (get @errors field.key) (concat field.key "-sync-error")}}
-                        {{on "input" (fn @onUpdate field.key)}}
-                    />
-                    {{#if (get @errors field.key)}}
-                        <p id={{concat field.key "-sync-error"}} class="text-xs text-red-600 dark:text-red-400 mt-1" data-test-error={{field.key}} tabindex="-1">{{get @errors field.key}}</p>
-                    {{/if}}
-                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1" data-test-field-help={{field.key}}>{{field.hint}}</p>
-                    <QuickbooksSettingsDifference @difference={{get @differences field.key}} @onUse={{@onUseAdminValue}} />
-                </InputGroup>
-            </div>
-        {{/each}}
-    </ContentPanel>
+    {{#each @syncGroups key="key" as |group|}}
+        <div data-test-sync-group={{group.key}}>
+            <ContentPanel @title={{group.title}} @open={{true}} @wrapperClass="bordered-classic">
+                {{#each group.fields key="key" as |field|}}
+                    <div data-test-sync-field={{field.key}}>
+                        <InputGroup @name={{field.label}} @required={{true}} as |id|>
+                            <Input
+                                id={{id}}
+                                @type={{field.type}}
+                                @value={{field.value}}
+                                min={{field.min}}
+                                disabled={{@readOnly}}
+                                class="w-full form-input {{if (get @errors field.key) 'border-red-500 dark:border-red-400'}}"
+                                style={{if (get @errors field.key) "border-color:#dc2626"}}
+                                data-test-sync={{field.key}}
+                                data-test-sync-label={{field.key}}
+                                aria-label={{field.label}}
+                                aria-invalid={{if (get @errors field.key) "true"}}
+                                aria-describedby={{if (get @errors field.key) (concat field.key "-sync-error")}}
+                                {{on "input" (fn @onUpdate field.key)}}
+                            />
+                            {{#if (get @errors field.key)}}
+                                <p id={{concat field.key "-sync-error"}} class="text-xs text-red-600 dark:text-red-400 mt-1" data-test-error={{field.key}} tabindex="-1">{{get @errors field.key}}</p>
+                            {{/if}}
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1" data-test-field-help={{field.key}}>{{field.hint}}</p>
+                            <QuickbooksSettingsDifference @difference={{get @differences field.key}} @onUse={{@onUseAdminValue}} />
+                        </InputGroup>
+                    </div>
+                {{/each}}
+            </ContentPanel>
+        </div>
+    {{/each}}
 
     <div data-test-data-resolution data-test-data-resolution-description>
         <ContentPanel
