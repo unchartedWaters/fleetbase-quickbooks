@@ -2,6 +2,8 @@
     @syncOnly={{true}}
     @sync={{this.sync}}
     @hasCopy={{this.hasCopy}}
+    @defaults={{this.defaults}}
+    @app={{this.app}}
     @connection={{this.connection}}
     @loadFailed={{this.connectionLoadFailed}}
     @settingsLoadFailed={{this.settingsLoadFailed}}
@@ -21,6 +23,6 @@
     @canConnectNew={{this.canConnectNew}}
     @onSync={{this.syncNow}}
 />
-<div class="mt-6">
+<div class="quickbooks-selectable mt-6">
     <QuickbooksExcludedCustomers />
 </div>

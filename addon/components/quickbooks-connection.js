@@ -63,10 +63,28 @@ export default class QuickbooksConnectionComponent extends Component {
 
     // Shows the stored environment as its option label. An unknown value is shown as stored.
     get environmentLabel() {
-        const environment = this.args.connection?.environment;
+        return this.labelFor(this.args.connection?.environment);
+    }
+
+    labelFor(environment) {
         const key = `quickbooks.settings.options.${environment}`;
 
         return ['sandbox', 'production'].includes(environment) ? this.intl.t(key) : environment;
+    }
+
+    // The organization screen passes the administrator's app: its environment and the end of its Client ID.
+    get showApp() {
+        return !this.isLoading && !this.loadFailed && Boolean(this.appEnvironmentLabel || this.args.app?.clientIdHint);
+    }
+
+    // A connected card already shows its own environment, so the app's is added only when it is a different one.
+    get appEnvironmentLabel() {
+        const environment = this.args.app?.environment;
+        if (!environment || (this.isConnected && this.args.connection?.environment === environment)) {
+            return null;
+        }
+
+        return this.labelFor(environment);
     }
 
     // QuickBooks sends only the code (USD). The name comes from the browser's own currency names, in the user's language.

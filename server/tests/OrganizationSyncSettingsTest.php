@@ -14,7 +14,11 @@ use Fleetbase\Quickbooks\Tests\Support\MemorySettingsStore;
 function orgSyncStore(): MemorySettingsStore
 {
     $store                                  = new MemorySettingsStore();
-    $store->rows[SettingsKeys::adminAuth()] = ['client_id' => 'global-client-id', 'client_secret' => (new SecretCipher())->encrypt('global-secret-value')];
+    $store->rows[SettingsKeys::adminAuth()] = [
+        'client_id'     => 'global-client-id',
+        'client_secret' => (new SecretCipher())->encrypt('global-secret-value'),
+        'environment'   => 'sandbox',
+    ];
     $store->rows[SettingsKeys::adminSync()] = qbSettings(['interval_minutes' => 15, 'wallet_enabled' => false]);
 
     return $store;
@@ -144,7 +148,15 @@ test('the organization view has exactly the contract keys and sync fields only',
     $sync->save('org-a', ['interval_minutes' => 45]);
     $view = $sync->view('org-a', true);
 
-    expect(array_keys($view))->toBe(['can_edit', 'sync', 'has_copy', 'credentials_configured'])
+    expect(array_keys($view))->toBe([
+        'can_edit',
+        'sync',
+        'has_copy',
+        'credentials_configured',
+        'defaults',
+        'environment',
+        'client_id_hint',
+    ])
         ->and($without['has_copy'])->toBeFalse()
         ->and($without['can_edit'])->toBeFalse()
         ->and($view['has_copy'])->toBeTrue()
@@ -152,6 +164,33 @@ test('the organization view has exactly the contract keys and sync fields only',
         ->and($view['sync']['interval_minutes'])->toBe(45)
         ->and($view['credentials_configured'])->toBeTrue()
         ->and(array_diff(array_keys($view['sync']), SettingsKeys::SYNC_FIELDS))->toBe([]);
+});
+
+test('the view shows the Client ID end, the environment and the admin defaults, and nothing else global', function () {
+    $store = orgSyncStore();
+    $sync  = orgSyncSettings($store);
+    $sync->save('org-a', ['interval_minutes' => 45]);
+    $store->rows[SettingsKeys::adminSync()] = qbSettings(['interval_minutes' => 20, 'wallet_enabled' => false]);
+
+    $view = $sync->view('org-a', true);
+    $json = (string) json_encode($view);
+
+    expect($view['client_id_hint'])->toBe('t-id')
+        ->and($view['environment'])->toBe('sandbox')
+        ->and($view['sync']['interval_minutes'])->toBe(45)
+        ->and($view['defaults']['interval_minutes'])->toBe(20)
+        ->and(array_diff(array_keys($view['defaults']), SettingsKeys::SYNC_FIELDS))->toBe([])
+        ->and($json)->not->toContain('global-client-id')
+        ->and($json)->not->toContain('global-secret-value');
+});
+
+test('a short Client ID gets no hint, and a missing one gets none either', function () {
+    $store                                  = orgSyncStore();
+    $store->rows[SettingsKeys::adminAuth()] = ['client_id' => 'short-id'];
+    expect(orgSyncSettings($store)->view('org-a', false)['client_id_hint'])->toBeNull();
+
+    unset($store->rows[SettingsKeys::adminAuth()]);
+    expect(orgSyncSettings($store)->view('org-a', false)['client_id_hint'])->toBeNull();
 });
 
 test('read-only, public URL and global keys are never stored in an organization copy or shown in its view', function () {

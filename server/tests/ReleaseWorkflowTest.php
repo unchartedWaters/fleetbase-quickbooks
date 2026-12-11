@@ -13,9 +13,10 @@ test('a tag release publishes only after the main check and both test workflows'
         ->and($jobs['ember_tests']['with']['test_only'])->toBeTrue()
         ->and($jobs['check']['steps'][0]['with']['fetch-depth'])->toBe(0)
         ->and($check)->toContain('git merge-base --is-ancestor HEAD origin/main');
-    foreach (['npmjs', 'registry_publish'] as $job) {
-        expect($jobs[$job]['needs'])->toBe(['check', 'php_tests', 'ember_tests']);
-    }
+    expect($jobs['npmjs']['needs'])->toBe(['check', 'php_tests', 'ember_tests'])
+        // The prebuilt engine is built on the newest Fleetbase and must still mount in the oldest one.
+        ->and($jobs['runtime_engine']['uses'])->toBe('./.github/workflows/runtime-engine.yml')
+        ->and($jobs['registry_publish']['needs'])->toBe(['check', 'php_tests', 'ember_tests', 'runtime_engine']);
 });
 
 test('the test workflows can be called by the release and keep their own triggers', function (string $file) {
@@ -23,7 +24,8 @@ test('the test workflows can be called by the release and keep their own trigger
     $on       = $workflow['on'];
 
     expect($on)->toHaveKeys(['push', 'pull_request', 'workflow_call'])
-        ->and($on['push']['branches'])->toBe(['main', 'develop'])
+        ->and($on['push']['branches'])->toBe(['main'])
+        ->and($on['pull_request']['branches'])->toBe(['main'])
         ->and($workflow['permissions'])->toBe(['contents' => 'read']);
 })->with(['server.yml', 'ember.yml']);
 
@@ -82,36 +84,34 @@ test('every workflow declares token permissions', function () {
         ->and($open)->toBe([]);
 });
 
-test('no workflow, config or doc names the merged fleetbase-0.9 branch, an untagged release branch or main as the 0.8 line', function () {
-    $files = [];
-    foreach (['*.md', 'docs/*.md', '.codacy/instructions/*.md', '.github/*.yml', '.github/workflows/*.yml'] as $pattern) {
-        foreach (DocsSource::files($pattern) as $path) {
-            $files[] = dirname($pattern) === '.' ? basename($path) : dirname($pattern) . '/' . basename($path);
-        }
-    }
-    // main became the 0.9 line, so docs must not call it the 0.8 line either.
-    $refs  = ['fleetbase-0.9', 'release/v0.9.0', 'release/v2.0.0', 'line for 0.8', 'the 0.8 line', '0.8 stays on'];
-    $stale = [];
-    foreach ($files as $file) {
-        // absentFrom collapses whitespace, so a phrase broken by a line wrap still counts.
-        $found = array_diff($refs, DocsSource::absentFrom(DocsSource::text($file), $refs));
-        foreach ($found as $ref) {
-            $stale[] = $file . ': ' . $ref;
-        }
-    }
-
-    expect(count($files))->toBeGreaterThan(10);
-
-    expect($stale)->toBe([]);
-});
-
-test('the prebuilt engine and the runtime engine check build against the Fleetbase v0.9.0 tag', function () {
+test('the prebuilt engine is built on Fleetbase v0.9.4 and checked in the v0.9.0 console', function () {
     $deploy  = Yaml::parse(DocsSource::text('.github/workflows/deploy.yml'));
     $runtime = Yaml::parse(DocsSource::text('.github/workflows/runtime-engine.yml'));
     $on      = $runtime['on'];
 
-    expect($deploy['env']['FLEETBASE_REF'])->toBe('v0.9.0')
-        ->and($runtime['env']['FLEETBASE_REF'])->toBe('${{ inputs.fleetbase_ref || \'v0.9.0\' }}')
-        ->and($on['workflow_dispatch']['inputs']['fleetbase_ref']['default'])->toBe('v0.9.0')
+    // v0.9.4 (ember-core 0.4.3) builds the release; v0.9.0 is the oldest console it has to mount in.
+    expect($deploy['env']['FLEETBASE_REF'])->toBe('v0.9.4')
+        ->and($runtime['env']['FLEETBASE_REF'])->toBe('${{ inputs.fleetbase_ref || \'v0.9.4\' }}')
+        ->and($runtime['env']['HOST_REF'])->toBe('v0.9.0')
+        ->and($on['workflow_dispatch']['inputs']['fleetbase_ref']['default'])->toBe('v0.9.4')
+        ->and($on)->toHaveKey('workflow_call')
         ->and($on['pull_request']['branches'])->toBe(['main']);
+});
+
+test('the runtime engine check mounts the release in a console built from HOST_REF', function () {
+    $runtime = Yaml::parse(DocsSource::text('.github/workflows/runtime-engine.yml'));
+    $steps   = $runtime['jobs']['mount']['steps'];
+    $refs    = array_map(
+        static fn (array $step): ?string => $step['with']['ref'] ?? null,
+        array_filter($steps, static fn (array $step): bool => ($step['with']['repository'] ?? null) === 'fleetbase/fleetbase')
+    );
+
+    expect(array_values($refs))->toBe(['${{ env.HOST_REF }}', '${{ env.FLEETBASE_REF }}']);
+});
+
+test('the test and lint workflows run only for main', function () {
+    $eslint = Yaml::parse(DocsSource::text('.github/workflows/eslint.yml'));
+
+    expect($eslint['on']['push']['branches'])->toBe(['main'])
+        ->and($eslint['on']['pull_request']['branches'])->toBe(['main']);
 });

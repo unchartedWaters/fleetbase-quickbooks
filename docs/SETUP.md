@@ -237,16 +237,25 @@ verifier][admin-settings]
 
 Organization settings → QuickBooks Setup uses `scope=company` (the default). It
 shows the connection controls and the organization's own sync options. An
-organization can change only sync options. It never sees or saves credentials,
-the webhook verifier, environment, or URLs. The organization's settings are
-stored on `company.{uuid}.quickbooks.sync` with a `scope: organization` marker;
-organization rows written by older builds (no marker) are ignored.
-`GET settings` at company scope returns only `can_edit`, `sync`, `has_copy`, and
-`credentials_configured`. `POST settings` at company scope accepts only `scope`,
-`sync`, `reset`, and the caller's own `company_uuid`; an `auth` key or any other
-key returns HTTP 422. A save applies the submitted sync fields to the current
-settings and stores the whole result as the organization's copy. The sync
-summary used by the widget returns `credentials_configured`, not the Client ID.
+organization can change only sync options. It never saves credentials, the
+webhook verifier, environment, or URLs. It does see, read-only, which app it
+connects through: the environment (Sandbox or Production) and the last four
+characters of the Client ID (`••••••••ABCD`, nothing for a Client ID shorter
+than 16 characters), so two installs or two environments are not confused. The
+organization's settings are stored on `company.{uuid}.quickbooks.sync` with a
+`scope: organization` marker; organization rows written by older builds (no
+marker) are ignored.
+`GET settings` at company scope returns only `can_edit`, `sync`, `has_copy`,
+`credentials_configured`, `defaults` (the admin's current sync template, sync
+fields only), `environment`, and `client_id_hint`. The screen marks each sync
+option that differs from `defaults` with a quiet "Admin default: …" note and a
+count at the top, and "Use admin value" puts that one field's admin value into
+the form; nothing is saved until Save Changes. `POST settings` at company scope
+accepts only `scope`, `sync`, `reset`, and the caller's own `company_uuid`; an
+`auth` key or any other key returns HTTP 422. A save applies the submitted sync
+fields to the current settings and stores the whole result as the
+organization's copy. The sync summary used by the widget returns
+`credentials_configured`, not the Client ID.
 
 Saving organization settings, or resetting them, needs
 `quickbooks update settings`, which the QuickBooks Administrator policy grants.
@@ -512,6 +521,22 @@ The `quickbooks_connections.environment` column is a different thing. Its migrat
 - Production uses the Production keys, your live QuickBooks company, and
   `https://quickbooks.api.intuit.com`.
 
+### Queue size
+
+**Queue size** (`queue_threshold`, default 20, at least 1) is how many due
+pending rows start a sync before Sync frequency has elapsed. Lower it to send
+changes sooner, or raise it to hold back small bursts until the next scheduled
+sync. It never makes an empty queue sync, and a first sync still starts from one
+due row. Like Sync frequency, it is a sync option: the global value in Admin is
+the template each organization copies, and an organization can change its own
+copy.
+
+The settings screen groups these options in three panels: **Schedule** (Sync
+frequency and Full sync frequency), **Queue** (Queue size) and **Retries**
+(Retry attempts and Retry delay). The same grouping is in the server
+(`SettingsKeys::SCHEDULE_FIELDS`, `QUEUE_FIELDS` and `RETRY_FIELDS`). Stored
+settings keep the same flat keys.
+
 ### Retry
 
 **Retry attempts** (`retry_limit`, default 5) is how many failures leave the row pending. The next failure after that marks it failed.
@@ -705,14 +730,15 @@ cron invokes every minute. There is no Enable schedule control. The command
 does not start when no connection can be synced, or while a schedule hold is
 still in the future. It queues an organization when the connection does not need
 reconnect, QuickBooks is not rate limited, and either Sync frequency has elapsed
-with at least one due pending row, or at least 20 pending rows are already due.
+with at least one due pending row, or at least Queue size (`queue_threshold`,
+default 20) pending rows are already due.
 The customer catalog is the other reason a minute can start work. It is skipped
 when Customers is off.
 
 One flagged row does not start the next minute. Flagging clears a stored
 schedule hold, so the next `schedule:run` may start the command, but the command
 still waits until Sync frequency (`interval_minutes`, default 5) has elapsed
-after `last_batch_at`, unless 20 or more rows are already due. A first sync,
+after `last_batch_at`, unless Queue size or more rows are already due. A first sync,
 with no `last_batch_at`, can start from one due row. After a run that queues
 work, the command holds the next start for 60 seconds.
 The scheduler's overlap lock on `quickbooks:sync` expires after 10 minutes
@@ -789,9 +815,15 @@ first, each as a sentence naming its customer, invoice or wallet. The note that
 Fleetbase, as Primary, replaced a change made in QuickBooks shows once per row,
 and so does the note that QuickBooks, as Primary, replaced a change made in
 Fleetbase.
-A request QuickBooks refused
-with its own explanation reads "QuickBooks rejected the request" followed by
-that explanation.
+An error is always plain words that say what to do, never Intuit's text or an
+HTTP status. `IntuitFaults` maps what Intuit answered (its fault code, or what
+its detail says, or the HTTP status when there is no detail) to a message under
+`quickbooks.messages.fault`: a record in another currency while Multicurrency is
+off, a duplicate name or invoice number, a value that is too long, a reference
+to something inactive, closed books, and others. A refusal it has no
+explanation for reads "QuickBooks did not accept this change. QuickBooks said:"
+followed by Intuit's own words. The original detail, code and status are kept
+in the stored error of the Activity row.
 
 ![QuickBooks Activity: one row per run with trigger, status, direction,
 and counts; a failed run shows its error under the row][activity]
@@ -983,9 +1015,12 @@ Other packages can listen for `Fleetbase\Quickbooks\Events\QuickBooksEntityChang
   currency syncs only when QuickBooks multi-currency is enabled (Settings,
   Advanced, Currency). Otherwise the row fails with "Invoice currency EUR does
   not match the QuickBooks home currency USD." and nothing is sent. A wallet in
-  another currency fails when it has no QuickBooks account yet and Fleetbase is
-  Primary, whether or not multi-currency is on. With multi-currency on,
-  QuickBooks applies its own exchange rate because no `ExchangeRate` is sent.
+  another currency fails when it has no QuickBooks account yet, or when sending
+  it would change the currency of its account, and Fleetbase is Primary,
+  whether or not multi-currency is on. A wallet's currency is set in Ledger →
+  Wallets → the wallet → Currency; Ledger gives wallets it creates USD. With
+  multi-currency on, QuickBooks applies its own exchange rate because no
+  `ExchangeRate` is sent.
   A QuickBooks customer has one currency, fixed when it is created. A customer
   that Fleetbase creates takes the currency of the first invoice that creates
   it. An invoice in another currency than its QuickBooks customer fails with a
@@ -1144,7 +1179,9 @@ The installer only adds the packages. Continue with
 
 `.github/workflows/deploy.yml` publishes this package to the Fleetbase registry
 with `flb publish --prebuilt` (Fleetbase CLI 2) when a `v*` tag is pushed. It
-builds the console of Fleetbase `v0.9.0` with the engine in it, then
+builds the console of Fleetbase `v0.9.4`, the newest release, with the engine
+in it. Its ember-core 0.4.3 leaves the console's translations out of the
+release, so the engine files are several megabytes smaller. The job then
 uploads the engine tarball, the Composer api archive and the prebuilt engine
 release that a 0.9 console mounts at boot, so an install needs no console
 rebuild. It uses trusted publishing, so it needs no stored token: in the
@@ -1155,7 +1192,9 @@ for this repository with workflow `deploy.yml`, environment `release` and refs
 the registry matches against an instance.
 
 It publishes only when the tagged commit is on `main` and the PHP and
-Ember test workflows it calls (`server.yml`, `ember.yml`) pass. A prebuilt
+Ember test workflows it calls (`server.yml`, `ember.yml`) pass. The registry
+publish also waits for `runtime-engine.yml`, which mounts the release in the
+console of Fleetbase `v0.9.0`, the oldest supported release. A prebuilt
 release is mounted only by a console with the same ember-ui and ember-core
 minor it was built against, so a new Fleetbase minor needs a new release.
 

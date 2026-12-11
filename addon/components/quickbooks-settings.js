@@ -5,15 +5,23 @@ import { inject as service } from '@ember/service';
 import { schedule } from '@ember/runloop';
 import { DEFAULT_ENVIRONMENT, fieldState, normalizeSyncDirection, secretPresentation, validateSettings, webhookVerifierPresentation } from '../utils/settings-form';
 
-const NUMBER_FIELDS = ['interval_minutes', 'periodic_interval_hours', 'retry_limit', 'default_backoff_seconds'];
+// The sync options sit in three panels, in this order: when syncs start, how much waiting work starts one, and
+// what happens after a change could not be sent.
+const SYNC_GROUPS = [
+    { key: 'schedule', titleKey: 'quickbooks.settings.schedule', fields: ['interval_minutes', 'periodic_interval_hours'] },
+    { key: 'queue', titleKey: 'quickbooks.settings.queue', fields: ['queue_threshold'] },
+    { key: 'retries', titleKey: 'quickbooks.settings.retries', fields: ['retry_limit', 'default_backoff_seconds'] },
+];
+const SYNC_FIELDS = SYNC_GROUPS.flatMap((group) => group.fields);
+const NUMBER_FIELDS = SYNC_FIELDS;
 const MINIMUMS = {
     interval_minutes: 1,
     periodic_interval_hours: 1,
+    queue_threshold: 1,
     retry_limit: 1,
     default_backoff_seconds: 5,
 };
 const AUTH_FIELDS = ['environment', 'client_id'];
-const SYNC_FIELDS = ['interval_minutes', 'periodic_interval_hours', 'retry_limit', 'default_backoff_seconds'];
 const POLICY_FIELDS = [
     'customer_conflict',
     'customer_reference',
@@ -30,6 +38,8 @@ const POLICY_FIELDS = [
     'tax_source',
 ];
 const PRIMARY_ENTITIES = ['customer', 'invoice', 'payment', 'wallet'];
+// Every sync setting an organization can change, in screen order. Each can differ from the admin default.
+const COMPARED_FIELDS = [...SYNC_FIELDS, ...PRIMARY_ENTITIES.flatMap((entity) => [`${entity}_enabled`, `${entity}_conflict`, `${entity}_direction`]), 'tax_source'];
 const CHOICE_DEFAULTS = {
     customer_conflict: 'quickbooks',
     customer_reference: 'quickbooks',
@@ -52,6 +62,7 @@ const ERROR_FIELD_ORDER = [
     'webhook_verifier',
     'interval_minutes',
     'periodic_interval_hours',
+    'queue_threshold',
     'retry_limit',
     'default_backoff_seconds',
     'customer_conflict',
@@ -134,6 +145,7 @@ const LABEL_KEYS = {
     environment: 'quickbooks.settings.fields.environment',
     interval_minutes: 'quickbooks.settings.fields.interval-minutes',
     periodic_interval_hours: 'quickbooks.settings.fields.periodic-interval-hours',
+    queue_threshold: 'quickbooks.settings.fields.queue-threshold',
     retry_limit: 'quickbooks.settings.fields.retry-limit',
     default_backoff_seconds: 'quickbooks.settings.fields.retry-delay',
 };
@@ -143,6 +155,7 @@ const HINT_KEYS = {
     environment: 'quickbooks.settings.hints.environment',
     interval_minutes: 'quickbooks.settings.hints.interval-minutes',
     periodic_interval_hours: 'quickbooks.settings.hints.periodic-interval-hours',
+    queue_threshold: 'quickbooks.settings.hints.queue-threshold',
     retry_limit: 'quickbooks.settings.hints.retry-limit',
     default_backoff_seconds: 'quickbooks.settings.hints.retry-delay',
 };
@@ -178,6 +191,92 @@ export default class QuickbooksSettingsComponent extends Component {
 
     get hasCopy() {
         return this.args.hasCopy === true;
+    }
+
+    // Marks only on the organization screen, once it has the admin defaults to compare with.
+    // Each entry is keyed by field: { key, label, fieldLabel }, where label is the admin's value in words.
+    get differences() {
+        const differences = {};
+        const defaults = this.args.defaults;
+        if (this.syncOnly && defaults && this.args.settingsLoaded === true && this.args.settingsLoadFailed !== true) {
+            COMPARED_FIELDS.filter((key) => Object.hasOwn(defaults, key) && this.shownValue(key) !== this.adminValue(key)).forEach((key) => {
+                differences[key] = { key, label: this.adminLabel(key), fieldLabel: this.fieldLabel(key) };
+            });
+        }
+
+        return differences;
+    }
+
+    get differenceCount() {
+        return Object.keys(this.differences).length;
+    }
+
+    // The value the form shows for a key, as a string that can be compared with the admin's.
+    shownValue(key) {
+        if (key.endsWith('_enabled')) {
+            return String(this.entityEnabled(key.slice(0, -'_enabled'.length)));
+        }
+        if (key.endsWith('_direction')) {
+            return this.entityDirection(key.slice(0, -'_direction'.length)).direction;
+        }
+
+        return String(this.present(key).value);
+    }
+
+    adminValue(key) {
+        const stored = this.args.defaults[key];
+        if (key.endsWith('_enabled')) {
+            return String(isOn(stored));
+        }
+        if (key.endsWith('_direction')) {
+            return normalizeSyncDirection(stored);
+        }
+        const state = { value: stored };
+        this.applyPresentDefault(state, key);
+
+        return key.endsWith('_conflict') ? displayedPrimary(state.value) : String(state.value);
+    }
+
+    adminLabel(key) {
+        const value = this.adminValue(key);
+        if (key.endsWith('_enabled')) {
+            return this.intl.t(value === 'true' ? 'quickbooks.settings.differs.on' : 'quickbooks.settings.differs.off');
+        }
+
+        return NUMBER_FIELDS.includes(key) ? value : this.intl.t(`quickbooks.settings.options.${value}`);
+    }
+
+    fieldLabel(key) {
+        const entity = PRIMARY_ENTITIES.find((name) => key.startsWith(`${name}_`));
+        const entityLabel = entity ? this.intl.t(`quickbooks.settings.entities.${entity}`) : null;
+        if (key.endsWith('_enabled')) {
+            return entityLabel;
+        }
+        if (key.endsWith('_conflict')) {
+            return this.intl.t('quickbooks.settings.entity-primary', { entity: entityLabel });
+        }
+        if (key.endsWith('_direction')) {
+            return this.intl.t('quickbooks.settings.entity-sync-direction', { entity: entityLabel });
+        }
+
+        return this.intl.t(key === 'tax_source' ? 'quickbooks.settings.tax-source' : LABEL_KEYS[key]);
+    }
+
+    // Puts the admin's value for one field into the form. Nothing is saved until Save Changes, like any other edit.
+    @action
+    useAdminValue(key) {
+        const value = this.adminValue(key);
+        if (key.endsWith('_enabled')) {
+            this.setEntityEnabled(key.slice(0, -'_enabled'.length), value === 'true');
+        } else {
+            // A Primary is edited under its entity name, which sets its conflict and reference together.
+            this.update(key.endsWith('_conflict') ? key.slice(0, -'_conflict'.length) : key, { target: { value } });
+        }
+    }
+
+    // Only a person who can edit can reset a field.
+    get onUseAdminValue() {
+        return this.readOnly ? null : this.useAdminValue;
     }
 
     // Reset is for an organization that can edit its own copy of the sync settings.
@@ -261,8 +360,12 @@ export default class QuickbooksSettingsComponent extends Component {
         return AUTH_FIELDS.map((key) => this.present(key));
     }
 
-    get syncFields() {
-        return SYNC_FIELDS.map((key) => this.present(key));
+    get syncGroups() {
+        return SYNC_GROUPS.map((group) => ({
+            key: group.key,
+            title: this.intl.t(group.titleKey),
+            fields: group.fields.map((key) => this.present(key)),
+        }));
     }
 
     get policies() {
@@ -363,6 +466,8 @@ export default class QuickbooksSettingsComponent extends Component {
             state.value = 5;
         } else if (key === 'periodic_interval_hours') {
             state.value = 24;
+        } else if (key === 'queue_threshold') {
+            state.value = 20;
         } else if (key === 'environment') {
             state.value = DEFAULT_ENVIRONMENT;
         } else if (CHOICE_DEFAULTS[key]) {
