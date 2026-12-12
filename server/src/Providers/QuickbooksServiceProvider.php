@@ -112,18 +112,29 @@ class QuickbooksServiceProvider extends CoreServiceProvider
             NotificationRegistry::register(QuickbooksNeedsReauth::class);
         }
 
-        // Listeners only flag a pending row. Ledger events are strings so the
-        // extension still loads when Ledger is absent.
-        Event::listen('Fleetbase\\Ledger\\Events\\InvoiceCreated', [FlagInvoiceListener::class, 'handle']);
-        Event::listen('Fleetbase\\Ledger\\Events\\InvoicePaid', [FlagInvoiceListener::class, 'handle']);
         $this->app->singleton(EnqueueWebhookSync::class);
         $events = Event::getFacadeRoot();
         if ($events instanceof Dispatcher === true) {
+            self::listenToLedger($events);
             EnqueueWebhookSync::listen($events);
         }
 
         $this->observeFleetbase();
         SyncColumns::register();
+    }
+
+    /**
+     * Listeners only flag a pending row. Ledger events are strings so the extension still loads
+     * when Ledger is absent, and on a Ledger older than the event, where it never fires.
+     */
+    public static function listenToLedger(Dispatcher $events): void
+    {
+        $events->listen('Fleetbase\\Ledger\\Events\\InvoiceCreated', [FlagInvoiceListener::class, 'handle']);
+        $events->listen('Fleetbase\\Ledger\\Events\\InvoicePaid', [FlagInvoiceListener::class, 'handle']);
+        // Ledger 0.1.2 (Fleetbase 0.9.6): every status change, including the ones Ledger writes
+        // quietly, where the invoice observer sees nothing (an order cancelled or restored, drafts
+        // superseded by a new purchase rate). Dispatched after the transaction commits.
+        $events->listen('Fleetbase\\Ledger\\Events\\InvoiceStatusChanged', [FlagInvoiceListener::class, 'handle']);
     }
 
     private function observeFleetbase(): void

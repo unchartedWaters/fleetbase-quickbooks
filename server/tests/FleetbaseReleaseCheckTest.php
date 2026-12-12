@@ -231,7 +231,30 @@ test('the class name scan of the real sources includes every model the provider 
         ->and($names)->toContain('Fleetbase\\Ledger\\Models\\InvoiceItem')
         ->and($names)->toContain('Fleetbase\\Ledger\\Models\\Wallet')
         ->and($names)->toContain('Fleetbase\\Storefront\\Models\\Product')
-        ->and($names)->toContain('Fleetbase\\Ledger\\Events\\InvoiceCreated');
+        ->and($names)->toContain('Fleetbase\\Ledger\\Events\\InvoiceCreated')
+        ->and($names)->toContain('Fleetbase\\Ledger\\Events\\InvoiceStatusChanged');
+});
+
+test('a class a newer Fleetbase introduced is only expected from the version that has it', function () {
+    $names    = ['Fleetbase\\Ledger\\Events\\InvoiceStatusChanged', 'Fleetbase\\Ledger\\Models\\Invoice'];
+    $versions = static function (?string $ledger): Closure {
+        return static fn (string $package): ?string => $package === 'fleetbase/ledger-api' ? $ledger : null;
+    };
+    $older    = ['Fleetbase\\Ledger\\Models\\Invoice'];
+
+    expect(ReleaseChecks::expectedClassNames($names, $versions('0.1.1.0')))->toBe($older)
+        ->and(ReleaseChecks::expectedClassNames($names, $versions('0.1.2.0')))->toBe($names)
+        ->and(ReleaseChecks::expectedClassNames($names, $versions('v0.2.0')))->toBe($names)
+        // Without a known version the class is still expected, so a missing Ledger is reported.
+        ->and(ReleaseChecks::expectedClassNames($names, $versions(null)))->toBe($names)
+        ->and(ReleaseChecks::expectedClassNames($names, $versions('dev-main')))->toBe($names);
+});
+
+test('every class listed as introduced later is one the extension names', function () {
+    $names = ReleaseChecks::externalClassNames(DocsSource::path('server/src'));
+
+    expect(array_keys(ReleaseChecks::INTRODUCED))->not->toBe([])
+        ->and(array_values(array_diff(array_keys(ReleaseChecks::INTRODUCED), $names)))->toBe([]);
 });
 
 test('the route count matches the routes the routes file declares', function () {

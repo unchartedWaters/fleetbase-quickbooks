@@ -10,6 +10,7 @@ declare(strict_types=1);
  * Prints one line per check and exits 1 if any failed.
  */
 
+use Composer\InstalledVersions;
 use Fleetbase\Quickbooks\Auth\Schemas\Quickbooks as QuickbooksSchema;
 use Fleetbase\Quickbooks\Providers\QuickbooksServiceProvider;
 use Fleetbase\Quickbooks\ReleaseCheck\ReleaseChecks;
@@ -80,8 +81,11 @@ $check('scheduled', array_values(array_filter(
     static fn (string $command): bool => str_contains($schedule, $command) === false
 )));
 
+$installedVersion = static fn (string $name): ?string => InstalledVersions::isInstalled($name) === true
+    ? InstalledVersions::getVersion($name)
+    : null;
 $check('Fleetbase classes the extension names exist', array_values(array_filter(
-    ReleaseChecks::externalClassNames($package . '/server/src'),
+    ReleaseChecks::expectedClassNames(ReleaseChecks::externalClassNames($package . '/server/src'), $installedVersion),
     static fn (string $name): bool => class_exists($name) === false
         && interface_exists($name) === false
 )));

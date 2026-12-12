@@ -112,6 +112,19 @@ $report->check('QuickBooks was asked to create both', array_values(array_diff(
     $fake->calls
 )));
 
+// Ledger 0.1.2 and later: an order cancelled after its invoice was sent voids the invoice quietly,
+// with no model event, and announces it through InvoiceEvents, as done here. That must queue the
+// invoice so its QuickBooks copy is voided. (This checks the listener is wired to Ledger's event,
+// not Ledger's cancellation path itself.)
+$invoiceEvents = 'Fleetbase\\Ledger\\Support\\InvoiceEvents';
+if (class_exists($invoiceEvents) === true) {
+    DB::table('quickbooks_pending_syncs')->where('company_uuid', $company->uuid)->delete();
+    $invoice->refresh();
+    $invoice->updateQuietly(['status' => 'cancelled']);
+    $invoiceEvents::statusChanged($invoice, 'sent', 'release_check');
+    $report->check('a quiet Ledger cancellation queues the invoice', $queued($invoice->uuid, 'invoice'));
+}
+
 // The connection holds made-up tokens. Remove it so the scheduler and queue steps that follow
 // never send them to Intuit.
 DB::table('quickbooks_connections')->where('company_uuid', $company->uuid)->delete();
