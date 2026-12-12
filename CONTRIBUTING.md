@@ -245,10 +245,14 @@ The check:
    `api/deploy.sh`.
 3. `verify-install.php` checks the provider, migrations, tables, permissions,
    policies, roles, routes, commands and schedule, and that every Fleetbase
-   class or event this package names in a string exists in the release.
+   class or event this package names in a string exists in the release. A
+   class listed in `ReleaseChecks::INTRODUCED` is expected only from the
+   package version that added it.
 4. `smoke-sync.php` saves a Fleet-Ops customer and a Ledger invoice, checks
    both are queued, and runs Sync now against the test suite's
-   `FakeQuickBooks`. Nothing reaches Intuit and no credentials are used.
+   `FakeQuickBooks`. On Ledger 0.1.2 or later it then cancels the invoice the
+   quiet way Ledger does for a cancelled order and checks it is queued again.
+   Nothing reaches Intuit and no credentials are used.
 5. `http-smoke.php` signs in through Fleetbase and calls this package's API
    through Octane, each call twice. Then the queue and scheduler run once.
 6. `browser-check.mjs` signs in to the built console in headless Chrome and

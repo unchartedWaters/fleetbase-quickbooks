@@ -20,6 +20,11 @@ supported.
   only the folders `composer.json` autoloads, so without it an install from the
   registry showed message keys instead of text.
 - `extension.json` declares `compat`: console `>=0.9.0 <0.10.0`, API `^2.0.5`.
+- On Fleetbase 0.9.6 (Ledger 0.1.2) and later, the extension listens to
+  Ledger's `InvoiceStatusChanged` event, which also covers the status
+  changes Ledger writes without a model event. A sent invoice Ledger cancels
+  because its order was cancelled is now voided in QuickBooks, and an invoice
+  Ledger restores is queued again. Earlier releases keep working as before.
 
 ## 0.0.3
 

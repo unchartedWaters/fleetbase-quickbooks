@@ -14,6 +14,17 @@ final class ReleaseChecks
     private const OWN_NAMESPACE = 'Fleetbase\\Quickbooks\\';
 
     /**
+     * Fleetbase classes the extension names that only newer releases have, with the package and
+     * the first version of it that has each. The extension listens for them by name, so on an
+     * older release they are simply never fired; the check expects them only where they exist.
+     *
+     * @var array<string, array{0: string, 1: string}>
+     */
+    public const INTRODUCED = [
+        'Fleetbase\\Ledger\\Events\\InvoiceStatusChanged' => ['fleetbase/ledger-api', '0.1.2'],
+    ];
+
+    /**
      * Fleetbase classes and events the extension names in a string, such as the models the
      * provider observes only when class_exists() is true. A rename upstream would turn that
      * part of the extension off without an error, so the check asks for each one.
@@ -37,6 +48,30 @@ final class ReleaseChecks
         sort($names);
 
         return $names;
+    }
+
+    /**
+     * The names to expect in an install: a class listed in INTRODUCED is left out when the
+     * installed version of its package is older. An unknown version (no package, or a branch)
+     * keeps it, so a missing package is still reported.
+     *
+     * @param array<int, string>              $names
+     * @param callable(string): (string|null) $installedVersion package name => version, or null
+     *
+     * @return array<int, string>
+     */
+    public static function expectedClassNames(array $names, callable $installedVersion): array
+    {
+        return array_values(array_filter($names, static function (string $name) use ($installedVersion): bool {
+            if (isset(self::INTRODUCED[$name]) === false) {
+                return true;
+            }
+            [$package, $since] = self::INTRODUCED[$name];
+            $version           = ltrim((string) $installedVersion($package), 'vV');
+
+            // A branch such as dev-main has no number to compare, so it is treated as unknown.
+            return preg_match('/^\d/', $version) !== 1 || version_compare($version, $since, '>=');
+        }));
     }
 
     /**
