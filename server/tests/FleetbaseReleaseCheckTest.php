@@ -237,8 +237,9 @@ test('the class name scan of the real sources includes every model the provider 
 
 test('a class a newer Fleetbase introduced is only expected from the version that has it', function () {
     $names    = ['Fleetbase\\Ledger\\Events\\InvoiceStatusChanged', 'Fleetbase\\Ledger\\Models\\Invoice'];
-    $versions = static fn (?string $ledger): Closure => static fn (string $package): ?string
-        => $package === 'fleetbase/ledger-api' ? $ledger : null;
+    $versions = static function (?string $ledger): Closure {
+        return static fn (string $package): ?string => $package === 'fleetbase/ledger-api' ? $ledger : null;
+    };
     $older    = ['Fleetbase\\Ledger\\Models\\Invoice'];
 
     expect(ReleaseChecks::expectedClassNames($names, $versions('0.1.1.0')))->toBe($older)
