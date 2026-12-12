@@ -24,7 +24,12 @@ screens without the surrounding Fleetbase console menus.
 - **Customers** — name, email, phone, notes, and billing address.
 - **Invoices** — number, dates, notes, currency, total, and the sales-item
   lines Fleetbase understands (description, quantity, unit price, and amount).
-  Draft invoices are sent after they leave draft. QuickBooks products,
+  Draft invoices are sent after they leave draft. A sent invoice that Ledger
+  cancels by itself, because its order was cancelled, is voided in QuickBooks
+  too. That needs Fleetbase 0.9.6 (Ledger 0.1.2) or later: earlier Ledger
+  releases make that change without telling other extensions, so the
+  QuickBooks copy stays open until the invoice is next edited or reconciled.
+  QuickBooks products,
   discounts, and other line types are not copied back. A discount added in
   QuickBooks stays on the QuickBooks invoice. Fleetbase cannot change it, so it
   is left out when the totals are compared and does not cause another update.
