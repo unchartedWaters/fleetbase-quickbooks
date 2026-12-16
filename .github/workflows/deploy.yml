@@ -182,7 +182,7 @@ jobs:
       # and follows the registry checks. The CLI is built from the pinned commit of its
       # repository (tag v2.0.1).
       - name: Publish to the Fleetbase registry
-        uses: fleetbase/fleetbase-cli/action@20a65937e5a790bd924af506ccdcd9ecde0e395b # v2.0.1
+        uses: fleetbase/fleetbase-cli/action@16e0108274682186aa46f9a39a78df259d27df3d # v2.0.2
         with:
           cli-version: source
           node-version: ''
