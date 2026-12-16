@@ -54,8 +54,8 @@ importers:
         specifier: ^1.1.2
         version: 1.1.2
       ember-auto-import:
-        specifier: ^2.7.4
-        version: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+        specifier: ^2.13.2
+        version: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-cli:
         specifier: ~7.4.0
         version: 7.4.0(@babel/core@7.29.17(supports-color@8.1.1))(@types/node@26.0.1)(debug@4.4.3(supports-color@8.1.1))(ejs@3.1.10)(handlebars@4.7.10)(supports-color@8.1.1)(underscore@1.13.8)
@@ -207,13 +207,6 @@ packages:
   '@babel/core@7.29.17':
     resolution: {integrity: sha512-dP4g0UpATLviwEEb46bBaeL5MyW3q7LwqGoaQJvjXGS8tdpxckLtDTI9FBwA5ioVHnYoR2nRqCf1BmlMwbZV5A==}
     engines: {node: '>=6.9.0'}
-
-  '@babel/eslint-parser@7.29.13':
-    resolution: {integrity: sha512-MURiSTWPmb5VXh3DQYXSgaZSO6+/Cx9ump7lIiVS7iawLGKhsFQScjDuUvVNA4QuPudQeF453Coxrb67wJboSQ==}
-    engines: {node: ^10.13.0 || ^12.13.0 || >=14.0.0}
-    peerDependencies:
-      '@babel/core': ^7.11.0
-      eslint: ^7.5.0 || ^8.0.0 || ^9.0.0
 
   '@babel/eslint-parser@7.29.17':
     resolution: {integrity: sha512-sJGKbE6JM6uJ89ISu/CElYDl1p1Ix3AMkH22iMlLhsPINmVIBxNLgTjQvGahCB0rTuzuH07M2LbHklVxFet9Qw==}
@@ -3788,8 +3781,8 @@ packages:
     resolution: {integrity: sha512-gLqML2k77AuUiXxWNon1FSzuG1DV7PEPpCLCU5aJvf6fdL6rmFfElsZRh+8ELEB/qP9dT+LHjNEunVzd2dYc8A==}
     engines: {node: '>= 10.*'}
 
-  ember-auto-import@2.13.1:
-    resolution: {integrity: sha512-MjxJK2nfCJmmQI/rju2TrycmAa1AxmTarfvygbcrrgW0s4WeZHtbGXCO2z1lW9wfrShqeTo/o+3Mgk+9xcDTWg==}
+  ember-auto-import@2.13.2:
+    resolution: {integrity: sha512-hRznj3NrYGYtACOrgKqzoRwm57JrJ1yTI7bcRV5T0YJKfVy6ugROe8U9eDIBdIeryV2qU+L7ggKrgpU9yIW8iw==}
     engines: {node: 12.* || 14.* || >= 16}
 
   ember-basic-dropdown@8.4.0:
@@ -8583,14 +8576,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/eslint-parser@7.29.13(@babel/core@7.29.17(supports-color@8.1.1))(eslint@8.57.1(supports-color@8.1.1))':
-    dependencies:
-      '@babel/core': 7.29.17(supports-color@8.1.1)
-      '@nicolo-ribaudo/eslint-scope-5-internals': 5.1.1-v1
-      eslint: 8.57.1(supports-color@8.1.1)
-      eslint-visitor-keys: 2.1.0
-      semver: 6.3.1
-
   '@babel/eslint-parser@7.29.17(@babel/core@7.29.17(supports-color@8.1.1))(eslint@8.57.1(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
@@ -8721,7 +8706,7 @@ snapshots:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       '@babel/helper-annotate-as-pure': 7.29.17
       '@babel/helper-wrap-function': 7.29.7(supports-color@8.1.1)
-      '@babel/traverse': 7.29.17(supports-color@8.1.1)
+      '@babel/traverse': 7.29.18(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -8763,8 +8748,8 @@ snapshots:
   '@babel/helper-wrap-function@7.29.7(supports-color@8.1.1)':
     dependencies:
       '@babel/template': 7.29.17
-      '@babel/traverse': 7.29.17(supports-color@8.1.1)
-      '@babel/types': 7.29.17
+      '@babel/traverse': 7.29.18(supports-color@8.1.1)
+      '@babel/types': 7.29.18
     transitivePeerDependencies:
       - supports-color
 
@@ -8785,7 +8770,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
-      '@babel/traverse': 7.29.17(supports-color@8.1.1)
+      '@babel/traverse': 7.29.18(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -8820,14 +8805,14 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
-      '@babel/traverse': 7.29.17(supports-color@8.1.1)
+      '@babel/traverse': 7.29.18(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
   '@babel/plugin-proposal-class-properties@7.18.6(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
-      '@babel/helper-create-class-features-plugin': 7.29.7(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
+      '@babel/helper-create-class-features-plugin': 7.29.18(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
       - supports-color
@@ -8844,7 +8829,7 @@ snapshots:
   '@babel/plugin-proposal-private-methods@7.18.6(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
-      '@babel/helper-create-class-features-plugin': 7.29.7(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
+      '@babel/helper-create-class-features-plugin': 7.29.18(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
       - supports-color
@@ -8904,7 +8889,7 @@ snapshots:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-remap-async-to-generator': 7.29.7(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
-      '@babel/traverse': 7.29.17(supports-color@8.1.1)
+      '@babel/traverse': 7.29.18(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -8938,7 +8923,7 @@ snapshots:
   '@babel/plugin-transform-class-static-block@7.29.7(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
-      '@babel/helper-create-class-features-plugin': 7.29.7(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
+      '@babel/helper-create-class-features-plugin': 7.29.18(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
       - supports-color
@@ -8950,8 +8935,8 @@ snapshots:
       '@babel/helper-compilation-targets': 7.29.17
       '@babel/helper-globals': 7.29.17
       '@babel/helper-plugin-utils': 7.29.17
-      '@babel/helper-replace-supers': 7.29.7(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
-      '@babel/traverse': 7.29.17(supports-color@8.1.1)
+      '@babel/helper-replace-supers': 7.29.17(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
+      '@babel/traverse': 7.29.18(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -8965,7 +8950,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
-      '@babel/traverse': 7.29.17(supports-color@8.1.1)
+      '@babel/traverse': 7.29.18(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -9022,7 +9007,7 @@ snapshots:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       '@babel/helper-compilation-targets': 7.29.17
       '@babel/helper-plugin-utils': 7.29.17
-      '@babel/traverse': 7.29.17(supports-color@8.1.1)
+      '@babel/traverse': 7.29.18(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -9068,7 +9053,7 @@ snapshots:
       '@babel/helper-module-transforms': 7.29.17(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-validator-identifier': 7.29.17
-      '@babel/traverse': 7.29.17(supports-color@8.1.1)
+      '@babel/traverse': 7.29.18(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -9108,7 +9093,7 @@ snapshots:
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/plugin-transform-destructuring': 7.29.7(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       '@babel/plugin-transform-parameters': 7.29.7(@babel/core@7.29.17(supports-color@8.1.1))
-      '@babel/traverse': 7.29.17(supports-color@8.1.1)
+      '@babel/traverse': 7.29.18(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -9116,7 +9101,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
-      '@babel/helper-replace-supers': 7.29.7(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
+      '@babel/helper-replace-supers': 7.29.17(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -9351,7 +9336,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
-      '@babel/types': 7.29.17
+      '@babel/types': 7.29.18
       esutils: 2.0.3
 
   '@babel/runtime@7.12.18':
@@ -9684,7 +9669,7 @@ snapshots:
       '@ember/edition-utils': 1.2.0
       '@ember/string': 3.1.1(supports-color@8.1.1)
       '@embroider/macros': 1.20.5(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+      ember-auto-import: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-cli-babel: 7.26.11(supports-color@8.1.1)
     transitivePeerDependencies:
       - '@babel/core'
@@ -9967,7 +9952,7 @@ snapshots:
       broccoli-debug: 0.6.5(supports-color@8.1.1)
       broccoli-funnel: 3.0.8(supports-color@8.1.1)
       dom-element-descriptors: 0.5.1
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+      ember-auto-import: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-cli-babel: 8.3.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       ember-cli-htmlbars: 6.3.0(supports-color@8.1.1)
       ember-source: 5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
@@ -10124,7 +10109,7 @@ snapshots:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       compress-json: 3.4.0
       date-fns: 2.30.0
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+      ember-auto-import: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-can: 6.0.0(@babel/core@7.29.17(supports-color@8.1.1))(@ember/string@3.1.1(supports-color@8.1.1))(ember-inflector@4.0.3(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1))(ember-resolver@11.0.1(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)
       ember-cli-babel: 8.3.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       ember-cli-htmlbars: 6.3.0(supports-color@8.1.1)
@@ -10161,7 +10146,7 @@ snapshots:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       compress-json: 3.4.0
       date-fns: 2.30.0
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+      ember-auto-import: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-can: 6.0.0(@babel/core@7.29.17(supports-color@8.1.1))(@ember/string@3.1.1(supports-color@8.1.1))(ember-inflector@4.0.3(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1))(ember-resolver@11.0.1(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)
       ember-cli-babel: 8.3.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       ember-cli-htmlbars: 6.3.0(supports-color@8.1.1)
@@ -10239,7 +10224,7 @@ snapshots:
       chartjs-adapter-date-fns: 3.0.0(chart.js@4.5.1)(date-fns@2.30.0)
       date-fns: 2.30.0
       ember-animated: 1.1.4(@babel/core@7.29.17(supports-color@8.1.1))(@ember/test-helpers@3.3.1(@babel/core@7.29.17(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+      ember-auto-import: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-basic-dropdown: 8.4.0(@ember/test-helpers@3.3.1(@babel/core@7.29.17(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@glimmer/tracking@1.1.2)(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)
       ember-can: 6.0.0(@babel/core@7.29.17(supports-color@8.1.1))(@ember/string@3.1.1(supports-color@8.1.1))(ember-inflector@4.0.3(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1))(ember-resolver@11.0.1(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)
       ember-cli-babel: 8.3.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
@@ -10424,7 +10409,7 @@ snapshots:
       broccoli-source: 3.0.1
       camel-case: 4.1.2
       ember-ast-helpers: 0.4.0
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+      ember-auto-import: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-cli-babel: 7.26.11(supports-color@8.1.1)
       ember-cli-htmlbars: 6.3.0(supports-color@8.1.1)
       ember-get-config: 2.1.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
@@ -11413,8 +11398,8 @@ snapshots:
     dependencies:
       ajv: 6.15.0
 
-  ajv-formats@3.0.1(ajv@8.20.0):
-    optionalDependencies:
+  ajv-formats@3.0.1:
+    dependencies:
       ajv: 8.20.0
 
   ajv-keywords@3.5.2(ajv@6.15.0):
@@ -13372,7 +13357,7 @@ snapshots:
       - webpack-cli
       - webpack-command
 
-  ember-auto-import@2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)):
+  ember-auto-import@2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)):
     dependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       '@babel/plugin-proposal-class-properties': 7.18.6(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
@@ -13986,7 +13971,7 @@ snapshots:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       '@ember/render-modifiers': 2.1.0(@babel/core@7.29.17(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)
       '@glimmer/component': 1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+      ember-auto-import: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-cli-babel: 8.3.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       ember-cli-htmlbars: 6.3.0(supports-color@8.1.1)
       ember-element-helper: 0.8.8(supports-color@8.1.1)
@@ -14081,7 +14066,7 @@ snapshots:
       '@embroider/macros': 1.20.5(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       '@glimmer/env': 0.1.7
       broccoli-merge-trees: 4.2.0(supports-color@8.1.1)
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+      ember-auto-import: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-cli-babel: 7.26.11(supports-color@8.1.1)
       ember-inflector: 4.0.3(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)
     transitivePeerDependencies:
@@ -14112,7 +14097,7 @@ snapshots:
   ember-drag-sort@4.2.0(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)):
     dependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+      ember-auto-import: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-cli-babel: 8.3.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       ember-cli-htmlbars: 6.3.0(supports-color@8.1.1)
       ember-element-helper: 0.8.8(supports-color@8.1.1)
@@ -14196,7 +14181,7 @@ snapshots:
       '@embroider/macros': 1.20.5(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       '@glimmer/component': 1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       '@glimmer/tracking': 1.1.2
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+      ember-auto-import: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-modifier: 4.3.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       tracked-built-ins: 3.4.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
     transitivePeerDependencies:
@@ -14235,7 +14220,7 @@ snapshots:
   ember-gridstack@4.0.0(@babel/core@7.29.17(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)):
     dependencies:
       '@ember/render-modifiers': 2.1.0(@babel/core@7.29.17(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+      ember-auto-import: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-cli-babel: 7.26.11(supports-color@8.1.1)
       ember-cli-htmlbars: 6.3.0(supports-color@8.1.1)
       ember-modifier: 4.3.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
@@ -14275,7 +14260,7 @@ snapshots:
       broccoli-stew: 3.0.0(supports-color@8.1.1)
       calculate-cache-key-for-tree: 2.0.0
       cldr-core: 44.1.0
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+      ember-auto-import: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-cli-babel: 8.3.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       ember-cli-typescript: 5.3.0(supports-color@8.1.1)
       eventemitter3: 5.0.4
@@ -14497,7 +14482,7 @@ snapshots:
 
   ember-simple-auth@6.1.0(@babel/core@7.29.17(supports-color@8.1.1))(@ember/test-helpers@3.3.1(@babel/core@7.29.17(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(ember-source@5.4.1(@babel/core@7.29.17(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)))(eslint@8.57.1(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
-      '@babel/eslint-parser': 7.29.13(@babel/core@7.29.17(supports-color@8.1.1))(eslint@8.57.1(supports-color@8.1.1))
+      '@babel/eslint-parser': 7.29.17(@babel/core@7.29.17(supports-color@8.1.1))(eslint@8.57.1(supports-color@8.1.1))
       '@ember/test-waiters': 3.1.0(supports-color@8.1.1)
       '@embroider/addon-shim': 1.10.3(supports-color@8.1.1)
       '@embroider/macros': 1.20.5(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
@@ -14551,7 +14536,7 @@ snapshots:
       broccoli-funnel: 3.0.8(supports-color@8.1.1)
       broccoli-merge-trees: 4.2.0(supports-color@8.1.1)
       chalk: 4.1.2
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+      ember-auto-import: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-cli-babel: 7.26.11(supports-color@8.1.1)
       ember-cli-get-component-path-option: 1.0.0
       ember-cli-is-package-missing: 1.0.0
@@ -14577,7 +14562,7 @@ snapshots:
   ember-style-modifier@3.1.1(@babel/core@7.29.17(supports-color@8.1.1))(@ember/string@3.1.1(supports-color@8.1.1))(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)):
     dependencies:
       '@ember/string': 3.1.1(supports-color@8.1.1)
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
+      ember-auto-import: 2.13.2(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3))
       ember-cli-babel: 7.26.11(supports-color@8.1.1)
       ember-modifier: 4.3.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
     transitivePeerDependencies:
@@ -18251,7 +18236,7 @@ snapshots:
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
+      ajv-formats: 3.0.1
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.18)(uglify-js@3.19.3)
