@@ -51,3 +51,16 @@ test('every package the engine imports is a runtime dependency', function () {
     expect(array_keys($imported))->toContain('ember-concurrency')
         ->and(array_values(array_diff(array_keys($imported), $declared)))->toBe([]);
 });
+
+// Fleetbase's own QuickBooks Online extension (fleetbase/quickbooks-api) has a service provider whose
+// class name differs from ours only in letter case. PHP class names ignore case, so with both installed
+// one extension silently never boots. Composer must refuse the pair, in either install order.
+test('composer refuses to install Fleetbase\'s own QuickBooks extension beside this one', function () {
+    $composer   = json_decode(DocsSource::text('composer.json'), true);
+    $constraint = $composer['conflict']['fleetbase/quickbooks-api'] ?? null;
+
+    expect($constraint)->toBeString();
+    foreach (['0.1.0', '0.1.1', '0.2.0', '1.0.0'] as $version) {
+        expect(Semver::satisfies($version, (string) $constraint))->toBeTrue();
+    }
+});

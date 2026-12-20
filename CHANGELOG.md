@@ -25,6 +25,10 @@ supported.
   changes Ledger writes without a model event. A sent invoice Ledger cancels
   because its order was cancelled is now voided in QuickBooks, and an invoice
   Ledger restores is queued again. Earlier releases keep working as before.
+- Composer now refuses to install this extension beside Fleetbase's own
+  QuickBooks Online extension (`fleetbase/quickbooks-api`, published with
+  Fleetbase 0.9.7). Their service provider class names differ only in letter
+  case, so with both installed one of them silently never started.
 
 ## 0.0.3
 

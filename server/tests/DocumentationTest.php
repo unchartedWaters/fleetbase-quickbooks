@@ -177,3 +177,7 @@ test('the third-party license list matches composer.lock', function () {
 
     expect($listing)->toBe(DocsSource::text('THIRD-PARTY-LICENSES.md'));
 });
+
+test('the README says Fleetbase\'s own QuickBooks extension cannot be installed beside this one', function () {
+    expect(DocsSource::absentFrom(DocsSource::section('README.md', 'Requirements'), ['`fleetbase/quickbooks-api`']))->toBe([]);
+});

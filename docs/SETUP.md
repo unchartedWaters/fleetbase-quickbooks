@@ -1322,6 +1322,11 @@ image is rebuilt.
    `application` migrates on startup. A later application start skips the
    require when the installed package still matches, and migrate applies only
    pending migrations.
+   If Fleetbase's own QuickBooks Online extension (`fleetbase/quickbooks-api`)
+   is installed in `api/extensions`, the require fails on the Composer conflict
+   and the three containers stop. Uninstall that extension first. Where this
+   package is in core's `api/composer.json` instead, Composer does not see the
+   conflict, so check Extensions for it before starting.
 6. Install console dependencies from `console/`. `console/package.json` links
    `@unchartedwaters/fleetbase-quickbooks` to `../../fleetbase-quickbooks`.
    `console/fleetbase.config.json` lists

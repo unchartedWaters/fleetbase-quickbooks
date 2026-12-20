@@ -26,6 +26,14 @@ brings the new Extensions registry. Fleetbase 0.8.x and earlier, including
 - A public https address for the console and the API, which Intuit's sign-in
   and webhooks need
 
+Do not install this extension and Fleetbase's own QuickBooks Online extension
+(`fleetbase/quickbooks-api`, which syncs Ledger invoices) on the same instance.
+Their service providers have the same class name apart from letter case, so one
+of the two would silently never start, and they also share the console's
+`quickbooks` route. Composer refuses to install them into the same Composer
+project, but not when one is in core's `api/composer.json` and the other in
+`api/extensions`. Uninstall one before installing the other.
+
 ## Install
 
 Fleetbase 0.9 installs extensions from the Extensions registry. The API
