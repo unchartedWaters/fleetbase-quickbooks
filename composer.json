@@ -31,6 +31,9 @@
         "phpstan/phpstan": "^2.2.2",
         "symfony/var-dumper": "^7.4"
     },
+    "conflict": {
+        "fleetbase/quickbooks-api": "*"
+    },
     "autoload": {
         "psr-4": {
             "Fleetbase\\Quickbooks\\": "server/src/"

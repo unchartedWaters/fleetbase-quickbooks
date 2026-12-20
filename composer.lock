@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d915941ad119142a0d83d28771c73c0a",
+    "content-hash": "f25c6c91010ba135c67ce8f7d4d27be7",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
