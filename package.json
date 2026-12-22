@@ -51,7 +51,7 @@
     "@fortawesome/free-solid-svg-icons": "6.4.0",
     "@glimmer/component": "^1.1.2",
     "@glimmer/tracking": "^1.1.2",
-    "ember-auto-import": "^2.7.4",
+    "ember-auto-import": "^2.13.2",
     "ember-cli": "~7.4.0",
     "ember-cli-babel": "^8.3.2",
     "ember-cli-htmlbars": "^7.0.1",
